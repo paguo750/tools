@@ -412,3 +412,32 @@ a {
   color: var(--muted);
   font-size: 0.92rem;
 }
+
+/* ---------- drill set finish / next-set button ---------- */
+.set-finish {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  padding: 18px;
+  margin: 26px 0 6px;
+  text-align: center;
+}
+.set-finish h2 { font-size: 1.1rem; margin: 0 0 8px; }
+#set-summary { color: var(--ink); font-weight: 600; }
+.next-set-btn {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 14px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  margin: 6px 4px;
+}
+.next-set-btn:hover { background: var(--navy-dark); }
+.next-set-btn.ghost {
+  background: #fff;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}

@@ -153,6 +153,11 @@
     </div>
   </div>
   <p id="weak-status"></p>
+  <section class="set-finish">
+    <h2>セット3、おつかれさまでした</h2>
+    <p id="set-summary">自己チェックの集計を読み込み中…</p>
+    <p><a class="next-set-btn" href="toshi-keikaku-4.html">セット4へ進む（Q61〜）→</a></p>
+  </section>
   <nav class="set-nav"><a href="toshi-keikaku-2.html">← セット2</a>｜<a href="toshi-keikaku.html">セット一覧</a>｜<a href="toshi-keikaku-4.html">セット4 →</a></nav>
   <h2>あわせて学ぶ</h2>
   <ul class="set-list">
@@ -192,6 +197,17 @@
       st.textContent = weak.length
         ? '苦手リスト：' + weak.length + '問が登録されています。分野トップの「苦手問題の復習」から、まとめて解き直せます。'
         : '苦手リストは空です。自信のない問題は「まだ」を押しておくと、あとでまとめて復習できます。';
+    }
+    var sum = document.getElementById('set-summary');
+    if (sum) {
+      var items = document.querySelectorAll('.qa-item[data-qid]');
+      var done = 0, ng = 0;
+      items.forEach(function (item) {
+        var isWeak = weak.indexOf(item.getAttribute('data-qid')) >= 0;
+        if (item.getAttribute('data-done') === '1' || isWeak) { done++; }
+        if (isWeak) { ng++; }
+      });
+      sum.textContent = 'このセットの自己チェック：全' + items.length + '問中、わかった ' + (done - ng) + '問／まだ ' + ng + '問／未チェック ' + (items.length - done) + '問。';
     }
   }
   document.querySelectorAll('.qa-item[data-qid]').forEach(function (item) {
