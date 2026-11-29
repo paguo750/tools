@@ -441,3 +441,7 @@ a {
   color: var(--navy);
   border: 2px solid var(--navy);
 }
+
+/* FAQ (SEO audit 2026-11-30) */
+.faq-box dt { font-weight: 700; margin-top: 14px; }
+.faq-box dd { margin: 0 0 8px; }
