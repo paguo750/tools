@@ -2,8 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tools.pug-o.jp/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tools.pug-o.jp/kantei/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/takken/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/study/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/takken/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/study/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tools.pug-o.jp/shokenka/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tools.pug-o.jp/about/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://tools.pug-o.jp/privacy/</loc><lastmod>2026-11-30</lastmod></url>
@@ -127,4 +127,9 @@
   <url><loc>https://tools.pug-o.jp/fp/shiken-nittei/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tools.pug-o.jp/gyoseishoshi/shiken-nittei/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tools.pug-o.jp/search.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/takken/ichimon/kokudo.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/takken/ichimon/kokudo-1.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/takken/ichimon/kokudo-2.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/takken/ichimon/kokudo-3.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/takken/ichimon/kokudo-4.html</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>
