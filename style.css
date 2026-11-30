@@ -494,3 +494,18 @@ a {
   line-height: 1.6;
 }
 .compare-table th { background: var(--bg-soft); }
+
+/* ---------- 一覧の開閉トグル（方式A: 2026-11-30 一覧棚卸し） ---------- */
+/* 残り件数は <details class="more-list"> で畳む。JS不要で開閉でき、閉じていても
+   検索エンジンには全文が届く。初期表示は各リスト先頭5件まで。 */
+details.more-list { margin: 0 0 14px; }
+details.more-list > summary {
+  display: inline-block; cursor: pointer; list-style: none;
+  padding: 8px 18px; border-radius: 999px;
+  border: 1px solid #1f3a5f; color: #1f3a5f; background: #fff;
+  font-size: 0.95rem; margin: 2px 0 10px;
+}
+details.more-list > summary::-webkit-details-marker { display: none; }
+details.more-list > summary::after { content: " ▼"; font-size: 0.8em; }
+details.more-list[open] > summary::after { content: " ▲"; }
+details.more-list > summary:hover { background: #eef3f8; }

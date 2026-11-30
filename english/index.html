@@ -127,6 +127,9 @@
 <p style="margin:0 0 6px;">レベル: ★★★<span class="prog-badges"></span></p>
 <a class="btn-link" href="/english/nisa-hajimeta.html">この話で学ぶ</a>
 </article>
+  </div>
+  <details class="more-list ep-more"><summary>残り31話を見る</summary>
+  <div class="ep-grid">
 <article class="ep-card" data-slug="kaerimichi-mo-eiga" data-level="3">
 <a href="/english/kaerimichi-mo-eiga.html"><img src="https://pug-o.jp/manga/images/kaerimichi-mo-eiga-cover.webp" alt="ぱぐおの4コマ「帰り道も、映画だし」のカバー" loading="lazy"></a>
 <h3>「帰り道も、映画だし」</h3>
@@ -345,6 +348,7 @@
 <a class="btn-link" href="/english/omochi-nobisugi.html">この話で学ぶ</a>
 </article>
   </div>
+  </details>
 
   <h2>おすすめの話ランキング</h2>
   <ol>
@@ -483,7 +487,7 @@ var WORD_LIST = [{"w": "movie", "m": "映画", "l": 1}, {"w": "go", "m": "行く
     document.getElementById('today-word').textContent = w.w;
     document.getElementById('today-word-meta').textContent = w.m + '（レベル' + w.l + '）';
     var wa = document.getElementById('today-word-link');
-    wa.href = '/english/words/#w-' + w.w;
+    wa.href = '/english/words/level' + w.l + '.html#w-' + w.w;
   }
   var total = 0, read = 0, quiz = 0, nextSlug = null, nextTitle = null;
   EP_LIST.forEach(function (ep) {
@@ -521,6 +525,8 @@ var WORD_LIST = [{"w": "movie", "m": "映画", "l": 1}, {"w": "go", "m": "行く
   document.querySelectorAll('.level-filter button').forEach(function (b) {
     b.addEventListener('click', function () {
       var lv = b.getAttribute('data-level');
+      var more = document.querySelector('details.ep-more');
+      if (more) more.open = true;
       document.querySelectorAll('.level-filter button').forEach(function (x) {
         x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
       });
