@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tools.pug-o.jp/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://tools.pug-o.jp/kantei/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tools.pug-o.jp/takken/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tools.pug-o.jp/study/</loc><lastmod>2026-12-02</lastmod></url>
@@ -102,6 +102,20 @@
   <url><loc>https://tools.pug-o.jp/boki/words/3kyu-ch4-list.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://tools.pug-o.jp/takken/words/toshi-keikaku.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://tools.pug-o.jp/takken/words/toshi-keikaku-list.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/fp/words/life-plan.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/fp/words/life-plan-list.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/fp/words/risk.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/fp/words/risk-list.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/fp/words/investment.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/fp/words/investment-list.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/fp/words/tax.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/fp/words/tax-list.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/fp/words/realestate.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/fp/words/realestate-list.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/fp/words/inheritance.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/fp/words/inheritance-list.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/gyoseishoshi/words/kenpo.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/gyoseishoshi/words/kenpo-list.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://tools.pug-o.jp/shikaku/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://tools.pug-o.jp/boki/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://tools.pug-o.jp/fp/</loc><lastmod>2026-12-02</lastmod></url>
@@ -135,32 +149,19 @@
   <url><loc>https://tools.pug-o.jp/fp/shiken-nittei/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://tools.pug-o.jp/gyoseishoshi/shiken-nittei/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://tools.pug-o.jp/search.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/fp/words/life-plan.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/fp/words/life-plan-list.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/fp/words/risk.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/fp/words/risk-list.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/fp/words/investment.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/fp/words/investment-list.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/fp/words/tax.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/fp/words/tax-list.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/fp/words/realestate.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/fp/words/realestate-list.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/fp/words/inheritance.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/fp/words/inheritance-list.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/takken/words/gyoho.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/takken/words/gyoho-list.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/hensachi.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/law.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/economics.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/medical.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/education.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/engineering.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/humanities.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/social.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/science.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/agriculture.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/life-science.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/arts-sports.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/university/interdisciplinary.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/university/salary.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/hensachi.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/law.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/economics.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/medical.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/education.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/engineering.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/humanities.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/social.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/science.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/agriculture.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/life-science.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/arts-sports.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/university/interdisciplinary.html</loc></url>
 </urlset>
