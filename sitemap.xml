@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tools.pug-o.jp/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tools.pug-o.jp/kantei/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tools.pug-o.jp/takken/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tools.pug-o.jp/study/</loc><lastmod>2026-12-02</lastmod></url>
@@ -206,4 +206,8 @@
   <url><loc>https://tools.pug-o.jp/university/daigakuin.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tools.pug-o.jp/university/hennyu.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tools.pug-o.jp/university/shukatsu-tenshoku.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/gyoseishoshi/words/gyoseiho-a.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/gyoseishoshi/words/gyoseiho-a-list.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/gyoseishoshi/words/gyoseiho-b.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/gyoseishoshi/words/gyoseiho-b-list.html</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>
