@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tools.pug-o.jp/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/kantei/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/kantei/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tools.pug-o.jp/takken/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tools.pug-o.jp/study/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tools.pug-o.jp/shokenka/</loc><lastmod>2026-12-01</lastmod></url>
@@ -75,6 +75,8 @@
   <url><loc>https://tools.pug-o.jp/shikaku/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tools.pug-o.jp/benrishi/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tools.pug-o.jp/itpassport/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/ouyoujoho/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/anzen/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tools.pug-o.jp/kashikin/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tools.pug-o.jp/kaigofukushishi/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tools.pug-o.jp/boki/</loc><lastmod>2026-12-04</lastmod></url>
@@ -228,13 +230,12 @@
   <url><loc>https://tools.pug-o.jp/column/sharoshi-vs-takken.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tools.pug-o.jp/column/shindanshi-study-plan.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tools.pug-o.jp/column/kihon-study-plan.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/ouyoujoho/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tools.pug-o.jp/gyoseishoshi/words/minpo-a.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tools.pug-o.jp/gyoseishoshi/words/minpo-a-list.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://tools.pug-o.jp/kantei/words/minpo.html</loc></url>
-  <url><loc>https://tools.pug-o.jp/kantei/words/minpo-list.html</loc></url>
-  <url><loc>https://tools.pug-o.jp/kantei/words/kaikei.html</loc></url>
-  <url><loc>https://tools.pug-o.jp/kantei/words/kaikei-list.html</loc></url>
-  <url><loc>https://tools.pug-o.jp/kantei/words/keizai.html</loc></url>
-  <url><loc>https://tools.pug-o.jp/kantei/words/keizai-list.html</loc></url>
+  <url><loc>https://tools.pug-o.jp/kantei/words/minpo.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/kantei/words/minpo-list.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/kantei/words/kaikei.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/kantei/words/kaikei-list.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/kantei/words/keizai.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tools.pug-o.jp/kantei/words/keizai-list.html</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
