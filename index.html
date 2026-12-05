@@ -27,6 +27,10 @@
 </script>
 <style>
 .today-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin:18px 0; }
+.site-nav a.nav-push { font-weight:700; color:#5b3a8e; }
+.wb-banner { display:flex; align-items:center; gap:12px; margin:18px 0 4px; padding:14px 18px; border:2px solid #5b3a8e; border-radius:12px; background:#f3eefc; color:#2b2140; text-decoration:none; line-height:1.7; }
+.wb-banner .wb-tag { flex:none; background:#5b3a8e; color:#fff; font-weight:700; font-size:.85rem; border-radius:999px; padding:3px 12px; }
+.wb-banner .wb-arrow { flex:none; font-weight:700; color:#5b3a8e; }
 .today-card { border:1px solid #cbb27f; background:#fdf6e3; border-radius:12px; padding:16px 18px; line-height:1.9; }
 .today-card h3 { margin:0 0 6px; font-size:1rem; color:#7a5b12; }
 .today-card .big { font-size:1.25rem; font-weight:700; }
@@ -52,6 +56,7 @@
     </a>
     <nav class="site-nav">
       <a href="/">トップ</a>
+      <a href="/wordbook/about/" class="nav-push">★自作単語帳</a>
       <a href="/shikaku/">資格一覧・解説</a>
       <a href="/study/">一問一答・単語カード</a>
       <a href="/english/">英語学習</a>
@@ -65,6 +70,11 @@
 <section class="hero">
   <h1>ぱぐおとお勉強</h1>
   <p class="lead">どの資格を取ればその仕事ができるかを調べる「資格一覧・解説」、資格試験のための「一問一答ドリル」、ぱぐおの4コマで学ぶ「英語学習」。すきま時間で少しずつ勉強できる、初心者にもやさしい場所です。</p>
+  <a class="wb-banner" href="/wordbook/about/">
+    <span class="wb-tag">イチ推し</span>
+    <span class="wb-text"><strong>自作単語帳</strong>：3,341枚の単語カードから必要なものだけを集めて、自分専用の単語帳が作れます。並び替え・しおり・学習コインつき。</span>
+    <span class="wb-arrow">作ってみる →</span>
+  </a>
   <div class="philosophy">
     <p style="margin:0">ここは、見てくれた人が得をする場所にしたい。だから、ドリルも英語も全部無料で、登録もいらないし。…べつに、やさしくしてるわけじゃないし。見てくれた人が勉強できるようになるのが、一番うれしいんだし。</p>
   </div>
