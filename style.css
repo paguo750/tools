@@ -509,3 +509,23 @@ details.more-list > summary::-webkit-details-marker { display: none; }
 details.more-list > summary::after { content: " ▼"; font-size: 0.8em; }
 details.more-list[open] > summary::after { content: " ▲"; }
 details.more-list > summary:hover { background: #eef3f8; }
+
+/* ===== polish layer 2026-12-05: UI質感の底上げ（共通デザイン底上げ） ===== */
+.wrap { max-width: 54em; padding: 36px 24px 64px; }
+section { margin-bottom: 56px; }
+h1 { font-size: 1.85rem; }
+h2 { font-size: 1.45rem; padding-bottom: 9px; margin-bottom: 20px; }
+.site-header { box-shadow: 0 2px 14px rgba(65, 42, 104, .12); }
+.header-inner { padding-top: 14px; padding-bottom: 14px; }
+.pillar-card, .today-card, .exam-card {
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(65, 42, 104, .08), 0 10px 28px rgba(65, 42, 104, .07);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.pillar-card:hover, .exam-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(65, 42, 104, .09), 0 16px 34px rgba(65, 42, 104, .12);
+}
+.footer-inner { padding: 36px 20px 40px; }
+.site-footer { border-top: 3px solid var(--navy); }
+.footer-nav a { display: inline-block; padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 999px; margin: 0 5px 10px; text-decoration: none; background: #ffffff; }
