@@ -1,13 +1,13 @@
 /* ぱぐおとお勉強 (tools.pug-o.jp) */
 :root {
-  --navy: #1f3a5f;
-  --navy-dark: #16293f;
+  --navy: #5b3a8e;
+  --navy-dark: #412a68;
   --ink: #22282e;
   --muted: #5a6570;
-  --line: #d9dee4;
+  --line: #ddd5ea;
   --bg: #ffffff;
-  --bg-soft: #f4f6f8;
-  --accent: #1f3a5f;
+  --bg-soft: #f6f3fa;
+  --accent: #5b3a8e;
 }
 
 * {
@@ -369,8 +369,8 @@ a {
 .qa-list{margin:20px 0}
 .qa-item{border:1px solid #d8dee6;border-radius:10px;padding:16px 18px;margin:0 0 14px;background:#fff}
 .qa-q{margin:0 0 10px;font-weight:600;line-height:1.8}
-.qa-num{display:inline-block;background:#1f3a5f;color:#fff;font-size:.78rem;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:2px}
-.qa-a summary{cursor:pointer;color:#1f3a5f;font-weight:600;border:1px solid #1f3a5f;border-radius:8px;display:inline-block;padding:4px 14px;font-size:.9rem}
+.qa-num{display:inline-block;background:#5b3a8e;color:#fff;font-size:.78rem;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.qa-a summary{cursor:pointer;color:#5b3a8e;font-weight:600;border:1px solid #5b3a8e;border-radius:8px;display:inline-block;padding:4px 14px;font-size:.9rem}
 .qa-a[open ] summary{margin-bottom:10px}
 .qa-ans{border-top:1px dashed #c4cdd8;padding-top:10px;line-height:1.9}
 .set-list li{margin:8px 0}
@@ -502,7 +502,7 @@ details.more-list { margin: 0 0 14px; }
 details.more-list > summary {
   display: inline-block; cursor: pointer; list-style: none;
   padding: 8px 18px; border-radius: 999px;
-  border: 1px solid #1f3a5f; color: #1f3a5f; background: #fff;
+  border: 1px solid #5b3a8e; color: #5b3a8e; background: #fff;
   font-size: 0.95rem; margin: 2px 0 10px;
 }
 details.more-list > summary::-webkit-details-marker { display: none; }
