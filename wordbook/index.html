@@ -19,7 +19,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
 <style>
-.wb-status{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+.wb-status{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0 4px;font-size:.95rem}
+.wb-mission{border:1px dashed var(--line);border-radius:10px;padding:8px 14px;margin:0 0 14px;font-size:.92rem;color:var(--navy-dark);background:#fff}
 .wb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .wb-tabs button{padding:9px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:.95rem}
 .wb-tabs button.on{background:var(--navy);color:#fff;font-weight:700}
@@ -51,6 +52,14 @@
 .wb-bigbtn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:1.15rem;border-radius:12px;padding:18px 12px;margin:18px 0;text-decoration:none}
 .wb-code{width:100%;box-sizing:border-box;font-size:.8rem;min-height:90px}
 .wb-note{color:var(--muted);font-size:.88rem}
+.wb-board{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+.wb-cell{border:1px solid var(--line);border-radius:8px;padding:6px 3px;font-size:.7rem;text-align:center;background:#fff;min-height:54px;color:var(--navy-dark);line-height:1.35}
+.wb-cell .wb-cell-name{display:block;font-weight:700;font-size:.76rem;margin:1px 0}
+.wb-cell.seen{background:var(--bg-soft)}
+.wb-cell.here{border:2px solid var(--navy);background:#fdf6e3}
+@media (max-width:560px){.wb-board{grid-template-columns:repeat(5,1fr)}}
+.wb-dice{font-size:2.4rem;text-align:center;margin:6px 0;min-height:3rem}
+.wb-msg{border:2px solid var(--navy);border-radius:14px;padding:14px 16px;background:#fff;margin:12px 0;white-space:pre-line;line-height:1.7}
 </style>
 </head>
 <body>
@@ -62,6 +71,7 @@
     </a>
     <nav class="site-nav">
       <a href="/">トップ</a>
+      <a href="/wordbook/about/" style="font-weight:700;color:#5b3a8e">★自作単語帳</a>
       <a href="/shikaku/">資格一覧・解説</a>
       <a href="/study/">一問一答・単語カード</a>
       <a href="/english/">英語学習</a>
@@ -75,11 +85,13 @@
 <h1>自作単語帳</h1>
 <p>このサイトの単語カード（全38セット・3,341枚）の中から、自分に必要なカードに★を付けて集める、自分専用の単語帳です。並び順は自由に変えられ、フラッシュカード形式で繰り返し学習できます。使い方は<a href="/wordbook/about/">自作単語帳について</a>にもまとめています。</p>
 <div class="wb-status" id="wb-status">読み込み中…</div>
+<div class="wb-mission" id="wb-mission" style="display:none"></div>
 <div class="wb-error" id="wb-error" style="display:none">単語カードのデータを読み込めませんでした。通信環境を確認して、このページを再読み込みしてください。</div>
 <div class="wb-tabs" role="tablist">
   <button type="button" id="tab-add" class="on">カードを追加</button>
   <button type="button" id="tab-book">わたしの単語帳</button>
   <button type="button" id="tab-study">学習する</button>
+  <button type="button" id="tab-game">すごろく</button>
   <button type="button" id="tab-data">データ・あいことば</button>
 </div>
 
@@ -118,7 +130,7 @@
       <button type="button" id="wb-still" style="display:none">まだ</button>
       <button type="button" id="wb-next">次へ →</button>
     </div>
-    <p class="wb-note">答えを開くとコインが貯まります（同じカードは1日1回まで）。「覚えた」を押すと進み具合に記録されます。</p>
+    <p class="wb-note">答えを開くとコインが貯まります（同じカードは1日1回まで）。「覚えた」を押すと進み具合に記録されます。連続学習・今日のミッション・セット制覇でもコインが貯まります（1日の上限は50コイン）。くわしくは<a href="/wordbook/about/">自作単語帳について</a>を見てください。</p>
   </div>
   <div id="wb-study-done" style="display:none">
     <h3>1周しました</h3>
@@ -129,6 +141,17 @@
     </p>
   </div>
   <p id="wb-study-empty" style="display:none">単語帳にカードがありません。先に「カードを追加」で★を付けてください。</p>
+</section>
+
+<section id="view-game" style="display:none">
+  <h2>世界一周すごろく</h2>
+  <p>勉強で貯めたコインの使い道です。サイコロ1回＝10コインで、日本をスタートに世界各地の名所（全30マス）を巡ります。止まったマスでは、その土地にちなんだ、ぱぐおからの応援メッセージが表示されます。飛行機マスに止まると数マス先へワープ、ボーナスマスではコインが少し戻ります。1周すると称号とボーナスコイン（+30）がもらえます。</p>
+  <p id="wb-game-status" style="font-weight:700;color:var(--navy-dark)"></p>
+  <div class="wb-board" id="wb-board"></div>
+  <div class="wb-dice" id="wb-dice">🎲</div>
+  <p style="text-align:center"><button type="button" class="wb-star on" id="wb-roll" style="padding:12px 22px;font-size:1.05rem">サイコロを振る（10コイン）</button></p>
+  <p class="wb-msg" id="wb-game-msg"></p>
+  <p class="wb-note">すごろくはコインの消費先です。1周にかかるサイコロ代（平均で約86コイン）よりボーナスは小さく作ってあるので、遊ぶほどコインは少しずつ減ります。勉強して貯めて、たまに旅に出る、くらいの使い方がおすすめです。くわしくは<a href="/wordbook/about/">自作単語帳について</a>を見てください。</p>
 </section>
 
 <section id="view-data" style="display:none">
@@ -183,7 +206,9 @@
     return d.getFullYear() + '-' + m + '-' + day;
   }
   function defaultState() {
-    return { v: 1, marks: [], known: [], rewarded: [], coins: 0, flipDaily: null, bookmark: { pos: 0 } };
+    return { v: 1, marks: [], known: [], rewarded: [], coins: 0, flipDaily: null, bookmark: { pos: 0 },
+      studyDays: [], streakPaid: {}, mission: null, dayStats: null, conquered: [],
+      sugoroku: { pos: 0, laps: 0, visited: [] } };
   }
   function load() {
     try {
@@ -252,24 +277,147 @@
     return { name: cur[1], next: next };
   }
 
+  /* ---------- game elements: streak / daily mission / set conquest ---------- */
+  function dateStr(d) {
+    var m = ('0' + (d.getMonth() + 1)).slice(-2);
+    var day = ('0' + d.getDate()).slice(-2);
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function streakInfo() {
+    var days = Array.isArray(state.studyDays) ? state.studyDays : [];
+    if (!days.length) return { len: 0, start: null };
+    var set = {};
+    days.forEach(function (d) { set[d] = 1; });
+    var cursor = new Date();
+    if (!set[dateStr(cursor)]) cursor.setDate(cursor.getDate() - 1);
+    if (!set[dateStr(cursor)]) return { len: 0, start: null };
+    var len = 0, start = null;
+    while (set[dateStr(cursor)]) {
+      len++;
+      start = dateStr(cursor);
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return { len: len, start: start };
+  }
+  var STREAK_BONUS = [[3, 5], [7, 15]];
+  function recordStudy() {
+    var t = today();
+    if (!Array.isArray(state.studyDays)) state.studyDays = [];
+    if (state.studyDays.indexOf(t) < 0) {
+      state.studyDays.push(t);
+      if (state.studyDays.length > 120) state.studyDays = state.studyDays.slice(-120);
+    }
+    if (!state.streakPaid || typeof state.streakPaid !== 'object') state.streakPaid = {};
+    var info = streakInfo();
+    STREAK_BONUS.forEach(function (mp) {
+      if (info.len >= mp[0] && state.streakPaid[mp[0]] !== info.start) {
+        if (earn(mp[1]) > 0) state.streakPaid[mp[0]] = info.start;
+      }
+    });
+  }
+  function ensureDayStats() {
+    var t = today();
+    if (!state.dayStats || state.dayStats.date !== t) {
+      state.dayStats = { date: t, flips: 0, adds: 0, knowns: 0 };
+    }
+  }
+  var MISSIONS = [
+    { id: 'flip5', text: 'カードを5枚めくろう', goal: 5, key: 'flips' },
+    { id: 'flip10', text: 'カードを10枚めくろう', goal: 10, key: 'flips' },
+    { id: 'add3', text: '新しいカードを3枚、単語帳に入れよう', goal: 3, key: 'adds' },
+    { id: 'known5', text: '「覚えた」を5枚つけよう', goal: 5, key: 'knowns' }
+  ];
+  function missionDef(id) {
+    for (var i = 0; i < MISSIONS.length; i++) {
+      if (MISSIONS[i].id === id) return MISSIONS[i];
+    }
+    return null;
+  }
+  function ensureMission() {
+    var t = today();
+    if (!state.mission || state.mission.date !== t || !missionDef(state.mission.id)) {
+      var days = Math.floor(Date.parse(t + 'T00:00:00') / 86400000);
+      var def = MISSIONS[Math.abs(days) % MISSIONS.length];
+      state.mission = { date: t, id: def.id, done: false };
+    }
+  }
+  function checkMission() {
+    ensureMission();
+    ensureDayStats();
+    if (state.mission.done) return;
+    var def = missionDef(state.mission.id);
+    if (!def) return;
+    if ((state.dayStats[def.key] || 0) >= def.goal) {
+      state.mission.done = true;
+      earn(5);
+      ga('wordbook_mission_done');
+    }
+  }
+  function renderMission() {
+    var el = $('wb-mission');
+    if (!el) return;
+    ensureMission();
+    ensureDayStats();
+    var def = missionDef(state.mission.id);
+    if (!def) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    if (state.mission.done) {
+      el.textContent = '🎯 今日のミッション達成！（' + def.text + '）コイン+5';
+    } else {
+      var prog = Math.min(state.dayStats[def.key] || 0, def.goal);
+      el.textContent = '🎯 今日のミッション：' + def.text + '（' + prog + ' / ' + def.goal + '）達成でコイン+5';
+    }
+  }
+  function isConquered(set) {
+    if (!set.cards.length) return false;
+    for (var i = 0; i < set.cards.length; i++) {
+      var ref = set.id + ':' + set.cards[i].n;
+      if (state.marks.indexOf(ref) < 0 || state.known.indexOf(ref) < 0) return false;
+    }
+    return true;
+  }
+  function conqueredCount() {
+    var c = 0;
+    DATA.sets.forEach(function (s) { if (isConquered(s)) c++; });
+    return c;
+  }
+  function checkConquests() {
+    if (!Array.isArray(state.conquered)) state.conquered = [];
+    DATA.sets.forEach(function (s) {
+      if (isConquered(s) && state.conquered.indexOf(s.id) < 0) {
+        if (earn(20) > 0) {
+          state.conquered.push(s.id);
+          ga('wordbook_conquer');
+        }
+      }
+    });
+  }
+
   /* ---------- status ---------- */
   function renderStatus() {
     var r = rankOf(state.coins);
     var txt = '🪙 コイン ' + state.coins + '（学習ランク：' + r.name;
     if (r.next) txt += '／次のランク「' + r.next[1] + '」まで あと ' + (r.next[0] - state.coins);
     txt += '）　📖 単語帳 ' + bookRefs().length + '枚';
+    var si = streakInfo();
+    if (si.len >= 2) txt += '　🔥 ' + si.len + '日連続で勉強中';
+    else if (si.len === 1) txt += '　🔥 勉強1日目';
+    txt += '　👑 セット制覇 ' + conqueredCount() + ' / ' + DATA.sets.length + 'セット';
     $('wb-status').textContent = txt;
+    renderMission();
   }
 
   /* ---------- tabs ---------- */
-  var views = { add: 'view-add', book: 'view-book', study: 'view-study', data: 'view-data' };
+  var views = { add: 'view-add', book: 'view-book', study: 'view-study', game: 'view-game', data: 'view-data' };
   function showView(name) {
     Object.keys(views).forEach(function (k) {
       $(views[k]).style.display = (k === name) ? 'block' : 'none';
       $('tab-' + k).classList.toggle('on', k === name);
     });
+    if (name === 'add') DATA.sets.forEach(updateSetMeta);
     if (name === 'book') renderBook();
     if (name === 'study') prepareStudy();
+    if (name === 'game') renderSugoroku();
     renderStatus();
   }
   Object.keys(views).forEach(function (k) {
@@ -324,7 +472,8 @@
   }
   function updateSetMeta(set) {
     var el = $('wb-setmeta-' + set.id.replace(/[^a-z0-9]+/gi, '_'));
-    if (el) el.textContent = '（★ ' + markCountOf(set) + ' / ' + set.cards.length + '枚）';
+    if (el) el.textContent = '（★ ' + markCountOf(set) + ' / ' + set.cards.length + '枚）' +
+      (isConquered(set) ? ' 👑制覇！' : '');
   }
   function renderSetCards(set, list) {
     list.innerHTML = '';
@@ -363,7 +512,15 @@
   }
   function toggleMark(ref) {
     var i = state.marks.indexOf(ref);
-    if (i >= 0) { state.marks.splice(i, 1); } else { state.marks.push(ref); }
+    if (i >= 0) {
+      state.marks.splice(i, 1);
+    } else {
+      state.marks.push(ref);
+      ensureDayStats();
+      state.dayStats.adds++;
+      checkMission();
+      checkConquests();
+    }
     save();
     renderStatus();
   }
@@ -497,10 +654,14 @@
     $('wb-known').style.display = 'inline-block';
     $('wb-still').style.display = 'inline-block';
     ensureDaily();
+    ensureDayStats();
     if (state.flipDaily.keys.indexOf(ref) < 0) {
       state.flipDaily.keys.push(ref);
+      state.dayStats.flips++;
       earn(1);
     }
+    recordStudy();
+    checkMission();
     save();
     renderStatus();
   }
@@ -528,11 +689,18 @@
   $('wb-flip').addEventListener('click', flip);
   $('wb-known').addEventListener('click', function () {
     var ref = currentRef();
-    if (state.known.indexOf(ref) < 0) state.known.push(ref);
+    if (state.known.indexOf(ref) < 0) {
+      state.known.push(ref);
+      ensureDayStats();
+      state.dayStats.knowns++;
+    }
     if (state.rewarded.indexOf(ref) < 0) {
       state.rewarded.push(ref);
       earn(2);
     }
+    recordStudy();
+    checkMission();
+    checkConquests();
     save();
     renderStatus();
     advance();
@@ -549,6 +717,158 @@
   });
   $('wb-again').addEventListener('click', function () { startStudy(0); });
   $('wb-tobook').addEventListener('click', function () { showView('book'); });
+
+  /* ---------- sugoroku (coin sink) ---------- */
+  var DICE_COST = 10, BONUS_BACK = 5, PLANE_JUMP = 4, LAP_BONUS = 30;
+  var SQUARES = [
+    { name: '東京', msg: 'スタート＆ゴールは東京。ここから世界一周の旅がはじまるよ。まずは単語帳にカードを集めよう！' },
+    { name: 'ソウル', msg: 'キムチで元気チャージ！ 勉強も少しずつ、毎日続けるのがコツだよ。' },
+    { name: '北京', msg: '万里の長城は一日にしてならず。単語も一歩ずつ積み上げていこう。' },
+    { name: '上海', msg: '高層ビルみたいに、知識も高く積み上げていこう！' },
+    { name: '台北', msg: '小籠包でひと休み。休むのも勉強のうちだよ。' },
+    { name: '香港', msg: '夜景がきれいな街。今日覚えた単語も、きらっと光るはず。' },
+    { name: 'バンコク', msg: 'トゥクトゥクで風を切ろう。「まだ」のカードも風で飛ばしてしまおう！' },
+    { name: 'シンガポール', type: 'bonus', msg: 'マーライオンがコインをくれた！ ボーナスマスだよ。' },
+    { name: 'デリー', msg: 'カレーの香りで目が覚める！ 眠いときは顔を洗って再開だ。' },
+    { name: 'ドバイ', type: 'plane', msg: '飛行機に乗ってひとっとび！ 数マス先へワープするよ。' },
+    { name: 'イスタンブール', msg: 'アジアとヨーロッパの境目の街。苦手分野との境目も越えていこう。' },
+    { name: 'カイロ', msg: 'ピラミッドは石の積み重ね。毎日の5分が大きな山になるよ。' },
+    { name: 'アテネ', msg: 'オリンピックのふるさと。本番で力を出すには日々の練習だね。' },
+    { name: 'ローマ', msg: 'すべての道はローマに通ず。復習の道も合格に通じているよ。' },
+    { name: 'バルセロナ', msg: 'サグラダ・ファミリアはいまも建築中。あなたの知識もまだまだ建築中！' },
+    { name: 'パリ', type: 'bonus', msg: 'エッフェル塔の近くでコインを拾った！ ボーナスマスだよ。' },
+    { name: 'ロンドン', msg: 'ビッグ・ベンの鐘が鳴るよ。学習のリズムも刻んでいこう。' },
+    { name: 'ベルリン', msg: '壁を乗り越えた街。苦手な問題の壁も、きっと越えられる。' },
+    { name: 'ストックホルム', msg: 'ノーベル賞の街。いつか君の努力も表彰ものだよ。' },
+    { name: 'レイキャビク', msg: 'オーロラが見えるかも。暗い夜の勉強も、光る成果につながるよ。' },
+    { name: 'ニューヨーク', msg: '自由の女神が応援している！ 自分のペースで進んでいこう。' },
+    { name: 'シカゴ', msg: '風の街シカゴ。追い風のときは一気に進もう！' },
+    { name: 'ロサンゼルス', msg: 'ハリウッドの星みたいに、君の努力も輝く日が来るよ。' },
+    { name: 'ホノルル', type: 'plane', msg: '南国の飛行機でひとっとび！ 数マス先へワープするよ。' },
+    { name: 'シドニー', type: 'bonus', msg: 'オペラハウスの前でコインを拾った！ ボーナスマスだよ。' },
+    { name: 'オークランド', msg: '羊がいっぱいの国。数を数える前に眠くならないようにね。' },
+    { name: 'ジャカルタ', msg: '赤道直下は暑い！ 勉強の熱も負けてないよ。' },
+    { name: 'マニラ', msg: '海がきれいな街。ゴールはもうすぐ、ラストスパート！' },
+    { name: 'ウランバートル', msg: '大草原を馬で駆けよう。最後まで駆け抜けるよ！' },
+    { name: '大阪', msg: 'ただいま日本！ たこ焼きを食べて、ゴールまであと少し。' }
+  ];
+  var LAP_TITLES = ['世界一周旅行者', '世界を巡る旅人', '世界旅行マスター', '世界一周レジェンド'];
+  function lapTitle(laps) {
+    if (laps < 1) return '';
+    return LAP_TITLES[Math.min(laps, LAP_TITLES.length) - 1];
+  }
+  function ensureSugoroku() {
+    if (!state.sugoroku || typeof state.sugoroku.pos !== 'number' ||
+        state.sugoroku.pos < 0 || state.sugoroku.pos >= SQUARES.length) {
+      state.sugoroku = { pos: 0, laps: 0, visited: [] };
+    }
+    if (typeof state.sugoroku.laps !== 'number' || state.sugoroku.laps < 0) state.sugoroku.laps = 0;
+    if (!Array.isArray(state.sugoroku.visited)) state.sugoroku.visited = [];
+  }
+  function pushVisited(i) {
+    state.sugoroku.visited.push(i);
+    if (state.sugoroku.visited.length > 300) {
+      state.sugoroku.visited = state.sugoroku.visited.slice(-300);
+    }
+  }
+  var rolling = false;
+  function renderSugoroku(msg) {
+    ensureSugoroku();
+    var sg = state.sugoroku;
+    var seen = {};
+    sg.visited.forEach(function (i) { seen[i] = 1; });
+    var board = $('wb-board');
+    board.innerHTML = '';
+    SQUARES.forEach(function (sq, i) {
+      var cell = document.createElement('div');
+      cell.className = 'wb-cell' + (seen[i] ? ' seen' : '') + (i === sg.pos ? ' here' : '');
+      var mark = (i === sg.pos) ? '🐾' : (sq.type === 'plane' ? '✈️' : (sq.type === 'bonus' ? '🎁' : ''));
+      var num = document.createElement('span');
+      num.textContent = (i + 1);
+      var nm = document.createElement('span');
+      nm.className = 'wb-cell-name';
+      nm.textContent = sq.name;
+      var mk = document.createElement('span');
+      mk.textContent = mark;
+      cell.appendChild(num);
+      cell.appendChild(nm);
+      cell.appendChild(mk);
+      board.appendChild(cell);
+    });
+    var st = 'いま ' + (sg.laps + 1) + '周目／現在地：' + SQUARES[sg.pos].name +
+      '（' + (sg.pos + 1) + ' / ' + SQUARES.length + 'マス）／コイン ' + state.coins;
+    if (sg.laps > 0) st += '／これまで ' + sg.laps + '周完了・称号「' + lapTitle(sg.laps) + '」';
+    $('wb-game-status').textContent = st;
+    var btn = $('wb-roll');
+    btn.disabled = rolling || state.coins < DICE_COST;
+    btn.textContent = state.coins >= DICE_COST
+      ? 'サイコロを振る（10コイン）'
+      : 'コインが足りません（勉強して貯めよう）';
+    if (typeof msg === 'string' && msg) {
+      $('wb-game-msg').textContent = msg;
+    } else if (!$('wb-game-msg').textContent) {
+      $('wb-game-msg').textContent = '🐶 ぱぐお「' + SQUARES[sg.pos].msg + '」';
+    }
+  }
+  function settleRoll(step) {
+    ensureSugoroku();
+    var sg = state.sugoroku;
+    var lines = [];
+    var lapped = false;
+    var np = sg.pos + step;
+    if (np >= SQUARES.length) { np -= SQUARES.length; lapped = true; }
+    sg.pos = np;
+    pushVisited(np);
+    var sq = SQUARES[np];
+    lines.push('🎲 ' + step + 'が出た！ ' + sq.name + 'に到着。');
+    lines.push('🐶 ぱぐお「' + sq.msg + '」');
+    if (sq.type === 'bonus') {
+      state.coins += BONUS_BACK;
+      lines.push('🎁 ボーナス！ ' + BONUS_BACK + 'コイン戻ってきた。');
+    }
+    if (sq.type === 'plane') {
+      var wp = np + PLANE_JUMP;
+      if (wp >= SQUARES.length) { wp -= SQUARES.length; lapped = true; }
+      sg.pos = wp;
+      pushVisited(wp);
+      lines.push('✈️ 飛行機でひとっとび！ ' + SQUARES[wp].name + 'に到着。');
+      lines.push('🐶 ぱぐお「' + SQUARES[wp].msg + '」');
+    }
+    if (lapped) {
+      sg.laps++;
+      state.coins += LAP_BONUS;
+      lines.push('🎉 世界一周達成！（' + sg.laps + '周目クリア）称号「' + lapTitle(sg.laps) +
+        '」とボーナス ' + LAP_BONUS + 'コインをゲット！');
+      ga('wordbook_sugoroku_lap');
+    }
+    save();
+    renderStatus();
+    renderSugoroku(lines.join('\n'));
+  }
+  $('wb-roll').addEventListener('click', function () {
+    if (rolling) return;
+    ensureSugoroku();
+    if (state.coins < DICE_COST) { renderSugoroku(); return; }
+    rolling = true;
+    state.coins -= DICE_COST;
+    save();
+    renderStatus();
+    renderSugoroku();
+    ga('wordbook_sugoroku_roll');
+    var faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+    var ticks = 0;
+    var iv = setInterval(function () {
+      $('wb-dice').textContent = faces[Math.floor(Math.random() * 6)];
+      ticks++;
+      if (ticks >= 8) {
+        clearInterval(iv);
+        var step = 1 + Math.floor(Math.random() * 6);
+        $('wb-dice').textContent = faces[step - 1];
+        rolling = false;
+        settleRoll(step);
+      }
+    }, 80);
+  });
 
   /* ---------- data / aikotoba ---------- */
   function encodeState() {
@@ -586,7 +906,7 @@
     $('wb-import-msg').textContent = '復元しました（単語帳 ' + bookRefs().length + '枚）。';
   });
   $('wb-reset').addEventListener('click', function () {
-    if (!confirm('単語帳のデータ（マーク・覚えた記録・コイン・しおり）をすべて消します。よろしいですか？')) return;
+    if (!confirm('単語帳のデータ（マーク・覚えた記録・コイン・しおり・連続学習やすごろくの進み具合）をすべて消します。よろしいですか？')) return;
     state = defaultState();
     save();
     studyReady = false;
@@ -599,6 +919,9 @@
 
   /* ---------- init ---------- */
   ensureDaily();
+  ensureDayStats();
+  ensureMission();
+  ensureSugoroku();
   save();
   renderSets();
   renderStatus();
