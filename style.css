@@ -555,3 +555,5 @@ h2 { font-size: 1.45rem; padding-bottom: 9px; margin-bottom: 20px; }
 .role-badge { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; margin: 0 0 8px; }
 .role-badge.out { background: var(--accent); color: #fff; }
 .role-badge.in { background: #fff; color: #412a68; border: 1.5px solid var(--accent); }
+
+.site-nav a.nav-push { font-weight: 700; color: #fff; background: #5b3a8e; border-radius: 999px; padding: 4px 14px; border-bottom: none; }
