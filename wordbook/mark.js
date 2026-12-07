@@ -187,20 +187,21 @@
       '.fc-stage.fc-pseudo-fs .fc-back,.fc-stage:fullscreen .fc-back{max-height:100%;overflow-y:auto;margin:auto 0;width:100%;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}' +
       '.fc-stage.fc-pseudo-fs .fc-progress,.fc-stage:fullscreen .fc-progress{order:2;flex:none}' +
       '.fc-stage.fc-pseudo-fs .fc-count,.fc-stage:fullscreen .fc-count{order:3;flex:none;margin:2px 0}' +
-      '.fc-stage.fc-pseudo-fs .fc-nav,.fc-stage:fullscreen .fc-nav{order:5;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:8px 0 0;padding:4px 0}' +
-      '.fc-stage.fc-pseudo-fs .fc-nav button,.fc-stage:fullscreen .fc-nav button{padding:8px 13px;font-size:.95rem}' +
+      '.fc-stage.fc-pseudo-fs .fc-nav,.fc-stage:fullscreen .fc-nav{order:5;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:10px 0 0;padding:6px 0}' +
+      '.fc-stage.fc-pseudo-fs .fc-nav button,.fc-stage:fullscreen .fc-nav button{padding:15px 19px;font-size:1.05rem}' +
       '.fc-stage.fc-pseudo-fs .fc-done,.fc-stage:fullscreen .fc-done{order:6;flex:none}' +
       /* コマンドボタン配置（2026-12-07 Ikeda指示）:
-         1段目=「解説はこちら」（通常サイズ）／
+         1段目=「解説はこちら」（一段大きく）／
          2段目=まだ・答えを見る・覚えた／
          3段目=未習得のみ・シャッフル（どちらもチェックボックス）。
-         自作単語帳への入れる／外すはカード右上の★切替ボタンで行う */
-      '.fc-stage .fc-nav{flex-direction:column;align-items:stretch}' +
-      '.fc-nav-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%;box-sizing:border-box}' +
-      '.fc-nav-row1{justify-content:flex-start}' +
+         全段中央揃え。自作単語帳への入れる／外すはカード右上の★切替ボタンで行う。
+         カードを少し小さくし、ボタンスペースは約1.5倍に広げる */
+      '.fc-stage .fc-nav{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:20px;margin-top:16px}' +
+      '.fc-nav-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;width:100%;box-sizing:border-box;justify-content:center}' +
+      '.fc-stage .fc-nav button{padding:17px 20px;font-size:1.08rem;line-height:1.3}' +
       /* まだ=赤（覚えた=緑と対。固定背景＋白文字でダークモードでも沈まない） */
       '.fc-stage .fc-nav button#fc-still{background:#b03a3a;border-color:#b03a3a;color:#fff}' +
-      '.fc-nav-row3 label{font-size:.95rem}' +
+      '.fc-nav-row3 label{font-size:1.02rem;padding:6px 0}' +
       /* 前へ・次へは通常表示でもカード左右の矢印（全画面と同じ置き方） */
       '.fc-card{padding-left:48px;padding-right:48px}' +
       '#fc-prev,#fc-next{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:64px;border-radius:12px;font-size:0;background:#fff;border:1px solid #5b3a8e;color:#5b3a8e;cursor:pointer}' +
@@ -208,16 +209,13 @@
       '#fc-prev::after{content:"‹";font-size:1.8rem;line-height:1}' +
       '#fc-next::after{content:"›";font-size:1.8rem;line-height:1}' +
       '#fc-prev:disabled,#fc-next:disabled{opacity:.35;cursor:default}' +
-      '.fc-nav-row2{justify-content:center}' +
-      '.fc-nav-row3{justify-content:flex-start}' +
-      '.fc-nav-row3 .fc-nav-right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}' +
-      '.fc-nav-row label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}' +
-      '.fc-nav-row input[type="checkbox"]{width:20px;height:20px;accent-color:#5b3a8e;cursor:pointer}' +
-      '.fc-explain{margin:0;text-align:left}' +
+      '.fc-nav-row label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}' +
+      '.fc-nav-row input[type="checkbox"]{width:24px;height:24px;accent-color:#5b3a8e;cursor:pointer}' +
+      '.fc-explain{margin:0;text-align:center}' +
       '.fc-explain a.fc-explain-off{background:#e8e2f2;color:#7a6f92;pointer-events:none}' +
       '.fc-exit{display:none;position:fixed;top:12px;left:12px;z-index:10000;padding:10px 16px;border-radius:999px;border:1px solid #5b3a8e;background:#fff;color:#5b3a8e;font-weight:700;cursor:pointer}' +
       '.fc-stage.fc-pseudo-fs .fc-exit,.fc-stage:fullscreen .fc-exit{display:block}' +
-      '.fc-explain a{display:inline-block;padding:9px 18px;border-radius:999px;background:#5b3a8e;color:#fff;font-weight:700;text-decoration:none}';
+      '.fc-explain a{display:inline-block;padding:16px 32px;border-radius:999px;background:#5b3a8e;line-height:1.3;color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;white-space:nowrap}';
     document.head.appendChild(st2);
 
     var fsBtn = document.createElement('button');
@@ -381,17 +379,18 @@
     var st3 = document.createElement('style');
     st3.textContent =
       '.fc-stage{position:relative}' +
-      '.fc-card{min-height:340px;display:flex;flex-direction:column;justify-content:center;text-align:center}' +
+      '.fc-card{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-top:56px}' +
       /* 表裏の文字色を統一（表 .fc-word の #5b3a8e に裏を合わせる。カード背景は白固定なのでダークモードでも沈まない） */
       '.fc-card .fc-meaning{color:#5b3a8e}' +
       '.fc-topbar{display:flex;gap:8px;justify-content:flex-end;margin:0 0 10px;flex-wrap:wrap}' +
       '.fc-topbar button,.fc-topbar a{padding:8px 14px;border-radius:999px;border:1px solid #5b3a8e;background:#fff;color:#5b3a8e;cursor:pointer;font-size:.92rem;text-decoration:none;font-weight:700}' +
-      '.fc-corner{position:absolute;z-index:5;width:46px;height:46px;border-radius:12px;border:1px solid #5b3a8e;background:#fff;color:#5b3a8e;font-size:1.25rem;cursor:pointer;line-height:1}' +
+      /* 右上★は文字付きピル型「☆（自作単語帳に入れる）」で役割が分かる形に */
+      '.fc-corner{position:absolute;z-index:5;border-radius:999px;border:1px solid #5b3a8e;background:#fff;color:#5b3a8e;font-size:.85rem;font-weight:700;cursor:pointer;line-height:1.2;padding:9px 14px;white-space:nowrap}' +
       '.fc-corner-bookmark{top:10px;right:10px}' +
       '.fc-corner-bookmark.on{background:#5b3a8e;color:#fff}' +
       '.fc-progress{height:8px;background:#e8e2f2;border-radius:999px;margin:14px 0 4px;overflow:hidden}' +
       '.fc-progress i{display:block;height:100%;background:#5b3a8e;border-radius:999px;transition:width .25s}' +
-      '.fc-count{text-align:right}' +
+      '.fc-count{text-align:center}' +
       '.fc-mascot{right:auto;left:12px}';
     document.head.appendChild(st3);
     var topbar = document.createElement('div');
@@ -410,6 +409,7 @@
     stage.insertBefore(topbar, stage.firstChild);
     var bm = document.createElement('button');
     bm.type='button'; bm.className='fc-corner fc-corner-bookmark'; bm.id='fc-bookmark';
+    bm.textContent = '☆（自作単語帳に入れる）';
     bm.setAttribute('aria-label','自作単語帳に入れる');
     bm.title = '自作単語帳に入れる';
     bm.setAttribute('aria-pressed','false');
@@ -422,7 +422,7 @@
     function paintCorner(){
       var k = currentKey(); var st = load();
       var on = k !== null && st.marks.indexOf(k) >= 0;
-      bm.textContent = on ? '★' : '☆';
+      bm.textContent = on ? '★（自作単語帳から外す）' : '☆（自作単語帳に入れる）';
       bm.classList.toggle('on', on);
       bm.setAttribute('aria-pressed', on ? 'true' : 'false');
       bm.setAttribute('aria-label', on ? '自作単語帳に入っています。タップで外す' : '自作単語帳に入れる');
@@ -451,7 +451,7 @@
       '.fc-stage.fc-pseudo-fs .fc-word,.fc-stage:fullscreen .fc-word{font-size:1.15rem;margin:8px 0 2px}' +
       '.fc-stage.fc-pseudo-fs .fc-count,.fc-stage:fullscreen .fc-count{font-size:.9rem}' +
       '.fc-stage.fc-pseudo-fs .fc-explain,.fc-stage:fullscreen .fc-explain{margin-top:2px}' +
-      '.fc-stage.fc-pseudo-fs .fc-explain a,.fc-stage:fullscreen .fc-explain a{padding:5px 14px;font-size:.9rem}' +
+      '.fc-stage.fc-pseudo-fs .fc-explain a,.fc-stage:fullscreen .fc-explain a{padding:8px 22px;font-size:.98rem}' +
       '.fc-stage.fc-pseudo-fs .fc-nav,.fc-stage:fullscreen .fc-nav{margin-top:4px;gap:6px}' +
       '.fc-stage.fc-pseudo-fs .fc-nav button,.fc-stage:fullscreen .fc-nav button{padding:6px 11px;font-size:.88rem}}';
     document.head.appendChild(st4);
