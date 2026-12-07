@@ -219,7 +219,7 @@
       '.fc-stage.fc-pseudo-fs .fc-nav,.fc-stage:fullscreen .fc-nav{order:5;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:10px 0 0;padding:6px 0;gap:20px}' +
       '.fc-stage.fc-pseudo-fs .fc-nav button,.fc-stage:fullscreen .fc-nav button{padding:15px 19px;font-size:1.05rem}' +
       '.fc-stage.fc-pseudo-fs .fc-done,.fc-stage:fullscreen .fc-done{order:6;flex:none}' +
-      /* コマンドボタン配置（2026-12-07 Ikeda指示）:
+      /* コマンドボタン配置（2026-12-07 運営方針）:
          1段目=「解説はこちら」（一段大きく）／
          2段目=まだ・答えを見る・覚えた／
          3段目=未習得のみ・シャッフル（どちらもチェックボックス）。
@@ -390,11 +390,13 @@
         explainA.href = anchor.charAt(0) === '/' ? anchor : ex.base + '#' + anchor;
         explainA.className = '';
         explainA.textContent = '解説はこちら →';
+        explainP.style.display = '';
         explainA.removeAttribute('aria-disabled');
       } else {
         explainA.removeAttribute('href');
         explainA.className = 'fc-explain-off';
-        explainA.textContent = '解説はこちら（準備中）';
+        explainA.textContent = '解説はこちら →';
+        explainP.style.display = 'none';
         explainA.setAttribute('aria-disabled', 'true');
       }
       prevBtn.disabled = (window.pos <= 0);
