@@ -165,10 +165,27 @@
   if (stage && flipBtn && fcCard) {
     var st2 = document.createElement('style');
     st2.textContent =
-      '.fc-stage.fc-pseudo-fs{position:fixed;inset:0;z-index:9999;background:#fdfbf7;color:#26231f;overflow:auto;padding:16px;box-sizing:border-box;max-width:none}' +
-      '.fc-stage:fullscreen{background:#fdfbf7;color:#26231f;overflow:auto;padding:16px;box-sizing:border-box;max-width:none}' +
-      '.fc-stage.fc-pseudo-fs .fc-card,.fc-stage:fullscreen .fc-card{min-height:46vh;display:flex;flex-direction:column;justify-content:center}' +
-      '@media (prefers-color-scheme:dark){.fc-stage.fc-pseudo-fs,.fc-stage:fullscreen{background:#211e1a;color:#f0ebe2}}' +
+      /* 全画面は固定レイアウト：上=カード固定表示、下=コマンドバー固定。
+         画面全体はスクロールせず、長いカード本文だけカード内でスクロールする */
+      'html.fc-fs-lock,body.fc-fs-lock{overflow:hidden!important;overscroll-behavior:none}' +
+      '.fc-stage.fc-pseudo-fs{position:fixed;top:0;left:0;right:0;bottom:0;height:100dvh;z-index:9999}' +
+      '.fc-stage.fc-pseudo-fs,.fc-stage:fullscreen{display:flex!important;flex-direction:column;overflow:hidden;margin:0!important;' +
+      'background:#fdfbf7;color:#26231f;padding:56px 12px 10px;box-sizing:border-box;max-width:none;touch-action:none;overscroll-behavior:none}' +
+      '.fc-stage:fullscreen{height:100dvh}' +
+      '@media (prefers-color-scheme:dark){.fc-stage.fc-pseudo-fs,.fc-stage:fullscreen{background:#211e1a;color:#f0ebe2}' +
+      '.fc-stage.fc-pseudo-fs .fc-count,.fc-stage:fullscreen .fc-count{color:#b8b0a2}}' +
+      '.fc-stage.fc-pseudo-fs .fc-topbar,.fc-stage:fullscreen .fc-topbar,' +
+      '.fc-stage.fc-pseudo-fs .wbk-open,.fc-stage:fullscreen .wbk-open,' +
+      '.fc-stage.fc-pseudo-fs .wbk-bulk,.fc-stage:fullscreen .wbk-bulk{display:none}' +
+      '.fc-stage.fc-pseudo-fs .fc-card,.fc-stage:fullscreen .fc-card{order:1;flex:1 1 auto;min-height:0;margin:0;overflow:hidden;padding-left:52px;padding-right:52px}' +
+      '.fc-stage.fc-pseudo-fs .fc-front,.fc-stage:fullscreen .fc-front,' +
+      '.fc-stage.fc-pseudo-fs .fc-back,.fc-stage:fullscreen .fc-back{max-height:100%;overflow-y:auto;margin:auto 0;width:100%;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}' +
+      '.fc-stage.fc-pseudo-fs .fc-progress,.fc-stage:fullscreen .fc-progress{order:2;flex:none}' +
+      '.fc-stage.fc-pseudo-fs .fc-count,.fc-stage:fullscreen .fc-count{order:3;flex:none;margin:2px 0}' +
+      '.fc-stage.fc-pseudo-fs .fc-explain,.fc-stage:fullscreen .fc-explain{order:4;flex:none;margin:6px 0 0}' +
+      '.fc-stage.fc-pseudo-fs .fc-nav,.fc-stage:fullscreen .fc-nav{order:5;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:8px 0 0;padding:4px 0}' +
+      '.fc-stage.fc-pseudo-fs .fc-nav button,.fc-stage:fullscreen .fc-nav button{padding:8px 13px;font-size:.95rem}' +
+      '.fc-stage.fc-pseudo-fs .fc-done,.fc-stage:fullscreen .fc-done{order:6;flex:none}' +
       '.fc-explain{margin:10px 0 0;text-align:center}' +
       '.fc-explain a.fc-explain-off{background:#e8e2f2;color:#7a6f92;pointer-events:none}' +
       '.fc-exit{display:none;position:fixed;top:12px;left:12px;z-index:10000;padding:10px 16px;border-radius:999px;border:1px solid #5b3a8e;background:#fff;color:#5b3a8e;font-weight:700;cursor:pointer}' +
@@ -201,7 +218,29 @@
     function fsActive() {
       return !!(document.fullscreenElement || stage.classList.contains('fc-pseudo-fs'));
     }
-    function fsPaint() { fsBtn.textContent = fsActive() ? '✕ 全画面を終了' : '⛶ 全画面'; }
+    var savedScrollY = null;
+    function fsPaint() {
+      fsBtn.textContent = fsActive() ? '✕ 全画面を終了' : '⛶ 全画面';
+      var lock = fsActive();
+      document.documentElement.classList.toggle('fc-fs-lock', lock);
+      document.body.classList.toggle('fc-fs-lock', lock);
+      if (lock && savedScrollY === null) {
+        savedScrollY = window.scrollY || 0;
+        document.body.style.position = 'fixed';
+        document.body.style.top = (-savedScrollY) + 'px';
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+      } else if (!lock && savedScrollY !== null) {
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        window.scrollTo(0, savedScrollY);
+        savedScrollY = null;
+      }
+    }
     fsBtn.addEventListener('click', function () {
       if (document.fullscreenElement) { document.exitFullscreen(); return; }
       if (stage.classList.contains('fc-pseudo-fs')) { stage.classList.remove('fc-pseudo-fs'); fsPaint(); return; }
@@ -254,7 +293,6 @@
       '.fc-corner{position:absolute;z-index:5;width:46px;height:46px;border-radius:12px;border:1px solid #5b3a8e;background:#fff;color:#5b3a8e;font-size:1.25rem;cursor:pointer;line-height:1}' +
       '.fc-corner-bookmark{top:10px;right:10px}' +
       '.fc-corner-bookmark.on{background:#5b3a8e;color:#fff}' +
-      '.fc-corner-check{bottom:10px;right:10px;border-color:#2e4a3a;color:#2e4a3a}' +
       '.fc-progress{height:8px;background:#e8e2f2;border-radius:999px;margin:14px 0 4px;overflow:hidden}' +
       '.fc-progress i{display:block;height:100%;background:#5b3a8e;border-radius:999px;transition:width .25s}' +
       '.fc-count{text-align:right}' +
@@ -279,14 +317,6 @@
     bm.setAttribute('aria-label','自作単語帳に追加');
     bm.addEventListener('click', function(e){ e.stopPropagation(); btn.click(); paintCorner(); });
     fcCard.appendChild(bm);
-    var ck = document.createElement('button');
-    ck.type='button'; ck.className='fc-corner fc-corner-check'; ck.id='fc-check';
-    ck.textContent='✓'; ck.setAttribute('aria-label','覚えた');
-    ck.addEventListener('click', function(e){
-      e.stopPropagation();
-      var k=document.getElementById('fc-known'); if(k) k.click();
-    });
-    fcCard.appendChild(ck);
     var prog = document.createElement('div');
     prog.className='fc-progress'; prog.innerHTML='<i id="fc-progress-bar"></i>';
     var cntEl = document.getElementById('fc-count');
@@ -306,14 +336,22 @@
     /* 全画面時の配置：カードいっぱい・左右矢印・下部操作バー・枚数中央 */
     var st4 = document.createElement('style');
     st4.textContent =
-      '.fc-stage.fc-pseudo-fs .fc-card,.fc-stage:fullscreen .fc-card{min-height:62vh}' +
       '.fc-stage.fc-pseudo-fs .fc-count,.fc-stage:fullscreen .fc-count{text-align:center;font-size:1.05rem}' +
       '.fc-stage.fc-pseudo-fs #fc-prev,.fc-stage:fullscreen #fc-prev{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}' +
       '.fc-stage.fc-pseudo-fs #fc-next,.fc-stage:fullscreen #fc-next{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}' +
       '.fc-stage.fc-pseudo-fs #fc-prev::after,.fc-stage:fullscreen #fc-prev::after{content:"‹";font-size:2rem}' +
       '.fc-stage.fc-pseudo-fs #fc-next::after,.fc-stage:fullscreen #fc-next::after{content:"›";font-size:2rem}' +
-      '.fc-stage.fc-pseudo-fs .fc-nav,.fc-stage:fullscreen .fc-nav{position:sticky;bottom:0;background:inherit;padding:10px 0}' +
-      '@media (max-width:560px){.fc-stage.fc-pseudo-fs #fc-prev,.fc-stage:fullscreen #fc-prev,.fc-stage.fc-pseudo-fs #fc-next,.fc-stage:fullscreen #fc-next{width:44px;height:64px}}';
+      '@media (max-width:560px){.fc-stage.fc-pseudo-fs #fc-prev,.fc-stage:fullscreen #fc-prev,.fc-stage.fc-pseudo-fs #fc-next,.fc-stage:fullscreen #fc-next{width:44px;height:64px}}' +
+      /* 低い画面（横向き等）ではコマンドバーを詰めて全ボタンを見せる */
+      '@media (max-height:520px){' +
+      '.fc-stage.fc-pseudo-fs,.fc-stage:fullscreen{padding-top:50px}' +
+      '.fc-stage.fc-pseudo-fs .fc-front .fc-meta:last-child,.fc-stage:fullscreen .fc-front .fc-meta:last-child{display:none}' +
+      '.fc-stage.fc-pseudo-fs .fc-word,.fc-stage:fullscreen .fc-word{font-size:1.15rem;margin:8px 0 2px}' +
+      '.fc-stage.fc-pseudo-fs .fc-count,.fc-stage:fullscreen .fc-count{font-size:.9rem}' +
+      '.fc-stage.fc-pseudo-fs .fc-explain,.fc-stage:fullscreen .fc-explain{margin-top:2px}' +
+      '.fc-stage.fc-pseudo-fs .fc-explain a,.fc-stage:fullscreen .fc-explain a{padding:5px 14px;font-size:.9rem}' +
+      '.fc-stage.fc-pseudo-fs .fc-nav,.fc-stage:fullscreen .fc-nav{margin-top:4px;gap:6px}' +
+      '.fc-stage.fc-pseudo-fs .fc-nav button,.fc-stage:fullscreen .fc-nav button{padding:6px 11px;font-size:.88rem}}';
     document.head.appendChild(st4);
     document.querySelectorAll('.fc-front .fc-meta').forEach(function (el) {
       if (el.textContent.indexOf('タップすると答え') >= 0)
