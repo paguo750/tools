@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信託とは｜信託受益権・受託者の義務と証券化での使い方｜ぱぐおとお勉強</title>
+<meta name="description" content="信託の仕組み、委託者・受託者・受益者の役割、信託財産の独立性、信託受益権と金商法、受託者の忠実・善管注意・分別管理義務、信託業法の免許と登録を解説します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/shintaku-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="信託とは｜信託受益権・受託者の義務と証券化での使い方｜ぱぐおとお勉強">
+<meta property="og:description" content="信託の仕組み、委託者・受託者・受益者の役割、信託財産の独立性、信託受益権と金商法、受託者の忠実・善管注意・分別管理義務、信託業法の免許と登録を解説します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/shintaku-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#f3eefc;border-radius:12px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#2e2440}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜104 法務 論点解説</p>
+    <h1>信託とは｜信託受益権・受託者の義務と証券化での使い方</h1>
+    <p class="lead">信託は、不動産を信託銀行などに預け、賃料収入を受け取る権利（信託受益権）を投資家が持つ形で、証券化の土台として広く使われます。財産の独立性と受託者の義務が試験の中心です。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>信託は<strong>委託者が財産を受託者に移し、受託者が受益者のために管理・運用する</strong>仕組みです。</li>
+    <li><strong>信託財産は受託者の固有財産と別</strong>に扱われ、受託者が倒れても原則として守られます（倒産隔離）。</li>
+    <li>信託受益権は<strong>みなし有価証券</strong>で、販売・募集には第二種金融商品取引業などの規制が関わります。</li>
+    <li>受託者には<strong>忠実義務・善管注意義務・分別管理義務</strong>があり、信託業は原則<strong>免許制</strong>、管理型信託業は登録制です。</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#shintaku-toha">信託とは――委託者・受託者・受益者の役割</a></li>
+    <li><a href="#dokuritsusei-juekiken">信託財産の独立性と信託受益権</a></li>
+    <li><a href="#juekiken-shokenka">受益権が証券化で使われる理由と金商法の規制</a></li>
+    <li><a href="#chujitsu-zenkan">受託者の忠実義務と善管注意義務</a></li>
+    <li><a href="#bunbetsu-kanri-menkyo">分別管理義務と、信託業法の免許・登録</a></li>
+    <li><a href="#shintaku-kaisha-shoken">信託会社と信託銀行・受益証券発行信託</a></li>
+    <li><a href="#jiko-shintaku-joto">自己信託と受益権譲渡の対抗要件</a></li>
+    <li><a href="#shintaku-toki-tosan-kakuri">信託登記と、倒産隔離に役立つ理由</a></li>
+  </ol>
+
+  <section class="cluster-term" id="shintaku-toha">
+    <h2>信託とは――委託者・受託者・受益者の役割</h2>
+<p>信託とは、委託者が財産を受託者に移し、受託者が受益者のためにその財産を管理・運用する仕組みです（信託法2条）。たとえば、ビルを信託銀行に預け、賃料収入を受け取る権利を投資家が持つ形が不動産信託です。</p><p>登場人物は3人です。委託者は財産を預ける人、受託者は預かって管理する人、受益者は利益を受ける人です。不動産信託では、売り手が委託者兼当初の受益者になり、受益権を投資家へ売る流れが一般的です。</p><p>間違えやすい点は、財産の名義が受託者に移ることです。ただし受託者は自分の財産として自由に使えるわけではなく、受益者のために管理する義務を負います。名義と利益の帰属が分かれるのが信託の核心です。</p><p>たとえば、企業が自社ビルを信託銀行に信託すると、登記上の所有者は信託銀行になりますが、賃料収入は受益権を持つ側に帰属します。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-houmu.html">104 法務 単語カード</a>の81・82番</p>
+  </section>
+  <section class="cluster-term" id="dokuritsusei-juekiken">
+    <h2>信託財産の独立性と信託受益権</h2>
+<p>信託財産の独立性とは、信託財産が受託者の固有財産とは別に扱われることです。受託者が倒れても、原則として信託財産は守られ、受託者の債権者が信託財産を差し押さえることはできません（信託法25条）。</p><p>信託受益権とは、信託財産から利益を受ける権利です。不動産信託では、賃料や売却代金を受け取る権利が受益権になります。受益者は不動産そのものではなく、この権利を持ちます。</p><p>試験では、独立性が「受託者の倒産から信託財産を守る」方向に働く点が問われます。逆に、信託財産に対する債権者は、信託財産に強制執行できる場合がある点も境目になります。</p><p>たとえば、受託者である信託会社が経営破綻しても、預かっていたビルは信託財産として切り離され、受益者の権利は原則として守られます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-houmu.html">104 法務 単語カード</a>の83・84番</p>
+  </section>
+  <section class="cluster-term" id="juekiken-shokenka">
+    <h2>受益権が証券化で使われる理由と金商法の規制</h2>
+<p>不動産信託受益権が証券化で使われるのは、不動産そのものではなく受益権を売買することで、投資家が不動産の収入に参加できるからです。登記や管理は受託者が担うため、投資家が直接不動産を所有する手間がありません。</p><p>信託受益権は、金融商品取引法上のみなし有価証券に当たります。そのため、販売や募集には第二種金融商品取引業などの規制が関わります。受益権の売買が、金融商品の取引として扱われる点が重要です。</p><p>間違えやすい点は、受益権の売買でも不動産取得税などの税金の扱いが不動産の売買と異なることです。器の形によって税金や規制が変わるため、ヴィークルの比較でよく問われます。</p><p>たとえば、J-REITや私募ファンドが信託受益権の形で不動産を持つのは、管理の担い手と投資家の権利を分け、売買をしやすくするためです。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-houmu.html">104 法務 単語カード</a>の85・86番</p>
+  </section>
+  <section class="cluster-term" id="chujitsu-zenkan">
+    <h2>受託者の忠実義務と善管注意義務</h2>
+<p>受託者の忠実義務とは、受託者が受益者の利益のためだけに行動しなければならない義務です（信託法30条）。自分の利益や第三者の利益を優先してはいけません。信託財産を自分のものにしたり、受益者と利益がぶつかる取引をしたりすることは、原則として禁止されます（同法31条）。</p><p>善管注意義務とは、受託者が専門家としてふさわしい注意をもって信託財産を管理する義務です（信託法29条）。賃料の回収や修繕の手配を怠ると、責任が問われます。信託行為で注意義務の程度を変えることは、原則としてできません。</p><p>二つの義務の違いを押さえてください。忠実義務は「誰のために行動するか」、善管注意義務は「どれだけ注意して管理するか」の問題です。試験ではこの切り分けが問われます。</p><p>たとえば、受託者が信託のビルを自分の会社に安く売る行為は忠実義務違反、賃料の滞納を放置して回収を怠る行為は善管注意義務違反として問題になります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-houmu.html">104 法務 単語カード</a>の87・88番</p>
+  </section>
+  <section class="cluster-term" id="bunbetsu-kanri-menkyo">
+    <h2>分別管理義務と、信託業法の免許・登録</h2>
+<p>分別管理義務とは、信託財産と受託者自身の財産を分けて管理する義務です（信託法34条）。お金や帳簿を混ぜると誰の財産か分からなくなり、受益者が損をします。不動産は信託の登記で、金銭は計算を明らかにする方法で分けるのが基本です。</p><p>信託業法では、信託業は原則として内閣総理大臣の免許が必要です（信託業法3条）。ただし、財産の管理だけを行う管理型信託業は、登録で足りる場合があります（同法7条）。運用の裁量があるかどうかで、免許と登録が分かれます。</p><p>間違えやすい点は、免許と登録の対象の違いです。裁量を持って運用する信託は免許、管理に限る信託は登録。数字ではなく「裁量の有無」で判断するのが境目です。</p><p>たとえば、信託銀行が不動産の管理・処分まで任される信託を引き受ける場合は免許の世界、保存や性質を変えない利用だけの信託は管理型として登録の世界になります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-houmu.html">104 法務 単語カード</a>の89・90番</p>
+  </section>
+  <section class="cluster-term" id="shintaku-kaisha-shoken">
+    <h2>信託会社と信託銀行・受益証券発行信託</h2>
+<p>信託会社は信託業法の免許で信託業務を行い、信託銀行は銀行が兼営の認可を受けて信託業務も行います。どちらも受託者になれます。銀行が信託を営むには、銀行業務とは別に兼営法の認可が必要な点がポイントです。</p><p>受益証券発行信託とは、受益権を表示する証券を発行する信託です（信託法185条）。受益権を証券の形にすることで、譲渡や管理をしやすくします。証券化商品の土台として使われることがあります。</p><p>間違えやすい点は、受益証券を発行できるのが信託行為に定めがある場合に限られることです。すべての信託で当然に証券が出るわけではありません。</p><p>たとえば、受益権を小口に分けて多くの投資家に売る場合、受益証券の形にすると、権利の移転や管理が証券の仕組みで処理できます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-houmu.html">104 法務 単語カード</a>の91・92番</p>
+  </section>
+  <section class="cluster-term" id="jiko-shintaku-joto">
+    <h2>自己信託と受益権譲渡の対抗要件</h2>
+<p>自己信託とは、委託者が自ら受託者になる信託です（信託法3条3号）。公正証書などの方法で設定し、財産を自分の固有財産と分ける形になります。契約の相手方がいない分、方式が厳格に定められている点が特徴です。</p><p>信託受益権の譲渡の対抗要件は、受託者への通知または受託者の承諾が基本です（信託法94条）。第三者に対抗するには、確定日付のある証書によることが必要です。債権譲渡の対抗要件と似た考え方です。</p><p>試験では、対抗要件の相手が「受託者」である点が問われます。受益権を買った人は、受託者に知らせなければ、受託者から分配を受けられない場面があり得ます。</p><p>たとえば、投資家同士で受益権を売買したら、受託者である信託銀行へ通知して、分配先の変更を確実にしておく必要があります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-houmu.html">104 法務 単語カード</a>の93・94番</p>
+  </section>
+  <section class="cluster-term" id="shintaku-toki-tosan-kakuri">
+    <h2>信託登記と、倒産隔離に役立つ理由</h2>
+<p>不動産の信託登記とは、不動産が信託財産であることを登記簿に示す登記です。所有権移転登記と合わせて行い、第三者にも信託であることが分かります。登記の信託目録には、委託者・受託者・受益者や信託の目的などが記録されます。</p><p>信託が倒産隔離に役立つのは、信託財産が委託者や受託者の固有財産と切り離されるためです。委託者が倒れても、信託財産は原則としてその債権者から守られます。証券化で信託が使われる大きな理由です。</p><p>ただし、委託者が支配を残しすぎるなど実態によっては、真正譲渡の問題が残ります。形が信託でも、実質が借入に近いと判断されれば、倒産隔離の効果が否定される場面があり得ます。形式と実質の両方を見るのが試験の視点です。</p><p>たとえば、売り手がビルを信託して受益権を投資家に売った後、売り手が倒産しても、ビルは信託財産として切り離され、投資家の受益権は原則として守られます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-houmu.html">104 法務 単語カード</a>の95・96番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/104-houmu.html">104 法務 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：信託法2条・3条・25条・29条〜31条・34条・94条・185条、信託業法2条・3条・7条、金融機関の信託業務の兼営等に関する法律、金融商品取引法2条2項（いずれもe-Gov法令検索で照合、2026年12月8日確認）。過去問の問題文・選択肢の転載はありません。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
