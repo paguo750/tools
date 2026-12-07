@@ -53,6 +53,7 @@
   btn.id = 'wbk-toggle';
 
   var bulkPaint = null;
+  var cornerPaint = null;
   var nav = document.querySelector('.fc-nav');
   if (nav) {
     nav.appendChild(btn);
@@ -75,7 +76,7 @@
     btn.disabled = (k === null);
   }
 
-  btn.addEventListener('click', function () {
+  function toggleMark() {
     var k = currentKey();
     if (k === null) return;
     var s = load();
@@ -84,7 +85,9 @@
     save(s);
     update();
     if (bulkPaint) bulkPaint();
-  });
+    if (cornerPaint) cornerPaint();
+  }
+  btn.addEventListener('click', toggleMark);
 
   function setRefs() {
     var refs = [];
@@ -117,6 +120,7 @@
       missing.forEach(function (r) { s.marks.push(r); });
       save(s);
       update();
+      if (cornerPaint) cornerPaint();
       paintBulk();
       msg.textContent = missing.length + '枚追加しました（単語帳は合計' + s.marks.length + '枚）';
       var undo = document.createElement('button');
@@ -127,6 +131,7 @@
         s2.marks = s2.marks.filter(function (r) { return missing.indexOf(r) < 0; });
         save(s2);
         update();
+        if (cornerPaint) cornerPaint();
         paintBulk();
         msg.textContent = '一括追加を取り消しました（単語帳は合計' + s2.marks.length + '枚）';
       });
@@ -184,18 +189,17 @@
       '.fc-stage.fc-pseudo-fs .fc-count,.fc-stage:fullscreen .fc-count{order:3;flex:none;margin:2px 0}' +
       '.fc-stage.fc-pseudo-fs .fc-nav,.fc-stage:fullscreen .fc-nav{order:5;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:8px 0 0;padding:4px 0}' +
       '.fc-stage.fc-pseudo-fs .fc-nav button,.fc-stage:fullscreen .fc-nav button{padding:8px 13px;font-size:.95rem}' +
-      '.fc-stage.fc-pseudo-fs .fc-nav-row1 .wbk-toggle,.fc-stage:fullscreen .fc-nav-row1 .wbk-toggle{padding:9px 4px;font-size:.78rem}' +
       '.fc-stage.fc-pseudo-fs .fc-done,.fc-stage:fullscreen .fc-done{order:6;flex:none}' +
-      /* コマンドボタン3段配置（2026-12-07 Ikeda指示）:
-         1段目=左「解説はこちら」右「自作単語帳に入れる」／
+      /* コマンドボタン配置（2026-12-07 Ikeda指示）:
+         1段目=「解説はこちら」（通常サイズ）／
          2段目=まだ・答えを見る・覚えた／
-         3段目=未習得のみ・シャッフル（どちらもチェックボックス）＋前へ・次へ・全画面 */
+         3段目=未習得のみ・シャッフル（どちらもチェックボックス）。
+         自作単語帳への入れる／外すはカード右上の★切替ボタンで行う */
       '.fc-stage .fc-nav{flex-direction:column;align-items:stretch}' +
       '.fc-nav-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%;box-sizing:border-box}' +
-      '.fc-nav-row1{justify-content:space-between}' +
-      '.fc-nav-row1 .fc-explain{flex:1 1 0;min-width:0;box-sizing:border-box}' +
-      '.fc-nav-row1 .fc-explain a{display:block;text-align:center;padding:9px 4px;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}' +
-      '.fc-nav-row1 .wbk-toggle{flex:1 1 0;min-width:0;margin-left:0;padding:9px 4px;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:999px;box-sizing:border-box}' +
+      '.fc-nav-row1{justify-content:flex-start}' +
+      /* まだ=赤（覚えた=緑と対。固定背景＋白文字でダークモードでも沈まない） */
+      '.fc-stage .fc-nav button#fc-still{background:#b03a3a;border-color:#b03a3a;color:#fff}' +
       '.fc-nav-row3 label{font-size:.95rem}' +
       /* 前へ・次へは通常表示でもカード左右の矢印（全画面と同じ置き方） */
       '.fc-card{padding-left:48px;padding-right:48px}' +
@@ -328,7 +332,9 @@
       }
       var row1 = row('fc-nav-row1');
       row1.appendChild(explainP);
-      row1.appendChild(btn);
+      /* 下段の「自作単語帳に入れる」ボタンは置かない（右上★が切替ボタン）。
+         btn 自体は表示せず、状態保持用に外しておく */
+      btn.remove();
       var row2 = row('fc-nav-row2');
       if (stillBtn) row2.appendChild(stillBtn);
       row2.appendChild(flipBtn);
@@ -376,6 +382,8 @@
     st3.textContent =
       '.fc-stage{position:relative}' +
       '.fc-card{min-height:340px;display:flex;flex-direction:column;justify-content:center;text-align:center}' +
+      /* 表裏の文字色を統一（表 .fc-word の #5b3a8e に裏を合わせる。カード背景は白固定なのでダークモードでも沈まない） */
+      '.fc-card .fc-meaning{color:#5b3a8e}' +
       '.fc-topbar{display:flex;gap:8px;justify-content:flex-end;margin:0 0 10px;flex-wrap:wrap}' +
       '.fc-topbar button,.fc-topbar a{padding:8px 14px;border-radius:999px;border:1px solid #5b3a8e;background:#fff;color:#5b3a8e;cursor:pointer;font-size:.92rem;text-decoration:none;font-weight:700}' +
       '.fc-corner{position:absolute;z-index:5;width:46px;height:46px;border-radius:12px;border:1px solid #5b3a8e;background:#fff;color:#5b3a8e;font-size:1.25rem;cursor:pointer;line-height:1}' +
@@ -402,8 +410,10 @@
     stage.insertBefore(topbar, stage.firstChild);
     var bm = document.createElement('button');
     bm.type='button'; bm.className='fc-corner fc-corner-bookmark'; bm.id='fc-bookmark';
-    bm.setAttribute('aria-label','自作単語帳に追加');
-    bm.addEventListener('click', function(e){ e.stopPropagation(); btn.click(); paintCorner(); });
+    bm.setAttribute('aria-label','自作単語帳に入れる');
+    bm.title = '自作単語帳に入れる';
+    bm.setAttribute('aria-pressed','false');
+    bm.addEventListener('click', function(e){ e.stopPropagation(); toggleMark(); });
     fcCard.appendChild(bm);
     var prog = document.createElement('div');
     prog.className='fc-progress'; prog.innerHTML='<i id="fc-progress-bar"></i>';
@@ -414,11 +424,15 @@
       var on = k !== null && st.marks.indexOf(k) >= 0;
       bm.textContent = on ? '★' : '☆';
       bm.classList.toggle('on', on);
+      bm.setAttribute('aria-pressed', on ? 'true' : 'false');
+      bm.setAttribute('aria-label', on ? '自作単語帳に入っています。タップで外す' : '自作単語帳に入れる');
+      bm.title = on ? '自作単語帳に入っています（タップで外す）' : '自作単語帳に入れる';
       var bar = document.getElementById('fc-progress-bar');
       if (bar && window.deck.length) bar.style.width = ((window.pos+1)/window.deck.length*100) + '%';
     }
     if (fcCount) new MutationObserver(paintCorner)
       .observe(fcCount, {childList:true, characterData:true, subtree:true});
+    cornerPaint = paintCorner;
     paintCorner();
 
     /* 全画面時の配置：カードいっぱい・左右矢印・下部操作バー・枚数中央 */
