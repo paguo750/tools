@@ -187,7 +187,7 @@
       '.fc-stage.fc-pseudo-fs .fc-back,.fc-stage:fullscreen .fc-back{max-height:100%;overflow-y:auto;margin:auto 0;width:100%;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}' +
       '.fc-stage.fc-pseudo-fs .fc-progress,.fc-stage:fullscreen .fc-progress{order:2;flex:none}' +
       '.fc-stage.fc-pseudo-fs .fc-count,.fc-stage:fullscreen .fc-count{order:3;flex:none;margin:2px 0}' +
-      '.fc-stage.fc-pseudo-fs .fc-nav,.fc-stage:fullscreen .fc-nav{order:5;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:10px 0 0;padding:6px 0}' +
+      '.fc-stage.fc-pseudo-fs .fc-nav,.fc-stage:fullscreen .fc-nav{order:5;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:10px 0 0;padding:6px 0;gap:20px}' +
       '.fc-stage.fc-pseudo-fs .fc-nav button,.fc-stage:fullscreen .fc-nav button{padding:15px 19px;font-size:1.05rem}' +
       '.fc-stage.fc-pseudo-fs .fc-done,.fc-stage:fullscreen .fc-done{order:6;flex:none}' +
       /* コマンドボタン配置（2026-12-07 Ikeda指示）:
@@ -196,12 +196,13 @@
          3段目=未習得のみ・シャッフル（どちらもチェックボックス）。
          全段中央揃え。自作単語帳への入れる／外すはカード右上の★切替ボタンで行う。
          カードを少し小さくし、ボタンスペースは約1.5倍に広げる */
-      '.fc-stage .fc-nav{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:20px;margin-top:16px}' +
+      '.fc-stage .fc-nav{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px;margin-top:10px}' +
       '.fc-nav-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;width:100%;box-sizing:border-box;justify-content:center}' +
       '.fc-stage .fc-nav button{padding:17px 20px;font-size:1.08rem;line-height:1.3}' +
       /* まだ=赤（覚えた=緑と対。固定背景＋白文字でダークモードでも沈まない） */
       '.fc-stage .fc-nav button#fc-still{background:#b03a3a;border-color:#b03a3a;color:#fff}' +
-      '.fc-nav-row3 label{font-size:1.02rem;padding:6px 0}' +
+      '.fc-nav-row2 button{flex:1 1 0;max-width:170px;padding-left:6px;padding-right:6px;white-space:nowrap}' +
+      '.fc-nav-row3 label{font-size:1.02rem;padding:9px 16px;border:1px solid #c9bde0;border-radius:999px;background:#fff;color:#26231f}' +
       /* 前へ・次へは通常表示でもカード左右の矢印（全画面と同じ置き方） */
       '.fc-card{padding-left:48px;padding-right:48px}' +
       '#fc-prev,#fc-next{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:64px;border-radius:12px;font-size:0;background:#fff;border:1px solid #5b3a8e;color:#5b3a8e;cursor:pointer}' +
@@ -382,8 +383,12 @@
       '.fc-card{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-top:56px}' +
       /* 表裏の文字色を統一（表 .fc-word の #5b3a8e に裏を合わせる。カード背景は白固定なのでダークモードでも沈まない） */
       '.fc-card .fc-meaning{color:#5b3a8e}' +
-      '.fc-topbar{display:flex;gap:8px;justify-content:flex-end;margin:0 0 10px;flex-wrap:wrap}' +
-      '.fc-topbar button,.fc-topbar a{padding:8px 14px;border-radius:999px;border:1px solid #5b3a8e;background:#fff;color:#5b3a8e;cursor:pointer;font-size:.92rem;text-decoration:none;font-weight:700}' +
+      '.fc-topbar{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}' +
+      '.fc-topbar-sub{display:flex;gap:8px;justify-content:flex-end}' +
+      '.fc-fs-cta{display:block;width:100%;padding:16px 12px;border-radius:14px;border:2px solid #5b3a8e;background:#5b3a8e;color:#fff;cursor:pointer;text-align:center;box-shadow:0 4px 14px rgba(91,58,142,.28)}' +
+      '.fc-fs-cta b{display:block;font-size:1.18rem;line-height:1.35}' +
+      '.fc-fs-cta span{display:block;font-size:.88rem;font-weight:400;opacity:.92;margin-top:3px}' +
+      '.fc-topbar-sub button,.fc-topbar-sub a{padding:8px 14px;border-radius:999px;border:1px solid #5b3a8e;background:#fff;color:#5b3a8e;cursor:pointer;font-size:.92rem;text-decoration:none;font-weight:700}' +
       /* 右上★は文字付きピル型「☆（自作単語帳に入れる）」で役割が分かる形に */
       '.fc-corner{position:absolute;z-index:5;border-radius:999px;border:1px solid #5b3a8e;background:#fff;color:#5b3a8e;font-size:.85rem;font-weight:700;cursor:pointer;line-height:1.2;padding:9px 14px;white-space:nowrap}' +
       '.fc-corner-bookmark{top:10px;right:10px}' +
@@ -395,7 +400,8 @@
     document.head.appendChild(st3);
     var topbar = document.createElement('div');
     topbar.className = 'fc-topbar';
-    var tbFs = document.createElement('button'); tbFs.type='button'; tbFs.textContent='⛶ 全画面';
+    var tbFs = document.createElement('button'); tbFs.type='button'; tbFs.className='fc-fs-cta';
+    tbFs.innerHTML = '<b>⛶ 全画面表示に切り替える</b><span>全画面表示がおすすめです。集中して勉強できます</span>';
     tbFs.addEventListener('click', function(){ fsBtn.click(); });
     var tbList = document.createElement('a');
     tbList.textContent = '一覧';
@@ -405,7 +411,9 @@
       var q = document.querySelector('[data-tab="quiz"]');
       if (q) { q.click(); q.scrollIntoView({behavior:'smooth'}); }
     });
-    topbar.appendChild(tbFs); topbar.appendChild(tbList); topbar.appendChild(tbQuiz);
+    var tbSub = document.createElement('div'); tbSub.className='fc-topbar-sub';
+    tbSub.appendChild(tbList); tbSub.appendChild(tbQuiz);
+    topbar.appendChild(tbFs); topbar.appendChild(tbSub);
     stage.insertBefore(topbar, stage.firstChild);
     var bm = document.createElement('button');
     bm.type='button'; bm.className='fc-corner fc-corner-bookmark'; bm.id='fc-bookmark';
