@@ -224,7 +224,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 
 <section id="view-add" style="display:none">
   <h2>カードを追加する</h2>
-  <p>セットを開いて、必要なカードに★を付けてください。「このセットを全部単語帳に追加」でセットごと一括追加、「このセットを全部単語帳から外す」で一括解除もできます。★は各カードのページでも付け外しできます。付けたカードは「わたしの単語帳」に集まります。</p>
+  <p>資格のボタンを押して開き、セットを選んで必要なカードに★を付けてください。「このセットを全部単語帳に追加」でセットごと一括追加、「このセットを全部単語帳から外す」で一括解除もできます。★は各カードのページでも付け外しできます。付けたカードは「わたしの単語帳」に集まります。</p>
   <div id="wb-sets"></div>
 </section>
 
@@ -529,17 +529,53 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     });
     return c;
   }
+  var addGroups = [];
+  function updateGroupMeta(gi) {
+    var g = addGroups[gi];
+    if (!g) return;
+    var el = $('wb-groupmeta-' + gi);
+    if (!el) return;
+    var cards = 0, marks = 0;
+    g.sets.forEach(function (set) { cards += set.cards.length; marks += markCountOf(set); });
+    el.textContent = '（' + g.sets.length + 'セット・' + cards + '枚／★ ' + marks + '枚）';
+  }
   function renderSets() {
     var wrap = $('wb-sets');
     wrap.innerHTML = '';
-    var lastGroup = null;
+    addGroups = [];
+    var byGroup = {};
     DATA.sets.forEach(function (set) {
-      if (set.group !== lastGroup) {
-        lastGroup = set.group;
-        var h = document.createElement('h3');
-        h.textContent = lastGroup;
-        wrap.appendChild(h);
-      }
+      var gname = set.group || set.subject || 'その他';
+      if (!byGroup[gname]) { byGroup[gname] = { name: gname, sets: [] }; addGroups.push(byGroup[gname]); }
+      byGroup[gname].sets.push(set);
+    });
+    addGroups.forEach(function (g, gi) {
+      var sec = document.createElement('div');
+      sec.className = 'wb-bookgroup';
+      var head = document.createElement('button');
+      head.type = 'button';
+      head.className = 'wb-bookgroup-head';
+      head.setAttribute('aria-expanded', 'false');
+      var label = document.createElement('span');
+      label.textContent = '▶ ' + g.name;
+      var cnt = document.createElement('span');
+      cnt.className = 'wb-bookgroup-count';
+      cnt.id = 'wb-groupmeta-' + gi;
+      head.appendChild(label);
+      head.appendChild(cnt);
+      var body = document.createElement('div');
+      body.className = 'wb-bookgroup-body';
+      body.style.display = 'none';
+      head.addEventListener('click', function () {
+        var open = body.style.display !== 'none';
+        body.style.display = open ? 'none' : 'block';
+        head.setAttribute('aria-expanded', open ? 'false' : 'true');
+        label.textContent = (open ? '▶ ' : '▼ ') + g.name;
+      });
+      sec.appendChild(head);
+      sec.appendChild(body);
+      wrap.appendChild(sec);
+      g.sets.forEach(function (set) {
       var det = document.createElement('details');
       det.className = 'wb-set';
       var sum = document.createElement('summary');
@@ -562,11 +598,16 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
           renderSetCards(set, list);
         }
       });
-      wrap.appendChild(det);
+      body.appendChild(det);
       updateSetMeta(set);
+      });
+      updateGroupMeta(gi);
     });
   }
   function updateSetMeta(set) {
+    addGroups.forEach(function (g, gi) {
+      if (g.sets.indexOf(set) >= 0) updateGroupMeta(gi);
+    });
     var el = $('wb-setmeta-' + set.id.replace(/[^a-z0-9]+/gi, '_'));
     if (el) el.textContent = '（★ ' + markCountOf(set) + ' / ' + set.cards.length + '枚）' +
       (isConquered(set) ? ' 👑制覇！' : '');
