@@ -182,11 +182,34 @@
       '.fc-stage.fc-pseudo-fs .fc-back,.fc-stage:fullscreen .fc-back{max-height:100%;overflow-y:auto;margin:auto 0;width:100%;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}' +
       '.fc-stage.fc-pseudo-fs .fc-progress,.fc-stage:fullscreen .fc-progress{order:2;flex:none}' +
       '.fc-stage.fc-pseudo-fs .fc-count,.fc-stage:fullscreen .fc-count{order:3;flex:none;margin:2px 0}' +
-      '.fc-stage.fc-pseudo-fs .fc-explain,.fc-stage:fullscreen .fc-explain{order:4;flex:none;margin:6px 0 0}' +
       '.fc-stage.fc-pseudo-fs .fc-nav,.fc-stage:fullscreen .fc-nav{order:5;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:8px 0 0;padding:4px 0}' +
       '.fc-stage.fc-pseudo-fs .fc-nav button,.fc-stage:fullscreen .fc-nav button{padding:8px 13px;font-size:.95rem}' +
+      '.fc-stage.fc-pseudo-fs .fc-nav-row1 .wbk-toggle,.fc-stage:fullscreen .fc-nav-row1 .wbk-toggle{padding:9px 4px;font-size:.78rem}' +
       '.fc-stage.fc-pseudo-fs .fc-done,.fc-stage:fullscreen .fc-done{order:6;flex:none}' +
-      '.fc-explain{margin:10px 0 0;text-align:center}' +
+      /* コマンドボタン3段配置（2026-12-07 Ikeda指示）:
+         1段目=左「解説はこちら」右「自作単語帳に入れる」／
+         2段目=まだ・答えを見る・覚えた／
+         3段目=未習得のみ・シャッフル（どちらもチェックボックス）＋前へ・次へ・全画面 */
+      '.fc-stage .fc-nav{flex-direction:column;align-items:stretch}' +
+      '.fc-nav-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%;box-sizing:border-box}' +
+      '.fc-nav-row1{justify-content:space-between}' +
+      '.fc-nav-row1 .fc-explain{flex:1 1 0;min-width:0;box-sizing:border-box}' +
+      '.fc-nav-row1 .fc-explain a{display:block;text-align:center;padding:9px 4px;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}' +
+      '.fc-nav-row1 .wbk-toggle{flex:1 1 0;min-width:0;margin-left:0;padding:9px 4px;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:999px;box-sizing:border-box}' +
+      '.fc-nav-row3 label{font-size:.95rem}' +
+      /* 前へ・次へは通常表示でもカード左右の矢印（全画面と同じ置き方） */
+      '.fc-card{padding-left:48px;padding-right:48px}' +
+      '#fc-prev,#fc-next{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:64px;border-radius:12px;font-size:0;background:#fff;border:1px solid #5b3a8e;color:#5b3a8e;cursor:pointer}' +
+      '#fc-prev{left:6px}#fc-next{right:6px}' +
+      '#fc-prev::after{content:"‹";font-size:1.8rem;line-height:1}' +
+      '#fc-next::after{content:"›";font-size:1.8rem;line-height:1}' +
+      '#fc-prev:disabled,#fc-next:disabled{opacity:.35;cursor:default}' +
+      '.fc-nav-row2{justify-content:center}' +
+      '.fc-nav-row3{justify-content:flex-start}' +
+      '.fc-nav-row3 .fc-nav-right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}' +
+      '.fc-nav-row label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}' +
+      '.fc-nav-row input[type="checkbox"]{width:20px;height:20px;accent-color:#5b3a8e;cursor:pointer}' +
+      '.fc-explain{margin:0;text-align:left}' +
       '.fc-explain a.fc-explain-off{background:#e8e2f2;color:#7a6f92;pointer-events:none}' +
       '.fc-exit{display:none;position:fixed;top:12px;left:12px;z-index:10000;padding:10px 16px;border-radius:999px;border:1px solid #5b3a8e;background:#fff;color:#5b3a8e;font-weight:700;cursor:pointer}' +
       '.fc-stage.fc-pseudo-fs .fc-exit,.fc-stage:fullscreen .fc-exit{display:block}' +
@@ -197,17 +220,19 @@
     fsBtn.type = 'button';
     fsBtn.id = 'fc-fullscreen';
     fsBtn.textContent = '⛶ 全画面';
-    flipBtn.parentNode.appendChild(fsBtn);
+    fsBtn.style.display = 'none';
     var prevBtn = document.createElement('button');
-    prevBtn.type = 'button'; prevBtn.id = 'fc-prev'; prevBtn.textContent = '← 前のカード';
+    prevBtn.type = 'button'; prevBtn.id = 'fc-prev'; prevBtn.textContent = '← 前へ';
+    prevBtn.setAttribute('aria-label', '前のカード');
     var nextBtn = document.createElement('button');
-    nextBtn.type = 'button'; nextBtn.id = 'fc-next'; nextBtn.textContent = '次のカード →';
-    flipBtn.parentNode.insertBefore(prevBtn, flipBtn);
-    flipBtn.parentNode.insertBefore(nextBtn, flipBtn.nextSibling);
-    prevBtn.addEventListener('click', function () {
+    nextBtn.type = 'button'; nextBtn.id = 'fc-next'; nextBtn.textContent = '次へ →';
+    nextBtn.setAttribute('aria-label', '次のカード');
+    prevBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
       if (window.pos > 0) { window.pos--; window.showCard(); }
     });
-    nextBtn.addEventListener('click', function () {
+    nextBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
       if (window.pos < window.deck.length - 1) { window.pos++; window.showCard(); }
     });
     var exitBtn = document.createElement('button');
@@ -220,7 +245,9 @@
     }
     var savedScrollY = null;
     function fsPaint() {
-      fsBtn.textContent = fsActive() ? '✕ 全画面を終了' : '⛶ 全画面';
+      /* 全画面の開始は上部バーのボタン、終了は左上の「元の画面に戻す」。
+         下部コマンドには全画面ボタンを出さない */
+      fsBtn.style.display = 'none';
       var lock = fsActive();
       document.documentElement.classList.toggle('fc-fs-lock', lock);
       document.body.classList.toggle('fc-fs-lock', lock);
@@ -254,9 +281,70 @@
     var explainP = document.createElement('p');
     explainP.className = 'fc-explain';
     var explainA = document.createElement('a');
-    explainA.textContent = '詳しい解説はこちら →';
+    explainA.textContent = '解説はこちら →';
     explainP.appendChild(explainA);
-    stage.appendChild(explainP);
+
+    /* コマンドボタンを3段に組み替える（通常表示・全画面とも同じ配置） */
+    if (nav) {
+      var stillBtn = document.getElementById('fc-still');
+      var knownBtn = document.getElementById('fc-known');
+      var unlearned = document.getElementById('fc-unlearned');
+      var unlearnedLabel = unlearned ? unlearned.closest('label') : null;
+      /* シャッフルはボタンからチェックボックスの切替式へ。
+         チェックでシャッフル有効、外すと元の並びに戻る */
+      var shuffleLabel = document.createElement('label');
+      var shuffleCheck = document.createElement('input');
+      shuffleCheck.type = 'checkbox';
+      shuffleCheck.id = 'fc-shuffle-check';
+      shuffleLabel.appendChild(shuffleCheck);
+      shuffleLabel.appendChild(document.createTextNode(' シャッフル'));
+      function applyShuffle() {
+        var d = window.deck.slice();
+        for (var i = d.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = d[i]; d[i] = d[j]; d[j] = t;
+        }
+        window.deck = d;
+        window.pos = 0;
+        window.showCard();
+      }
+      shuffleCheck.addEventListener('change', function () {
+        if (shuffleCheck.checked) { applyShuffle(); }
+        else if (typeof window.buildDeck === 'function') { window.buildDeck(); }
+      });
+      if (unlearned) {
+        /* 未習得のみの切替でデッキが作り直されたら、シャッフル中は掛け直す */
+        unlearned.addEventListener('change', function () {
+          if (shuffleCheck.checked) applyShuffle();
+        });
+      }
+      var oldShuffle = document.getElementById('fc-shuffle');
+      if (oldShuffle) oldShuffle.remove();
+
+      function row(cls) {
+        var r = document.createElement('div');
+        r.className = 'fc-nav-row ' + cls;
+        return r;
+      }
+      var row1 = row('fc-nav-row1');
+      row1.appendChild(explainP);
+      row1.appendChild(btn);
+      var row2 = row('fc-nav-row2');
+      if (stillBtn) row2.appendChild(stillBtn);
+      row2.appendChild(flipBtn);
+      if (knownBtn) row2.appendChild(knownBtn);
+      var row3 = row('fc-nav-row3');
+      if (unlearnedLabel) row3.appendChild(unlearnedLabel);
+      row3.appendChild(shuffleLabel);
+      nav.appendChild(row1);
+      nav.appendChild(row2);
+      nav.appendChild(row3);
+      nav.appendChild(fsBtn);
+      fcCard.appendChild(prevBtn);
+      fcCard.appendChild(nextBtn);
+    } else {
+      stage.appendChild(explainP);
+    }
 
     function paintFlip() {
       var flippedNow = fcCard.classList.contains('flipped');
@@ -267,12 +355,12 @@
       if (anchor) {
         explainA.href = ex.base + '#' + anchor;
         explainA.className = '';
-        explainA.textContent = '詳しい解説はこちら →';
+        explainA.textContent = '解説はこちら →';
         explainA.removeAttribute('aria-disabled');
       } else {
         explainA.removeAttribute('href');
         explainA.className = 'fc-explain-off';
-        explainA.textContent = '詳しい解説はこちら（準備中）';
+        explainA.textContent = '解説はこちら（準備中）';
         explainA.setAttribute('aria-disabled', 'true');
       }
       prevBtn.disabled = (window.pos <= 0);
