@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>投資法人・TMKの会計とは｜利益超過分配、一時差異等調整引当額、FFO・NAV・LTVを解説｜ぱぐおとお勉強</title>
+<meta name="description" content="投資法人（J-REIT）とTMKの会計について、利益超過分配と出資総額控除、分配可能額、税会不一致と一時差異等調整引当額、積立金、特定資産、優先出資と特定社債、FFO・NAV・LTVまで整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/toshi-hojin-kaikei-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="投資法人・TMKの会計とは｜利益超過分配、一時差異等調整引当額、FFO・NAV・LTVを解説｜ぱぐおとお勉強">
+<meta property="og:description" content="投資法人（J-REIT）とTMKの会計について、利益超過分配と出資総額控除、分配可能額、税会不一致と一時差異等調整引当額、積立金、特定資産、優先出資と特定社債、FFO・NAV・LTVまで整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/toshi-hojin-kaikei-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#f3eefc;border-radius:12px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#2e2440}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜104 会計・税務 論点解説</p>
+    <h1>投資法人・TMKの会計とは｜利益超過分配、一時差異等調整引当額、FFO・NAV・LTVを解説</h1>
+    <p class="lead">投資法人は利益を投資主へ分配する器、TMKは特定資産を流動化する器です。どちらも通常の事業会社と違い、分配できる額の計算と、会計上の利益と税務上の所得のずれへの対応が中心論点になります。減価償却で利益より現金が残る構造から順に追います。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>投資法人は分配前提の器。減価償却で利益より現金が多く残るため、利益超過分配が論点になる</li>
+    <li>利益超過分配は出資の払戻し部分を含み、出資総額控除として資本の減少で表す</li>
+    <li>税会不一致への調整項目が一時差異等調整引当額・積立金。導管性（90％超配当）維持と結び付く</li>
+    <li>TMKは特定資産の流動化専用。優先出資は配当、特定社債は利息で、損失負担の順序が違う</li>
+    <li>FFOは現金収益力、NAVは時価ベース純資産、LTVは負債割合。定義の分子・分母を押さえる</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#bunpai-zentei-rieki-choka">分配前提の会計と利益超過分配</a></li>
+    <li><a href="#shusshi-sogaku-kojo">出資総額控除と利益超過分配の理由</a></li>
+    <li><a href="#bunpai-kano-gaku-zeikai">分配可能額の基礎と税会不一致</a></li>
+    <li><a href="#ichiji-saichosei-tsumitatekin">一時差異等調整引当額と積立金の役割</a></li>
+    <li><a href="#tmk-tokutei-shisan">TMKの会計上の特徴と特定資産</a></li>
+    <li><a href="#yusen-shusshi-shasai-hikaku">優先出資と特定社債、投資法人との違い</a></li>
+    <li><a href="#ffo-nav">FFOとNAV：現金収益力と時価純資産</a></li>
+    <li><a href="#kariire-ltv">借入れの注意点とLTV</a></li>
+  </ol>
+
+  <section class="cluster-term" id="bunpai-zentei-rieki-choka">
+    <h2>分配前提の会計と利益超過分配</h2>
+<p>投資法人（J-REIT）の会計の特徴は、稼いだ利益を内部に貯めるのではなく投資主へ分配することを前提とし、分配可能額の計算が重要になる点です。不動産の減価償却費は現金支出を伴わない費用なので、会計上の利益よりも手元現金が多く残り、利益と税務上の所得にも差が出ます。</p><p>利益超過分配とは、当期の利益を超えて分配し、出資の払戻しに当たる部分を含む分配のことです。投信法137条で一定の要件のもと認められており、利益の分配とは区別されます。投資主側では、元本の払戻しとして扱われる部分が生じます。</p><p>具体例です。当期純利益が100、減価償却費が40で現金が140残ったとします。分配を120にすれば、利益100を超える20が利益超過分配です。現金があるからといって全額が利益の分配になるわけではない、という区別が試験の核になります。</p><p>間違えやすいのは、利益超過分配を「利益が出ていないのに無理に配ること」と捉える点です。実態は減価償却で残った現金の還元であることが多く、分配の原資が利益か元本かを見分けることが問われます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の57・58番</p>
+  </section>
+  <section class="cluster-term" id="shusshi-sogaku-kojo">
+    <h2>出資総額控除と利益超過分配の理由</h2>
+<p>出資総額控除とは、利益を超えた分配部分を投資法人の出資総額から控除する処理です。分配原資が利益ではなく元本であることを、資本の減少として貸借対照表に表します。利益剰余金から出す通常の分配とは、減る項目が違います。</p><p>投資法人が利益超過分配を行う主な理由は、減価償却費が現金支出を伴わないため、利益より現金が多く残る場合があるからです。その現金を投資主へ還元し、分配利回りを高める目的で使われます。一時的な減益期に分配を安定させる使い方もあります。</p><p>例で見ます。出資総額1,000、利益剰余金100の投資法人が130を分配すると、100は利益剰余金から、超過30は出資総額控除で出資総額が970になります。分配総額だけ見て「利益130」と読むのは誤りです。</p><p>試験では、利益超過分配の税務上の扱いと結び付けて問われます。後述の一時差異等調整引当額を伴う部分は配当等として扱われ、伴わない部分は出資の払戻しとして扱われる、という境目が重要です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の59・60番</p>
+  </section>
+  <section class="cluster-term" id="bunpai-kano-gaku-zeikai">
+    <h2>分配可能額の基礎と税会不一致</h2>
+<p>投資法人の分配可能額は、貸借対照表上の純資産や利益剰余金などを基礎に、投信法や投資法人の計算に関する規則の範囲で決まります。現金があれば無制限に分配できるわけではなく、債権者保護のための制限があります。利益超過分配にも要件と上限の考え方があります。</p><p>税会不一致とは、会計上の利益と税務上の課税所得が一致しないことです。減価償却の方法、減損損失、引当金の扱いなどが会計と税務で異なると生じます。投資法人では分配額と課税所得の両方に影響するため、通常の会社より重い論点になります。</p><p>典型例は減損損失です。会計上は費用として利益が大きく減っても、税務上は損金にならない場合があり、課税所得は会計利益より大きくなります。逆に、会計で収益を計上しても税務で益金にならない場合は、課税所得の方が小さくなります。</p><p>導管性の90％超配当要件は税務側の配当可能利益を分母にするため、税会不一致があると、会計上は分配できても要件を満たせない、あるいはその逆が起こり得ます。次の調整引当額は、このずれを埋めるために設けられた科目です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の61・62番</p>
+  </section>
+  <section class="cluster-term" id="ichiji-saichosei-tsumitatekin">
+    <h2>一時差異等調整引当額と積立金の役割</h2>
+<p>一時差異等調整引当額は、税務と会計の差により分配可能額と課税所得の調整が必要な場合に使う引当額です。投資法人の計算に関する規則で2015年に新設された科目で、利益超過分配のうち税会不一致の範囲内で利益処分に充当する部分を表します。</p><p>効果は導管性要件の判定にあります。一時差異等調整引当額を伴う利益超過分配は、税務上「配当等の額」として90％超配当要件の分子に含められ、支払配当の損金算入の対象になります。これにより、減損などで会計利益が小さくなっても導管性を維持しやすくなりました。</p><p>積立金（圧縮積立金や一時差異等調整積立金など）は、将来の分配原資の確保や、税務上の圧縮記帳などへの対応のために利益を内部留保するものです。買換え特例の圧縮積立金のように、課税の繰延べと対応させて積み立てるものもあります。</p><p>整理すると、引当額は「利益を超えて分配する側」の調整、積立金は「利益を留保する側」の調整です。どちらも税会不一致のもとで分配と導管性を両立させる道具であり、向きを取り違えないことが試験対策になります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の63・64番</p>
+  </section>
+  <section class="cluster-term" id="tmk-tokutei-shisan">
+    <h2>TMKの会計上の特徴と特定資産</h2>
+<p>TMK（特定目的会社）は、特定資産の取得と証券発行を目的とし、事業範囲が限定される器です。資産流動化計画に基づき、優先出資や特定社債などで資金調達します。資産の流動化に関する法律（資産流動化法）に基づく法人で、一般事業は行えません。</p><p>特定資産とは、TMKが取得して証券化の裏付けとする不動産などの資産です。資産流動化計画に記載され、原則としてその範囲で運用されます。取得する資産や発行する証券の内容は計画で定められ、自由な投資判断で売買を繰り返す器ではありません。</p><p>具体例として、オフィスビル1棟を特定資産とし、優先出資と特定社債で取得資金を調達する案件が典型です。賃料収入から社債利息や配当を支払い、計画期間の終わりに資産を処分して償還・分配します。</p><p>会計上は、計画に基づく限定的な取引しかないため、損益の構造は賃料収入と調達コストが中心になります。試験では、資産流動化計画の存在と事業範囲の限定が、投資法人との違いとして問われます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の65・66番</p>
+  </section>
+  <section class="cluster-term" id="yusen-shusshi-shasai-hikaku">
+    <h2>優先出資と特定社債、投資法人との違い</h2>
+<p>TMKの優先出資は利益配当を受ける出資証券で、特定社債は利息を受ける社債です。損失負担の順序や返済の優先順位が異なり、一般に特定社債が優先的に利息・償還を受け、優先出資がその後ろで配当を受け、損失を先に負担します。</p><p>投資法人とTMKの大きな違いは、投資法人は継続的に物件を取得して運用する器で上場も可能なのに対し、TMKは特定資産の流動化に特化し、原則として一つの流動化案件ごとに使われる点です。投資法人は資産運用会社が運用し、TMKは計画で取引が決まっています。</p><p>例えるなら、投資法人は物件を入れ替えながら続くファンド、TMKは決められた資産と証券で組成される案件の器です。どちらも導管性による二重課税回避の仕組みを持ちますが、継続性と裁量の大きさが違います。</p><p>試験では「TMKは上場できるか」「優先出資は社債か」といった混同が狙われます。優先出資は出資、特定社債は負債、投資法人は継続運用、TMKは案件型、と対で覚えると判断できます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の67・68番</p>
+  </section>
+  <section class="cluster-term" id="ffo-nav">
+    <h2>FFOとNAV：現金収益力と時価純資産</h2>
+<p>FFOはFunds From Operationの略で、当期純利益に減価償却費などを加えた、現金収益力を見る指標です。不動産売却損益の影響を除いて調整するのが一般的で、本業の賃貸事業の稼ぐ力を見るために使われます。1口当たりFFOで分配金との関係を見ることもあります。</p><p>NAVはNet Asset Value、保有不動産を時価評価した場合の純資産価値です。鑑定評価額などに基づく資産時価から負債を引いて求め、投資口価格が割高か割安かを見る材料として使われます。1口当たりNAVと投資口価格の比率がNAV倍率です。</p><p>計算例です。当期純利益100、減価償却費40、不動産売却益10なら、FFOは100＋40−10＝130が目安です。NAVは、資産時価1,200、負債500なら700で、簿価の純資産とは別物である点が重要です。</p><p>間違えやすいのは、FFOを会計基準で定義された利益と考えることです。FFOは開示上の指標で、加減項目は投資法人ごとに注記を確認する必要があります。NAVも鑑定評価の前提に依存する推定値であることを押さえます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の69・70番</p>
+  </section>
+  <section class="cluster-term" id="kariire-ltv">
+    <h2>借入れの注意点とLTV</h2>
+<p>投資法人が借入れを行う場合、借入比率が高すぎると金利上昇や物件価格下落時に財務が悪化します。規約で借入上限を定める場合が多く、LTVなどの指標で管理されます。返済期限の分散や固定金利比率も、財務の安定性を見る材料です。</p><p>LTVはLoan To Valueの略で、総資産に対する借入金などの負債の割合です。LTVが50％なら、資産100億円に対して借入などが50億円あるイメージです。分母に簿価の総資産を使うか、鑑定評価額ベースの資産を使うかで数値が変わります。</p><p>計算例です。総資産200億円、借入金90億円、投資法人債10億円なら、有利子負債は100億円でLTVは50％です。借入金だけを分子にすると45％になり、定義の確認なしに比較すると誤ります。</p><p>試験では、LTVが高いほどレバレッジ効果で分配は増えやすい一方、リスクも高まるという両面が問われます。借入れ自体が禁止されているわけではなく、上限と管理の仕組みがあることが要点です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の71・72番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：投資信託及び投資法人に関する法律（投信法137条等）、投資法人の計算に関する規則、資産の流動化に関する法律、租税特別措置法67条の15。2026年12月8日確認。数値例は学習用の仮定です。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
