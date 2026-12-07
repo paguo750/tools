@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>証券化会計の譲渡判定とは｜リスク負担割合5%ルール・継続的関与・オフバランス化を解説｜ぱぐおとお勉強</title>
+<meta name="description" content="不動産証券化で売却として認められる条件を、リスクと経済価値の移転、リスク負担割合おおむね5%の目安、継続的関与、劣後保有、買戻し・保証、連結消去、ノンリコースと優先劣後構造まで、具体例つきで整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/shokenka-kaikei-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="証券化会計の譲渡判定とは｜リスク負担割合5%ルール・継続的関与・オフバランス化を解説｜ぱぐおとお勉強">
+<meta property="og:description" content="不動産証券化で売却として認められる条件を、リスクと経済価値の移転、リスク負担割合おおむね5%の目安、継続的関与、劣後保有、買戻し・保証、連結消去、ノンリコースと優先劣後構造まで、具体例つきで整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/shokenka-kaikei-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#f3eefc;border-radius:12px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#2e2440}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜104 会計・税務 論点解説</p>
+    <h1>証券化会計の譲渡判定とは｜リスク負担割合5%ルール・継続的関与・オフバランス化を解説</h1>
+    <p class="lead">不動産をSPCへ移しても、会計上「売れた」ことになるとは限りません。鍵は、物件の値下がりリスクと値上がりの利益が、売り手から買い手側へ実質的に移ったかどうかです。このページでは譲渡判定の考え方と、判定で使う数字・契約条項の見方を順に整理します。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>判定の軸は形式ではなく実質。リスクと経済価値のほとんど全てが移転して初めて売却処理になる</li>
+    <li>リスク負担割合＝売り手が残すリスク負担の金額÷譲渡時の適正な価額（時価）。おおむね5%以内が目安</li>
+    <li>継続的関与があるだけで即アウトではない。管理受託のような通常条件の関与と、買戻し・保証のようなリスクを残す関与を分ける</li>
+    <li>売却が認められなければ金融取引（借入）として処理し、物件は貸借対照表に残る</li>
+    <li>SPCを連結する場合は、個別で売却益が出ても連結では内部取引として消去される</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#risk-economic-value">譲渡判定の基本は「リスクと経済価値の移転」</a></li>
+    <li><a href="#risk-ratio-5percent">リスク負担割合と「おおむね5%」の目安</a></li>
+    <li><a href="#continuing-involvement">継続的関与は中身で分ける（管理受託は原則OK）</a></li>
+    <li><a href="#buyback-guarantee">買戻し約束と賃料保証・損失補填の扱い</a></li>
+    <li><a href="#sale-or-financing">売却が認められる場合・認められない場合の処理と連結</a></li>
+    <li><a href="#nonrecourse-subordination">ノンリコースローンと優先劣後構造</a></li>
+    <li><a href="#income-approach-noi">価格評価の土台：収益還元法とNOI</a></li>
+    <li><a href="#dcf-caprate">DCF法とキャップレートの感応度</a></li>
+  </ol>
+
+  <section class="cluster-term" id="risk-economic-value">
+    <h2>譲渡判定の基本は「リスクと経済価値の移転」</h2>
+<p>不動産証券化の会計では、登記や契約書の上で所有権がSPCへ移ったかどうかだけでは売却とは認められません。物件価格が下がったときの損失と、上がったときの利益、つまりリスクと経済価値のほとんど全てが、SPCを通じて投資家など他の者へ移っていることが必要です。これが「リスク・経済価値アプローチ」と呼ばれる考え方です。</p><p>ここで効いてくるのが実質優先の原則です。名義上は売却でも、売り手が値下がりの大半を引き受け続ける契約なら、経済的な中身は「物件を担保にお金を借りた」状態と変わりません。その場合は売却ではなく金融取引として処理します。逆に、適正な価額で譲渡され、リスクと利益がほぼ移っていれば売却処理が認められます。</p><p>売却が認められると、物件は売り手の貸借対照表から外れます。これがオフバランス化です。ただしオフバランス化は目的ではなく結果です。リスクを多く残したまま帳簿からだけ消すことはできない、という順序を押さえてください。</p><p>試験では「法的に譲渡したから売却益を計上できる」という選択肢が典型的な誤りです。適正な価額での譲渡かどうか、リスクと経済価値が移ったか、という二段構えで判断するのが正しい筋道です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の1・20・12番</p>
+  </section>
+  <section class="cluster-term" id="risk-ratio-5percent">
+    <h2>リスク負担割合と「おおむね5%」の目安</h2>
+<p>リスクがどれだけ残っているかを数字で見る道具がリスク負担割合です。計算は、売り手が継続して負担するリスクの金額を、譲渡した不動産の譲渡時の適正な価額（時価）で割ります。この割合がおおむね5%の範囲内であれば、リスクと経済価値のほとんど全てが移転したと取り扱われます。実務で「5%ルール」と呼ばれる目安です。</p><p>例えば時価100億円の物件を譲渡し、売り手が劣後受益権を4億円分保有するなら、割合は4÷100＝4%で目安の範囲内です。劣後部分は損失を先に受ける部分なので、保有額そのものが「残したリスク」として分子に入ります。保有が8億円なら8%となり、売却処理は難しくなります。</p><p>注意点は、分子に入るのが劣後保有だけではないことです。損失補填や賃料保証、追加出資の約束など、実質的に売り手が負担する金額は合算して考えます。契約書の金額が5%以内でも、別名目で追加負担が残っていれば加味して判断します。</p><p>間違えやすいのは分母です。分母は帳簿価額でも譲渡代金でもなく、譲渡時の適正な価額です。また「5%ちょうどで必ず売却」「5%を超えたら絶対に不可」という硬い線ではなく、「おおむね」という幅のある目安である点も問われます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の2・3・4番</p>
+  </section>
+  <section class="cluster-term" id="continuing-involvement">
+    <h2>継続的関与は中身で分ける（管理受託は原則OK）</h2>
+<p>継続的関与とは、譲渡後も売り手が物件に関わり続けることです。管理業務の受託、買戻しの約束、賃料や残存価額の保証、SPCの証券や劣後出資の保有、譲受人への融資や債務保証などが具体例として挙げられます。</p><p>大事なのは、関与があるだけで売却が否定されるわけではないことです。関与は大きく三つに分けて考えます。買戻し条件付きのように売却が端的に否定されるもの、通常条件の管理業務のようにその限りで移転が認められるもの、そして保証や劣後保有のようにリスク負担割合の計算に取り込むものです。</p><p>売り手が譲渡後もプロパティマネジメントを受託するだけなら、通常は価格変動リスクを負っていません。市場水準の報酬で管理する限り、それだけでは売却処理は否定されにくいとされます。ただし管理契約に賃料減少を補填する条項が付いていれば話は変わり、その補填分はリスク負担として検討します。</p><p>具体例で見ると、同じ「譲渡後も関わる」でも、清掃や賃貸管理の受託は白に近く、空室時の賃料を売り手が穴埋めする契約はグレーから黒に寄ります。試験では関与の有無ではなく、関与の内容を問う形が中心です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の5・6番</p>
+  </section>
+  <section class="cluster-term" id="buyback-guarantee">
+    <h2>買戻し約束と賃料保証・損失補填の扱い</h2>
+<p>買戻し条件付きの譲渡は、継続的関与の中でも重い部類です。将来買い戻すことが約束されていれば、売り手は実質的に物件を手放しておらず、取引の中身は担保付きの資金調達と同様になります。この場合は売却処理を行うことができません。SPC側が売り手へ売り戻す権利を持っている場合も同様に扱われます。</p><p>一方、買戻しの義務はなく、権利や優先買取交渉権を持つだけなら、直ちにリスク負担とは言えません。行使の可能性や価格条件など、実態に基づいて判断します。「買戻し」という言葉が出たら即アウト、と短絡しないことがポイントです。</p><p>賃料保証や損失補填は、物件収益が悪化したときに売り手が負担を引き受ける仕組みです。そのため保証額はリスク負担の金額として数え、5%の目安を超えやすくなります。保証が手厚いほど売却益を計上できない可能性が高まります。</p><p>例えば時価100億円の物件で、売り手が劣後3億円を保有し、さらに賃料保証の負担が3億円と見積もられるなら、合計6億円で割合は6%です。個別には小さく見えても、合算すると目安を超える、という組み合わせ問題が試験では狙われます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の7・8番</p>
+  </section>
+  <section class="cluster-term" id="sale-or-financing">
+    <h2>売却が認められる場合・認められない場合の処理と連結</h2>
+<p>譲渡が認められる場合、売り手は物件を貸借対照表から除き、譲渡代金と帳簿価額の差額を原則として譲渡時の損益に計上します。帳簿価額80億円の物件を100億円で譲渡すれば、差額20億円が売却益の基礎になります。</p><p>認められない場合は金融取引として処理します。物件は貸借対照表に残り、受け取った代金は借入金などの負債として計上します。売却益は計上せず、減価償却や賃料収入も従来どおり売り手側で処理します。「お金は入ったのに利益は出ない」状態になるわけです。</p><p>もう一段の落とし穴が連結です。売り手がSPCを子会社として連結する場合、個別財務諸表で売却益が出ていても、連結財務諸表ではグループ内部の取引として消去されます。物件も損益も、連結上は売っていないのと同じ姿に戻ります。</p><p>試験では「個別で売却処理できた＝連結でも売却益が残る」とする誤りが定番です。譲渡判定（売却か金融取引か）と連結判定（SPCを連結するか）は別の関門で、両方を通って初めて連結上のオフバランス化が実現します。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の9・10・11番</p>
+  </section>
+  <section class="cluster-term" id="nonrecourse-subordination">
+    <h2>ノンリコースローンと優先劣後構造</h2>
+<p>ノンリコースローンは、返済原資が物件の収益や売却代金に限定され、借り手の他の財産には及ばない借入です。貸し手はスポンサーの信用力ではなく、物件そのものの収益力を見て融資します。証券化の資金調達が物件の信用力で成り立つことを象徴する仕組みです。</p><p>優先劣後構造は、投資家側で損失の受け順を決める仕組みです。劣後10億円・優先90億円の構成なら、最初の10億円の損失は劣後投資家が受け、優先投資家は守られます。劣後部分が厚いほど優先部分の安全性は高まり、その分、優先部分の利回りは劣後部分より低くなるのが通常です。</p><p>譲渡判定とのつながりでは、売り手自身が劣後部分を保有すると、その分だけリスクを残したことになります。劣後を第三者が持てばリスクは外へ移り、売り手が持てば分子に残る。同じ劣後でも「誰が持つか」で会計上の意味が逆になる点が重要です。</p><p>間違えやすいのは、優先劣後構造そのものが売却判定を左右するわけではないことです。判定に効くのは売り手の負担分であり、投資家同士の順位付け自体は信用補完の仕組みとして理解してください。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の13・14・15番</p>
+  </section>
+  <section class="cluster-term" id="income-approach-noi">
+    <h2>価格評価の土台：収益還元法とNOI</h2>
+<p>譲渡判定の分母になる「適正な価額」や、劣後保有の割合を測る時価は、収益還元法で評価されることが多いです。基本形は、将来得られる純収益を還元利回りで割って価格を求める方法です。純収益5億円、還元利回り5%なら、価格は5÷0.05＝100億円が目安になります。</p><p>ここでいう純収益の代表がNOI（純営業収益）です。賃料収入などから運営費用を差し引いた、物件そのものの稼ぐ力を表します。借入金の利息や減価償却費は含めません。融資条件や会計上の償却に左右されない、物件単体の収益を見るための指標です。</p><p>試験ポイントは、NOIに入れるものと入れないものの区別です。管理費・修繕費・公租公課・保険料などの運営費用は引きますが、支払利息、元本返済、減価償却費は引きません。ここを混同すると、価格も利回りもずれてしまいます。</p><p>具体例として、賃料収入6億円、運営費用1億円ならNOIは5億円です。ここに支払利息0.8億円を引いてしまうと4.2億円となり、還元利回り5%では価格が84億円まで下がってしまいます。定義の取り違えがそのまま評価額の誤りになる、という意識が大切です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の16・19番</p>
+  </section>
+  <section class="cluster-term" id="dcf-caprate">
+    <h2>DCF法とキャップレートの感応度</h2>
+<p>DCF法は、将来の各年のキャッシュフローと、保有期間末の売却価格（復帰価格）を、割引率で現在価値に直して合計する方法です。賃料の増減、大規模修繕の時期、空室の見通しなど、年ごとの変化を反映しやすいのが特徴です。</p><p>直接還元法の還元利回りはキャップレートとも呼ばれます。価格＝純収益÷キャップレートなので、キャップレートが上がると価格は下がります。純収益5億円で利回りが5%から6%へ上がると、価格は100億円から約83億円（5÷0.06）へ下がります。</p><p>間違えやすいのは方向の取り違えです。利回りが上がることは、買い手がより高い収益率を要求することであり、同じ収益の物件には安い価格しか付かない、という関係です。金利上昇局面で不動産価格に下押し圧力がかかる理由もここにあります。</p><p>譲渡判定の文脈では、時価評価が下がれば分母が小さくなり、同じ劣後保有額でもリスク負担割合は上がります。評価の前提が判定結果を左右するため、適正な価額で譲渡されているかという前提要件と合わせて問われます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>の17・18番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/104-kaikei-zeimu.html">104 会計・税務 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：企業会計基準委員会「移管指針第10号 特別目的会社を活用した不動産の流動化に係る譲渡人の会計処理に関する実務指針」および同Q&A（移管指針第13号）、国土交通省「不動産鑑定評価基準」。2026年12月8日確認。解説は学習用に平易化したもので、個別取引の会計判断は最新の指針本文と専門家への確認が必要です。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
