@@ -231,6 +231,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 <section id="view-book" style="display:none">
   <h2>わたしの単語帳</h2>
   <p id="wb-book-summary"></p>
+  <p id="wb-book-msg" class="wb-bulk-msg"></p>
   <div id="wb-book-list"></div>
   <p><button type="button" class="wb-star on" id="wb-goto-study" style="padding:10px 18px">この単語帳で学習をはじめる</button></p>
 </section>
@@ -744,6 +745,33 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 
   /* ---------- book view ---------- */
   var openBookGroups = {};
+  function bulkRemoveBook(refsToRemove, label) {
+    if (!refsToRemove.length) return;
+    if (!window.confirm(label + 'のカード' + refsToRemove.length + '枚を単語帳からまとめて外しますか？（コインは減りません）')) return;
+    var snapshot = state.marks.slice();
+    state.marks = state.marks.filter(function (r) { return refsToRemove.indexOf(r) < 0; });
+    save();
+    ga('wordbook_bulk_remove_book');
+    renderBook();
+    renderStatus();
+    DATA.sets.forEach(updateSetMeta);
+    bulkPainters.forEach(function (bp) { bp.paint(); });
+    var msg = $('wb-book-msg');
+    msg.textContent = refsToRemove.length + '枚外しました（単語帳は合計' + bookRefs().length + '枚）';
+    var undo = document.createElement('button');
+    undo.type = 'button';
+    undo.textContent = '取り消す';
+    undo.addEventListener('click', function () {
+      state.marks = snapshot;
+      save();
+      renderBook();
+      renderStatus();
+      DATA.sets.forEach(updateSetMeta);
+      bulkPainters.forEach(function (bp) { bp.paint(); });
+      $('wb-book-msg').textContent = '取り消しました（単語帳は合計' + bookRefs().length + '枚）';
+    });
+    msg.appendChild(undo);
+  }
   function renderBook() {
     var refs = bookRefs();
     var total = state.marks.length;
@@ -752,6 +780,17 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       : '全' + refs.length + '枚。資格・科目ごとに分かれています。見たい分類のボタンを押すと開きます。↑↓で順番を変えられます。学習はこの順番で出題されます。';
     var wrap = $('wb-book-list');
     wrap.innerHTML = '';
+    if (refs.length) {
+      var tools = document.createElement('p');
+      tools.className = 'wb-bulk';
+      var allRm = document.createElement('button');
+      allRm.type = 'button';
+      allRm.className = 'wb-bulk-remove';
+      allRm.textContent = '単語帳のカードを全部まとめて外す（全' + refs.length + '枚）';
+      allRm.addEventListener('click', function () { bulkRemoveBook(refs.slice(), '単語帳の全部'); });
+      tools.appendChild(allRm);
+      wrap.appendChild(tools);
+    }
     var groups = [], byGroup = {};
     refs.forEach(function (ref, vi) {
       var info = resolve(ref);
@@ -789,6 +828,17 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
         renderBook();
       });
       sec.appendChild(head);
+      var gtools = document.createElement('p');
+      gtools.className = 'wb-bulk';
+      var gRm = document.createElement('button');
+      gRm.type = 'button';
+      gRm.className = 'wb-bulk-remove';
+      gRm.textContent = 'この分類をまとめて外す（' + items.length + '枚）';
+      gRm.addEventListener('click', function () {
+        bulkRemoveBook(items.map(function (it) { return it.ref; }), '「' + gname + '」');
+      });
+      gtools.appendChild(gRm);
+      body.appendChild(gtools);
       items.forEach(function (it) {
         var ref = it.ref, vi = it.vi, info = it.info;
         var row = document.createElement('div');
