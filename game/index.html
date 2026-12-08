@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>合格への道｜資格を目指す社会人を育てる育成ゲーム｜ぱぐおとお勉強</title>
+<meta name="description" content="単語カードで貯めたコインで模試を受け、資格を目指す社会人キャラを育てる育成ゲーム「合格への道」。本番試験は1人につき1回だけ。無料・登録不要・課金なしです。">
+<link rel="canonical" href="https://tools.pug-o.jp/game/">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="合格への道｜資格を目指す社会人を育てる育成ゲーム｜ぱぐおとお勉強">
+<meta property="og:description" content="単語カードで貯めたコインで模試を受け、資格を目指す社会人キャラを育てる育成ゲーム「合格への道」。本番試験は1人につき1回だけ。無料・登録不要・課金なしです。">
+<meta property="og:url" content="https://tools.pug-o.jp/game/">
+<meta property="og:image" content="https://tools.pug-o.jp/images/logo.png">
+<meta property="og:image:width" content="440">
+<meta property="og:image:height" content="210">
+<meta property="og:image:alt" content="ぱぐおとお勉強">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+body{padding-bottom:76px}
+.gk-hero{display:flex;gap:18px;flex-wrap:wrap;background:#f6f3fa;color:#26231f;border:2px solid #5b3a8e;border-radius:16px;padding:18px;margin:14px 0}
+.gk-hero img{width:min(300px,80vw);height:auto;border-radius:14px;background:#fff;color:#26231f}
+.gk-hero-main{flex:1 1 260px;min-width:240px}
+.gk-hero-main h2{margin:0 0 4px;color:#412a68}
+.gk-stars{color:#b8860b;font-size:1.1rem;letter-spacing:.1em}
+.gk-hero-main p{margin:4px 0}
+.gk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.gk-stat{background:#fff;color:#26231f;border:1px solid #ddd5ea;border-radius:10px;padding:8px 10px}
+.gk-stat b{display:block;font-size:1.25rem;color:#412a68}
+.gk-stat span{font-size:.82rem;color:#5a6570}
+.gk-bar{height:12px;background:#e8e2f2;border-radius:999px;overflow:hidden;margin:6px 0 2px}
+.gk-bar i{display:block;height:100%;background:#5b3a8e;border-radius:999px;transition:width .3s}
+.gk-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}
+.gk-btn{padding:14px 22px;border-radius:12px;border:2px solid #5b3a8e;background:#fff;color:#412a68;cursor:pointer;font-size:1.05rem;font-weight:700}
+.gk-btn.primary{background:#5b3a8e;color:#fff}
+.gk-btn.final{background:#412a68;color:#fff;border-color:#412a68}
+.gk-btn:disabled{opacity:.4;cursor:default}
+.gk-check{display:inline-flex;gap:8px;align-items:center;cursor:pointer;padding:10px 14px;border:1px solid #c9bde0;border-radius:999px;background:#fff;color:#26231f}
+.gk-check input{width:22px;height:22px;accent-color:#5b3a8e}
+.gk-msg{border:2px solid #5b3a8e;border-radius:14px;padding:14px 16px;background:#fff;color:#26231f;margin:12px 0;white-space:pre-line;line-height:1.7}
+.gk-warn{border:2px solid #b03a3a;border-radius:14px;padding:14px 16px;background:#fdeeee;color:#8a2a2a;margin:12px 0;line-height:1.7}
+.gk-note{color:#5a6570;font-size:.9rem}
+@media (prefers-color-scheme:dark){.gk-note{color:#b8b0c8}}
+.gk-select{font-size:1rem;padding:10px 12px;border-radius:10px;border:2px solid #5b3a8e;background:#fff;color:#26231f;max-width:100%}
+.gk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:12px 0}
+.gk-char{border:1px solid #ddd5ea;border-radius:12px;background:#fff;color:#26231f;padding:8px;text-align:center}
+.gk-char img{width:100%;height:auto;border-radius:8px;background:#f6f3fa}
+.gk-char .gk-char-name{font-weight:700;color:#412a68;display:block;margin-top:4px}
+.gk-char .gk-char-sub{font-size:.78rem;color:#5a6570;display:block;line-height:1.5}
+.gk-char.unowned img{filter:grayscale(1);opacity:.55}
+.gk-char.selected{border:3px solid #5b3a8e;background:#f6f3fa;color:#26231f}
+.gk-char button{margin-top:6px;padding:7px 12px;border-radius:8px;border:1px solid #5b3a8e;background:#fff;color:#412a68;cursor:pointer;font-weight:700}
+.gk-char button:disabled{opacity:.45;cursor:default}
+.gk-record{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid #ddd5ea;border-radius:12px;background:#fff;color:#26231f;padding:10px 12px;margin:0 0 10px}
+.gk-record img{width:72px;height:72px;border-radius:10px;background:#f6f3fa}
+.gk-record-main{flex:1 1 220px}
+.gk-record-main b{color:#412a68}
+#gk-card-canvas{width:100%;max-width:640px;height:auto;border:1px solid #ddd5ea;border-radius:12px;background:#412a68}
+.gk-switch{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:flex;background:#412a68;color:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.25)}
+.gk-switch a,.gk-switch .gk-switch-cur{flex:1;text-align:center;padding:12px 4px;color:#fff;text-decoration:none;font-weight:700;font-size:.98rem;line-height:1.35}
+.gk-switch .gk-switch-cur{background:#5b3a8e}
+.gk-switch .gk-switch-coin{flex:0 0 auto;display:flex;align-items:center;padding:12px 14px;font-weight:700;white-space:nowrap}
+.gk-gacha-result{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.gk-gacha-result img{width:120px;height:120px;border-radius:12px;background:#f6f3fa}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "合格への道"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/wordbook/about/" style="font-weight:700;color:#5b3a8e">★自作単語帳</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap" style="max-width:900px; margin:0 auto; padding:24px 16px 48px;">
+<p class="breadcrumb"><a href="/">トップ</a> ＞ 合格への道</p>
+<h1>🎮 合格への道</h1>
+<p>単語カードで貯めたコインで模試を受け、資格を目指す社会人キャラを育てる育成ゲームです。模試は何度でも受けられますが、<strong>本番試験はキャラ1人につき1回だけ</strong>。しっかり育ててから挑んでください。コインは<a href="/wordbook/">⭐︎自作単語帳</a>で勉強して貯めます（カードの答えを開く・「覚えた」・今日のミッション・連続学習などで貯まります）。</p>
+<p id="gk-sugoroku-memory" class="gk-note" style="display:none"></p>
+<p id="gk-ticket-msg" class="gk-msg" style="display:none"></p>
+
+<section class="gk-hero" aria-label="育てているキャラ">
+  <img id="gk-hero-img" src="chars/paguo.webp" alt="育てているキャラ" width="300" height="300">
+  <div class="gk-hero-main">
+    <h2><span id="gk-hero-name">ぱぐお</span> <span class="gk-stars" id="gk-hero-stars">⭐︎</span></h2>
+    <p id="gk-hero-career"></p>
+    <p id="gk-hero-profile"></p>
+    <p id="gk-hero-specialty"></p>
+    <p style="margin-top:10px"><label for="gk-qual"><strong>目指す資格：</strong></label><br>
+    <select id="gk-qual" class="gk-select"></select></p>
+    <p class="gk-note" id="gk-qual-note"></p>
+    <div class="gk-stats">
+      <div class="gk-stat"><span>今の学力（期待点の目安）</span><b id="gk-expected">0点くらい</b></div>
+      <div class="gk-stat"><span>模試を受けた回数</span><b id="gk-mocks">0回</b></div>
+      <div class="gk-stat"><span>模試の最高点</span><b id="gk-best">—</b></div>
+      <div class="gk-stat"><span>コイン残高</span><b id="gk-coins">0</b></div>
+    </div>
+    <div class="gk-bar" aria-hidden="true"><i id="gk-progress" style="width:0%"></i></div>
+    <p class="gk-note" id="gk-progress-note"></p>
+    <p id="gk-final-done" style="display:none;font-weight:700;color:#412a68"></p>
+  </div>
+</section>
+
+<section aria-label="模試と本番">
+  <div class="gk-actions">
+    <button type="button" class="gk-btn primary" id="gk-mock">模試を受ける（30コイン）</button>
+    <label class="gk-check"><input type="checkbox" id="gk-auto"> 自動模試</label>
+    <label class="gk-check"><input type="checkbox" id="gk-reserve"> 本番分の100コインを残す</label>
+  </div>
+  <div class="gk-actions">
+    <button type="button" class="gk-btn final" id="gk-final">本番試験を受ける（100コイン・1回だけ）</button>
+  </div>
+  <div id="gk-final-warn" class="gk-warn" style="display:none"></div>
+  <div id="gk-msg" class="gk-msg">模試を受けると学力が少しずつ上がります。コインが足りないときは、下のバーから⭐︎自作単語帳へ行って勉強して貯めてください。</div>
+  <p class="gk-note">本番の点数は、今の学力を中心に運の要素も入ります。模試をたくさん受けるほど、本番の点数は安定しやすくなります（くわしい仕組みは秘密です）。判定はS・A・B・C・D・Eで、B以上が「合格圏の目安」です。点数は100点満点換算のゲーム内の目安で、実際の合格基準は試験ごとに異なります。公式情報を確認してください。</p>
+</section>
+
+<section aria-label="ガチャ">
+  <h2>仲間を迎える（ガチャ）</h2>
+  <p>ガチャはコインでは引けません。チケットは、⭐︎自作単語帳にカードを追加した節目でもらえる3枚だけです（カード10枚到達で通常チケット1枚、50枚到達で通常チケット1枚、100枚到達でレアチケット1枚。各1回限り。カードを外しても到達記録は減りません）。課金はありません。</p>
+  <p id="gk-milestone" style="font-weight:700"></p>
+  <div class="gk-actions">
+    <button type="button" class="gk-btn" id="gk-gacha-normal">通常チケットで引く（残り0枚）</button>
+    <button type="button" class="gk-btn" id="gk-gacha-rare">レアチケットで引く（残り0枚）</button>
+  </div>
+  <p class="gk-note">確率：通常チケットは⭐︎1＝45%／⭐︎2＝30%／⭐︎3＝15%／⭐︎4＝9%／⭐︎5＝1%。レアチケットは⭐︎3以上確定で、⭐︎3＝85%／⭐︎4＝10%／⭐︎5＝5%。同じレア度の中では各キャラが同じ確率です。すでに持っているキャラが出たら「学力の種」に変わります。</p>
+  <div id="gk-gacha-result" class="gk-msg" style="display:none"></div>
+  <p>🌱 学力の種：<strong id="gk-seeds">0個</strong>
+    <button type="button" class="gk-btn" id="gk-use-seed" style="padding:8px 16px;font-size:.95rem">種を使って育てているキャラの学力を少し上げる</button></p>
+</section>
+
+<section aria-label="キャラ一覧">
+  <h2>キャラ図鑑（全30人）</h2>
+  <p>持っているキャラは「育てる」で切り替えられます。レア度が高いほど意外な経歴の人たちです。目玉は⭐︎5の「れいな」（モデル引退後に資格挑戦）と、耳と顔が金色の「ぱぐお（伝説）」です。</p>
+  <div class="gk-grid" id="gk-roster"></div>
+</section>
+
+<section aria-label="本番記録図鑑">
+  <h2>本番記録図鑑</h2>
+  <p>本番試験を受けたキャラの記録です。記録カード画像（1200×630）を作って、保存したりSNSでシェアしたりできます。</p>
+  <div id="gk-records"></div>
+  <div id="gk-card-area" style="display:none">
+    <canvas id="gk-card-canvas" width="1200" height="630"></canvas>
+    <div class="gk-actions">
+      <button type="button" class="gk-btn primary" id="gk-card-download">画像を保存する</button>
+      <button type="button" class="gk-btn" id="gk-card-share">画像付きでシェア（対応端末）</button>
+      <button type="button" class="gk-btn" id="gk-card-x">Xでシェア</button>
+    </div>
+    <p class="gk-note" id="gk-card-msg"></p>
+  </div>
+</section>
+
+<section aria-label="遊び方と注意">
+  <h2>遊び方・注意</h2>
+  <ul>
+    <li><strong>コインの貯め方：</strong><a href="/wordbook/">⭐︎自作単語帳</a>で勉強するとコインが貯まります（答えを開く・「覚えた」・今日のミッション・連続学習・セット制覇など）。世界一周すごろくで貯めたコイン残高も、そのまま引き継がれます。</li>
+    <li><strong>模試（30コイン）：</strong>何度でも受けられ、受けるたびに学力が少し上がります。自動模試をオンにすると、コインがある間は自動で模試を受け続けます。「本番分の100コインを残す」をオンにすると、自動模試は本番代を残して止まります。</li>
+    <li><strong>本番（100コイン）：</strong>キャラ1人につき1回だけ、手動で受けます。確認ダイアログの代わりに2回押し確認です（1回目で警告、もう一度押すと実行）。受けたあとはそのキャラの育成は終了し、記録が本番記録図鑑に残ります。</li>
+    <li><strong>ガチャ：</strong>コインでは引けません。チケットは単語帳カード追加の節目3枚のみで、確率は上のとおり明示しています。課金はありません。</li>
+    <li><strong>点数と判定：</strong>100点満点換算のゲーム内の目安です。合格圏目安もゲーム内の目安で、実際の合格基準は試験ごとに異なります。公式情報を確認してください。合格を保証するものではありません。</li>
+    <li><strong>セーブ：</strong>データはこの端末のブラウザの中にだけ保存されます（サーバーには送信されません）。ブラウザのデータを消したり、シークレットモードで開いたりすると消えます。別の端末へ移すときは、単語帳の「データ・あいことば」タブのあいことば（WBK1-ではじまるもの）を使ってください。あいことばには単語帳と一緒に、このゲームの状態（キャラ・学力・チケット・本番記録）も含まれて一緒に移ります。あいことばはセーブデータそのものなので、公開したり知らない人に送ったりしないでください。</li>
+    <li><strong>音：</strong>このゲームでは音は出ません。</li>
+    <li>キャラは全員、架空の人物です。</li>
+  </ul>
+  <p style="margin-top:28px"><a href="/wordbook/">⭐︎自作単語帳へ（コインを貯める）</a>／<a href="/study/">学習ツール一覧へ</a>／<a href="/">トップへ</a></p>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <nav class="footer-nav">
+      姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ（ぱぐお）</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>
+    </nav>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+<nav class="gk-switch" aria-label="単語帳とゲームの切り替え">
+  <span class="gk-switch-coin">🪙 <span id="gk-switch-coins">0</span></span>
+  <a href="/wordbook/">📚 ⭐︎自作単語帳</a>
+  <span class="gk-switch-cur" aria-current="page">🎮 合格への道</span>
+</nav>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'paguo-wordbook-v1';
+  var MOCK_COST = 30;
+  var FINAL_COST = 100;
+  var CHARS = [{"id": "sakura", "name": "さくら", "rarity": 1, "career": "OL（事務職）", "profile": "仕事帰りのカフェが勉強部屋。手帳に付箋を貼るのが好き", "specialty": "事務・総務系", "rate": 1.4}, {"id": "kenji", "name": "けんじ", "rarity": 1, "career": "営業マン", "profile": "移動中の電車が勉強時間。数字には強いが暗記は苦手", "specialty": "営業・マーケ系", "rate": 1.35}, {"id": "paguo", "name": "ぱぐお", "rarity": 1, "career": "努力家ぱぐお", "profile": "強がるけどしっぽは正直。飼い主に応援されながら勉強中", "specialty": "全般（バランス型）", "rate": 1.35}, {"id": "miho", "name": "みほ", "rarity": 1, "career": "主婦・子育て中", "profile": "子どもが寝たあとの30分が勝負。家計簿は完璧", "specialty": "家計・生活系", "rate": 1.3}, {"id": "takuya", "name": "たくや", "rarity": 1, "career": "コンビニ店長", "profile": "夜勤明けに勉強。接客で鍛えた記憶力が武器", "specialty": "接客・販売系", "rate": 1.28}, {"id": "yuko", "name": "ゆうこ", "rarity": 1, "career": "新入社員", "profile": "入社1年目。先輩に追いつきたくて資格に挑戦", "specialty": "基礎全般", "rate": 1.25}, {"id": "aya", "name": "あや", "rarity": 2, "career": "看護師", "profile": "夜勤の合間に勉強。人の役に立つ資格を目指す", "specialty": "医療・福祉系", "rate": 1.2}, {"id": "daisuke", "name": "だいすけ", "rarity": 2, "career": "公務員", "profile": "窓口対応で鍛えた丁寧さ。条文を読むのが得意", "specialty": "法律・行政系", "rate": 1.18}, {"id": "nana", "name": "なな", "rarity": 2, "career": "保育士", "profile": "子どもと遊ぶのが仕事。覚える歌は全部暗記できる", "specialty": "教育・子ども系", "rate": 1.16}, {"id": "shin", "name": "しん", "rarity": 2, "career": "宅配ドライバー", "profile": "地理と道は全部頭の中。地図を見るのが趣味", "specialty": "不動産・地理系", "rate": 1.14}, {"id": "rie", "name": "りえ", "rarity": 2, "career": "美容師", "profile": "お客さんとの会話で情報収集。手先が器用", "specialty": "美容・接客系", "rate": 1.12}, {"id": "koji", "name": "こうじ", "rarity": 2, "career": "工場勤務", "profile": "ものづくりの現場20年。図面と数字に強い", "specialty": "技術・製造系", "rate": 1.1}, {"id": "mai", "name": "まい", "rarity": 3, "career": "フリーランスデザイナー", "profile": "独立して税金と契約に直面。自分で守るために勉強", "specialty": "デザイン・独立系", "rate": 1.05}, {"id": "hiro", "name": "ひろ", "rarity": 3, "career": "元教師", "profile": "教える側から学ぶ側へ。ノートの取り方はプロ級", "specialty": "教育・文章系", "rate": 1.03}, {"id": "sora", "name": "そら", "rarity": 3, "career": "元客室乗務員", "profile": "世界を飛び回ったあと、地に足をつける決意", "specialty": "語学・接客系", "rate": 1.0}, {"id": "go", "name": "ごう", "rarity": 3, "career": "元消防士", "profile": "現場の判断力は一級品。体力もまだまだ現役", "specialty": "防災・安全系", "rate": 0.98}, {"id": "chie", "name": "ちえ", "rarity": 3, "career": "料理人", "profile": "味覚と段取りのプロ。原価計算はお手のもの", "specialty": "飲食・衛生系", "rate": 0.96}, {"id": "ren", "name": "れん", "rarity": 3, "career": "起業家（小さな会社）", "profile": "経営の数字を自分で読めるようになりたい", "specialty": "経営・会計系", "rate": 0.95}, {"id": "kai", "name": "かい", "rarity": 4, "career": "元プロ野球選手（架空）", "profile": "引退後の第二の人生。勝負強さは本物", "specialty": "スポーツ・勝負系", "rate": 0.9}, {"id": "yume", "name": "ゆめ", "rarity": 4, "career": "元アイドル", "profile": "ステージを降りて、今度は資格の舞台へ", "specialty": "表現・暗記系", "rate": 0.88}, {"id": "riku", "name": "りく", "rarity": 4, "career": "元パイロット", "profile": "空の上では冷静沈着。マニュアル暗記は得意分野", "specialty": "技術・法規系", "rate": 0.86}, {"id": "hana", "name": "はな", "rarity": 4, "career": "元バレリーナ", "profile": "毎日の稽古で鍛えた継続力。姿勢がきれい", "specialty": "継続・集中系", "rate": 0.85}, {"id": "jin", "name": "じん", "rarity": 4, "career": "元力士", "profile": "土俵で培った胆力。暗記は「四股を踏むように」毎日", "specialty": "胆力・継続系", "rate": 0.84}, {"id": "mio", "name": "みお", "rarity": 4, "career": "元アナウンサー", "profile": "言葉のプロ。条文の音読が誰より上手い", "specialty": "言葉・法律系", "rate": 0.82}, {"id": "reina", "name": "れいな", "rarity": 5, "career": "モデル引退後に資格挑戦", "profile": "ランウェイから試験会場へ。集中力と美意識は一級品", "specialty": "表現・集中系", "rate": 0.72}, {"id": "ten", "name": "てん", "rarity": 5, "career": "天才肌の元棋士", "profile": "読む力は天下一品。盤面のように論点を整理する", "specialty": "論理・戦略系", "rate": 0.7}, {"id": "akari", "name": "あかり", "rarity": 5, "career": "元宇宙飛行士候補生", "profile": "宇宙には行けなかったが、知識の宇宙は無限", "specialty": "科学・技術系", "rate": 0.69}, {"id": "so", "name": "そう", "rarity": 5, "career": "元マジシャン", "profile": "手品の種明かしのように、条文の仕掛けを見抜く", "specialty": "観察・記憶系", "rate": 0.68}, {"id": "hikari", "name": "ひかり", "rarity": 5, "career": "元オリンピック選手（架空）", "profile": "金メダルの次は合格証。追い込みの強さは別格", "specialty": "勝負・追い込み系", "rate": 0.67}, {"id": "paguo-legend", "name": "ぱぐお（伝説）", "rarity": 5, "career": "伝説のぱぐお", "profile": "耳と顔が金色に光るという噂。会えたら奇跡", "specialty": "全般（最強）", "rate": 0.67}];
+  var QUALS = [{"id": "takken", "name": "宅建（宅地建物取引士）", "pass": 70}, {"id": "boki", "name": "日商簿記", "pass": 70}, {"id": "fp", "name": "FP技能検定", "pass": 60}, {"id": "gyoseishoshi", "name": "行政書士", "pass": 60}, {"id": "shokenka", "name": "不動産証券化マスター", "pass": 70}, {"id": "kantei", "name": "不動産鑑定士", "pass": 65}];
+  var MILESTONES = [
+    { at: 10, kind: 'normal', id: 'marks10' },
+    { at: 50, kind: 'normal', id: 'marks50' },
+    { at: 100, kind: 'rare', id: 'marks100' }
+  ];
+  var charById = {};
+  CHARS.forEach(function (c) { charById[c.id] = c; });
+  var qualById = {};
+  QUALS.forEach(function (q) { qualById[q.id] = q; });
+
+  function $(id) { return document.getElementById(id); }
+  function ga(name) {
+    if (typeof window.gtag === 'function') {
+      try { window.gtag('event', name, {}); } catch (e) { /* ignore */ }
+    }
+  }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function stars(r) { var s = ''; for (var i = 0; i < r; i++) s += '⭐︎'; return s; }
+  function defaultOwned() {
+    return { mu: 0, mocks: 0, finals: 0, best: null, finalScore: null, finalQual: '', finalDate: '' };
+  }
+  function defaultGoukaku() {
+    return { v: 1, owned: { paguo: defaultOwned() }, selected: 'paguo', qual: 'takken',
+      tickets: { normal: 0, rare: 0 }, claimed: [], marksMax: 0, seeds: 0,
+      autoMock: false, reserveFinal: true };
+  }
+
+  /* ---------- state（単語帳と共有・既存フィールドは壊さない） ---------- */
+  function load() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
+    if (!s || typeof s !== 'object' || !Array.isArray(s.marks)) {
+      s = { v: 1, marks: [], known: [], rewarded: [], coins: 0, flipDaily: null,
+        bookmark: { pos: 0 }, studyDays: [], streakPaid: {}, mission: null,
+        dayStats: null, conquered: [], sugoroku: { pos: 0, laps: 0, visited: [] } };
+    }
+    if (typeof s.coins !== 'number' || s.coins < 0) s.coins = 0;
+    if (!s.sugoroku || typeof s.sugoroku !== 'object') {
+      s.sugoroku = { pos: 0, laps: 0, visited: [] };
+    }
+    var g = s.goukaku;
+    if (!g || typeof g !== 'object') { g = defaultGoukaku(); s.goukaku = g; }
+    var d = defaultGoukaku();
+    for (var k in d) { if (typeof g[k] === 'undefined') g[k] = d[k]; }
+    if (!g.owned || typeof g.owned !== 'object') g.owned = { paguo: defaultOwned() };
+    if (!g.owned.paguo) g.owned.paguo = defaultOwned();
+    Object.keys(g.owned).forEach(function (id) {
+      if (!charById[id]) { delete g.owned[id]; return; }
+      var o = g.owned[id], dd = defaultOwned();
+      if (!o || typeof o !== 'object') { g.owned[id] = dd; return; }
+      for (var kk in dd) { if (typeof o[kk] === 'undefined') o[kk] = dd[kk]; }
+      if (typeof o.mu !== 'number' || o.mu < 0) o.mu = 0;
+      if (o.mu > 0.9999) o.mu = 0.9999;
+    });
+    if (!g.owned[g.selected]) g.selected = 'paguo';
+    if (!qualById[g.qual]) g.qual = 'takken';
+    if (!g.tickets || typeof g.tickets !== 'object') g.tickets = { normal: 0, rare: 0 };
+    if (typeof g.tickets.normal !== 'number') g.tickets.normal = 0;
+    if (typeof g.tickets.rare !== 'number') g.tickets.rare = 0;
+    if (!Array.isArray(g.claimed)) g.claimed = [];
+    if (typeof g.marksMax !== 'number' || g.marksMax < 0) g.marksMax = 0;
+    if (typeof g.seeds !== 'number' || g.seeds < 0) g.seeds = 0;
+    g.autoMock = !!g.autoMock;
+    g.reserveFinal = g.reserveFinal !== false;
+    return s;
+  }
+  var state = load();
+  var G = state.goukaku;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- ガチャチケット節目（marks到達最大で判定・外しても減らない） ---------- */
+  var newTickets = [];
+  function checkMilestones() {
+    if (state.marks.length > G.marksMax) G.marksMax = state.marks.length;
+    MILESTONES.forEach(function (m) {
+      if (G.marksMax >= m.at && G.claimed.indexOf(m.id) < 0) {
+        G.claimed.push(m.id);
+        G.tickets[m.kind] += 1;
+        newTickets.push(m);
+      }
+    });
+  }
+  checkMilestones();
+  save();
+
+  /* ---------- 学力・点数 ---------- */
+  function expected(o) { return Math.round(o.mu * 100); }
+  function grow(o, c) {
+    o.mu += 0.03 * c.rate * Math.pow(1 - o.mu, 2) * (0.45 + 0.55 * o.mu);
+    if (o.mu > 0.9999) o.mu = 0.9999;
+  }
+  function gauss() {
+    var u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  function drawScore(o) {
+    /* 運要素の詳細は非開示。模試回数が多いほど安定する */
+    var repro = Math.max(0.5, 1 / Math.sqrt(1 + o.mocks / 60));
+    var sd = 9 * Math.sqrt(Math.max(0, 4 * o.mu * (1 - o.mu))) * repro;
+    var s = Math.round(o.mu * 100 + gauss() * sd);
+    if (s < 0) s = 0;
+    if (s > 100) s = 100;
+    return s;
+  }
+  function judge(score, pass) {
+    if (score >= pass + 20) return { rank: 'S', label: '合格圏を大きく上回る目安' };
+    if (score >= pass + 10) return { rank: 'A', label: '合格圏を上回る目安' };
+    if (score >= pass) return { rank: 'B', label: '合格圏の目安' };
+    if (score >= pass - 10) return { rank: 'C', label: '合格圏まであと少しの目安' };
+    if (score >= pass - 25) return { rank: 'D', label: '合格圏まで距離がある目安' };
+    return { rank: 'E', label: 'これから伸びしろの目安' };
+  }
+  function cur() { return charById[G.selected]; }
+  function curOwned() { return G.owned[G.selected]; }
+  function curQual() { return qualById[G.qual]; }
+
+  /* ---------- 描画 ---------- */
+  var finalArmed = false;
+  function setMsg(t) { $('gk-msg').textContent = t; }
+
+  function renderHero() {
+    var c = cur(), o = curOwned(), q = curQual();
+    $('gk-hero-img').src = 'chars/' + c.id + '.webp';
+    $('gk-hero-img').alt = c.name;
+    $('gk-hero-name').textContent = c.name;
+    $('gk-hero-stars').textContent = stars(c.rarity);
+    $('gk-hero-career').textContent = '経歴：' + c.career;
+    $('gk-hero-profile').textContent = c.profile;
+    $('gk-hero-specialty').textContent = '得意分野：' + c.specialty;
+    $('gk-qual').value = G.qual;
+    $('gk-qual-note').textContent = q.name + 'の合格圏目安は' + q.pass +
+      '点くらいです（100点満点換算・ゲーム内の目安。実際の合格基準は試験ごとに異なります。公式情報を確認してください）';
+    $('gk-expected').textContent = expected(o) + '点くらい';
+    $('gk-mocks').textContent = o.mocks + '回';
+    $('gk-best').textContent = (o.best === null ? '—' : o.best + '点');
+    $('gk-coins').textContent = state.coins;
+    $('gk-switch-coins').textContent = state.coins;
+    var pct = Math.min(100, Math.round(o.mu * 100 / q.pass * 100));
+    $('gk-progress').style.width = pct + '%';
+    $('gk-progress-note').textContent = '合格圏目安（' + q.pass + '点）までの進み具合：約' + pct + '%';
+    var done = o.finals > 0;
+    $('gk-final-done').style.display = done ? 'block' : 'none';
+    if (done) {
+      var fq = qualById[o.finalQual] || q;
+      var j = judge(o.finalScore, fq.pass);
+      $('gk-final-done').textContent = '🏁 本番受験済み：' + fq.name + ' ' + o.finalScore +
+        '点（判定' + j.rank + '・' + j.label + '／' + o.finalDate + '）このキャラの育成は終了です。別のキャラを育てましょう。';
+    }
+    $('gk-mock').disabled = done || state.coins < MOCK_COST;
+    $('gk-final').disabled = done || state.coins < FINAL_COST;
+    $('gk-final').textContent = done ? '本番試験は受験済みです'
+      : (finalArmed ? '本当に受ける（もう一度押すと実行・100コイン）'
+                    : '本番試験を受ける（100コイン・1回だけ）');
+    $('gk-auto').checked = G.autoMock;
+    $('gk-reserve').checked = G.reserveFinal;
+    var laps = (state.sugoroku && typeof state.sugoroku.laps === 'number') ? state.sugoroku.laps : 0;
+    $('gk-sugoroku-memory').style.display = laps > 0 ? 'block' : 'none';
+    if (laps > 0) {
+      $('gk-sugoroku-memory').textContent = '🌍 世界一周すごろくの思い出：' + laps +
+        '周（コイン残高はこのゲームに引き継がれています）';
+    }
+  }
+
+  function renderGacha() {
+    $('gk-gacha-normal').textContent = '通常チケットで引く（残り' + G.tickets.normal + '枚）';
+    $('gk-gacha-normal').disabled = G.tickets.normal <= 0;
+    $('gk-gacha-rare').textContent = 'レアチケットで引く（残り' + G.tickets.rare + '枚）';
+    $('gk-gacha-rare').disabled = G.tickets.rare <= 0;
+    $('gk-seeds').textContent = G.seeds + '個';
+    $('gk-use-seed').disabled = G.seeds <= 0 || curOwned().finals > 0;
+    var parts = MILESTONES.map(function (m) {
+      var got = G.claimed.indexOf(m.id) >= 0;
+      return 'カード' + m.at + '枚→' + (m.kind === 'rare' ? 'レア' : '通常') + 'チケット：' +
+        (got ? '受取済み' : 'あと' + Math.max(0, m.at - G.marksMax) + '枚');
+    });
+    $('gk-milestone').textContent = '単語帳カード到達最大 ' + G.marksMax + '枚／' + parts.join('　');
+  }
+
+  function renderRoster() {
+    var html = '';
+    CHARS.forEach(function (c) {
+      var o = G.owned[c.id];
+      var cls = 'gk-char' + (o ? '' : ' unowned') + (G.selected === c.id ? ' selected' : '');
+      html += '<div class="' + cls + '">' +
+        '<img src="chars/' + c.id + '.webp" alt="' + c.name + '" loading="lazy" width="104" height="104">' +
+        '<span class="gk-char-name">' + c.name + '</span>' +
+        '<span class="gk-stars">' + stars(c.rarity) + '</span>' +
+        '<span class="gk-char-sub">' + c.career + '</span>';
+      if (o) {
+        html += '<span class="gk-char-sub">模試' + o.mocks + '回／期待点' + expected(o) + '点くらい' +
+          (o.finals > 0 ? '<br>本番 ' + o.finalScore + '点' : '') + '</span>';
+        html += '<button type="button" data-select="' + c.id + '"' +
+          (G.selected === c.id ? ' disabled' : '') + '>' +
+          (G.selected === c.id ? '育成中' : '育てる') + '</button>';
+      } else {
+        html += '<span class="gk-char-sub">未入手</span>';
+      }
+      html += '</div>';
+    });
+    $('gk-roster').innerHTML = html;
+    var btns = $('gk-roster').querySelectorAll('[data-select]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        selectChar(this.getAttribute('data-select'));
+      });
+    }
+  }
+
+  function recordList() {
+    return Object.keys(G.owned)
+      .filter(function (id) { return G.owned[id].finals > 0; })
+      .map(function (id) { return { c: charById[id], o: G.owned[id] }; })
+      .sort(function (a, b) { return a.o.finalDate < b.o.finalDate ? -1 : 1; });
+  }
+  function renderRecords() {
+    var recs = recordList();
+    if (recs.length === 0) {
+      $('gk-records').innerHTML = '<p class="gk-note">まだ本番を受けたキャラはいません。育てて、本番に挑みましょう。</p>';
+      return;
+    }
+    var html = '';
+    recs.forEach(function (r) {
+      var q = qualById[r.o.finalQual] || curQual();
+      var j = judge(r.o.finalScore, q.pass);
+      html += '<div class="gk-record">' +
+        '<img src="chars/' + r.c.id + '.webp" alt="' + r.c.name + '" width="72" height="72">' +
+        '<div class="gk-record-main"><b>' + r.c.name + '</b> ' + stars(r.c.rarity) +
+        '（' + r.c.career + '）<br>' + q.name + '　<strong>' + r.o.finalScore + '点</strong>　判定' +
+        j.rank + '（' + j.label + '）<br><span class="gk-note">模試' + r.o.mocks + '回／' +
+        r.o.finalDate + '受験</span></div>' +
+        '<button type="button" class="gk-btn" style="padding:10px 16px" data-card="' + r.c.id +
+        '">記録カードを作る</button></div>';
+    });
+    $('gk-records').innerHTML = html;
+    var btns = $('gk-records').querySelectorAll('[data-card]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        makeCard(this.getAttribute('data-card'));
+      });
+    }
+  }
+
+  function renderAll() { renderHero(); renderGacha(); renderRoster(); renderRecords(); }
+
+  function selectChar(id) {
+    if (!G.owned[id]) return;
+    G.selected = id;
+    finalArmed = false;
+    $('gk-final-warn').style.display = 'none';
+    save();
+    renderAll();
+    setMsg(charById[id].name + 'を育てます。模試で学力を上げていきましょう。');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------- 模試・本番 ---------- */
+  function doMock(auto) {
+    var c = cur(), o = curOwned();
+    if (o.finals > 0 || state.coins < MOCK_COST) return false;
+    state.coins -= MOCK_COST;
+    grow(o, c);
+    o.mocks += 1;
+    var score = drawScore(o);
+    if (o.best === null || score > o.best) o.best = score;
+    save();
+    renderAll();
+    setMsg((auto ? '自動模試' : '模試') + 'の結果：' + score + '点（' + curQual().name +
+      '・合格圏目安' + curQual().pass + '点）\n' + c.name + 'の学力は期待点' + expected(o) +
+      '点くらいまで上がりました。模試' + o.mocks + '回／コイン残高' + state.coins);
+    ga('goukaku_mock');
+    return true;
+  }
+  $('gk-mock').addEventListener('click', function () {
+    finalArmed = false;
+    $('gk-final-warn').style.display = 'none';
+    if (!doMock(false)) {
+      setMsg('コインが足りません（模試は30コイン）。⭐︎自作単語帳で勉強してコインを貯めてください。');
+      renderAll();
+    }
+  });
+  $('gk-auto').addEventListener('change', function () {
+    G.autoMock = this.checked;
+    save();
+    setMsg(G.autoMock ? '自動模試をオンにしました。コインがある間、自動で模試を受け続けます。'
+                      : '自動模試をオフにしました。');
+  });
+  $('gk-reserve').addEventListener('change', function () {
+    G.reserveFinal = this.checked;
+    save();
+  });
+  setInterval(function () {
+    if (!G.autoMock) return;
+    var floor = G.reserveFinal ? FINAL_COST : 0;
+    if (state.coins - MOCK_COST >= floor) doMock(true);
+  }, 1200);
+
+  $('gk-final').addEventListener('click', function () {
+    var c = cur(), o = curOwned(), q = curQual();
+    if (o.finals > 0) return;
+    if (state.coins < FINAL_COST) {
+      setMsg('コインが足りません（本番は100コイン）。⭐︎自作単語帳で勉強してコインを貯めてください。');
+      return;
+    }
+    if (!finalArmed) {
+      finalArmed = true;
+      $('gk-final-warn').style.display = 'block';
+      $('gk-final-warn').textContent = '⚠️ 本番試験は' + c.name + 'にとって1回だけです。' +
+        q.name + '（合格圏目安' + q.pass + '点）に、今の学力（期待点' + expected(o) +
+        '点くらい・模試' + o.mocks + '回）で挑みます。やり直しはできません。' +
+        '本当に受ける場合は、もう一度ボタンを押してください。';
+      renderHero();
+      return;
+    }
+    finalArmed = false;
+    $('gk-final-warn').style.display = 'none';
+    state.coins -= FINAL_COST;
+    var score = drawScore(o);
+    o.finals = 1;
+    o.finalScore = score;
+    o.finalQual = G.qual;
+    o.finalDate = today();
+    save();
+    renderAll();
+    var j = judge(score, q.pass);
+    setMsg('🏁 本番結果：' + c.name + 'は' + q.name + 'で' + score + '点、判定' + j.rank +
+      '（' + j.label + '）でした。\n模試' + o.mocks + '回の積み重ね、おつかれさまでした。' +
+      '記録は本番記録図鑑に残りました。記録カード画像も作れます。');
+    ga('goukaku_final');
+    makeCard(c.id);
+  });
+
+  $('gk-qual').addEventListener('change', function () {
+    G.qual = this.value;
+    finalArmed = false;
+    $('gk-final-warn').style.display = 'none';
+    save();
+    renderAll();
+  });
+
+  /* ---------- ガチャ・種 ---------- */
+  function drawGacha(kind) {
+    if (G.tickets[kind] <= 0) return;
+    G.tickets[kind] -= 1;
+    var table = kind === 'rare'
+      ? [[3, 85], [4, 10], [5, 5]]
+      : [[1, 45], [2, 30], [3, 15], [4, 9], [5, 1]];
+    var roll = Math.random() * 100, rarity = table[table.length - 1][0], acc = 0;
+    for (var i = 0; i < table.length; i++) {
+      acc += table[i][1];
+      if (roll < acc) { rarity = table[i][0]; break; }
+    }
+    var pool = CHARS.filter(function (c) { return c.rarity === rarity; });
+    var c = pool[Math.floor(Math.random() * pool.length)];
+    var isNew = !G.owned[c.id];
+    if (isNew) G.owned[c.id] = defaultOwned();
+    else G.seeds += 1;
+    save();
+    renderAll();
+    var el = $('gk-gacha-result');
+    el.style.display = 'block';
+    el.innerHTML = '<div class="gk-gacha-result"><img src="chars/' + c.id + '.webp" alt="' + c.name + '">' +
+      '<div><strong>' + stars(c.rarity) + ' ' + c.name + '</strong>（' + c.career + '）<br>' +
+      c.profile + '<br>' +
+      (isNew ? '新しい仲間が加わりました！下のキャラ図鑑から「育てる」で切り替えられます。'
+             : 'すでに持っているキャラだったので「学力の種」になりました（種 ' + G.seeds + '個）。') +
+      '</div></div>';
+    ga('goukaku_gacha_' + kind);
+  }
+  $('gk-gacha-normal').addEventListener('click', function () { drawGacha('normal'); });
+  $('gk-gacha-rare').addEventListener('click', function () { drawGacha('rare'); });
+  $('gk-use-seed').addEventListener('click', function () {
+    var o = curOwned();
+    if (G.seeds <= 0 || o.finals > 0) return;
+    G.seeds -= 1;
+    o.mu += 0.01 * (1 - o.mu);
+    if (o.mu > 0.9999) o.mu = 0.9999;
+    save();
+    renderAll();
+    setMsg('🌱 学力の種を使いました。' + cur().name + 'の学力は期待点' + expected(o) + '点くらいになりました。');
+  });
+
+  /* ---------- 記録カード画像 1200x630 ---------- */
+  var cardCharId = null;
+  function makeCard(id) {
+    var c = charById[id], o = G.owned[id];
+    if (!c || !o || o.finals === 0) return;
+    cardCharId = id;
+    var q = qualById[o.finalQual] || curQual();
+    var j = judge(o.finalScore, q.pass);
+    var canvas = $('gk-card-canvas');
+    var ctx = canvas.getContext('2d');
+    var img = new Image();
+    img.onload = function () {
+      var grad = ctx.createLinearGradient(0, 0, 1200, 630);
+      grad.addColorStop(0, '#412a68');
+      grad.addColorStop(1, '#5b3a8e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1200, 630);
+      ctx.fillStyle = '#f6f3fa';
+      ctx.fillRect(40, 40, 1120, 550);
+      ctx.drawImage(img, 70, 85, 460, 460);
+      ctx.fillStyle = '#26231f';
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 44px sans-serif';
+      ctx.fillText('合格への道 本番記録', 570, 130);
+      ctx.font = 'bold 72px sans-serif';
+      ctx.fillStyle = '#412a68';
+      ctx.fillText(c.name, 570, 225);
+      ctx.font = '40px sans-serif';
+      ctx.fillStyle = '#b8860b';
+      ctx.fillText(stars(c.rarity) + ' ' + c.career, 570, 285);
+      ctx.fillStyle = '#26231f';
+      ctx.font = '42px sans-serif';
+      ctx.fillText(q.name, 570, 350);
+      ctx.font = 'bold 110px sans-serif';
+      ctx.fillStyle = '#5b3a8e';
+      ctx.fillText(o.finalScore + '点', 570, 470);
+      ctx.font = 'bold 52px sans-serif';
+      ctx.fillStyle = '#412a68';
+      ctx.fillText('判定' + j.rank + '（' + j.label + '）', 570, 540);
+      ctx.font = '32px sans-serif';
+      ctx.fillStyle = '#5a6570';
+      ctx.fillText('模試' + o.mocks + '回／' + o.finalDate + '受験', 70, 585);
+      ctx.textAlign = 'right';
+      ctx.fillText('ぱぐおとお勉強', 1130, 585);
+      $('gk-card-area').style.display = 'block';
+      $('gk-card-msg').textContent = c.name + 'の記録カードです。画像を保存してシェアできます。';
+    };
+    img.src = 'chars/' + c.id + '.webp';
+  }
+  function cardText() {
+    var c = charById[cardCharId], o = G.owned[cardCharId];
+    var q = qualById[o.finalQual] || curQual();
+    var j = judge(o.finalScore, q.pass);
+    return '「合格への道」で' + c.name + 'が' + q.name + 'の本番に挑戦！' +
+      o.finalScore + '点・判定' + j.rank + '（模試' + o.mocks + '回） #ぱぐおとお勉強';
+  }
+  $('gk-card-download').addEventListener('click', function () {
+    $('gk-card-canvas').toBlob(function (blob) {
+      if (!blob) return;
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'goukaku-' + cardCharId + '-record.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    }, 'image/png');
+  });
+  $('gk-card-x').addEventListener('click', function () {
+    var url = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(cardText()) +
+      '&url=' + encodeURIComponent('https://tools.pug-o.jp/game/');
+    window.open(url, '_blank', 'noopener');
+  });
+  $('gk-card-share').addEventListener('click', function () {
+    $('gk-card-canvas').toBlob(function (blob) {
+      if (!blob) return;
+      var file = new File([blob], 'goukaku-' + cardCharId + '-record.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], text: cardText(), url: 'https://tools.pug-o.jp/game/' })
+          .catch(function () { /* キャンセル時は何もしない */ });
+      } else {
+        $('gk-card-msg').textContent = 'この端末では画像付きシェアに対応していません。「画像を保存する」で保存してからシェアしてください。';
+      }
+    }, 'image/png');
+  });
+
+  /* ---------- 初期化 ---------- */
+  var qualSel = $('gk-qual');
+  QUALS.forEach(function (q) {
+    var opt = document.createElement('option');
+    opt.value = q.id;
+    opt.textContent = q.name + '（合格圏目安' + q.pass + '点）';
+    qualSel.appendChild(opt);
+  });
+  if (newTickets.length > 0) {
+    var names = newTickets.map(function (m) {
+      return (m.kind === 'rare' ? 'レア' : '通常') + 'チケット（カード' + m.at + '枚到達）';
+    }).join('、');
+    $('gk-ticket-msg').style.display = 'block';
+    $('gk-ticket-msg').textContent = '🎟️ 単語帳カードの節目達成！' + names + 'を受け取りました。下のガチャで使えます。';
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>
