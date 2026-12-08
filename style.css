@@ -573,3 +573,22 @@ a:focus-visible, button:focus-visible { outline: 3px solid #5b3a8e; outline-offs
 .jump-nav a{min-height:44px;display:inline-flex;align-items:center}
 summary{min-height:44px}
 
+
+/* angleA-20261209 a11y/mobile */
+:root{color-scheme:light}
+.skip-link{position:absolute;left:-9999px;top:0;color:#fff;padding:12px 18px;z-index:100;border-radius:0 0 10px 0}
+.skip-link:focus{left:0}
+p,li,td,th{overflow-wrap:break-word}
+table{max-width:100%}
+pre{overflow-x:auto}
+iframe,video,img{max-width:100%}
+img{height:auto}
+input,textarea,select{font-size:16px}
+textarea.wb-code{font-size:16px}
+label:has(>input[type="checkbox"]){display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 4px;cursor:pointer}
+input[type="checkbox"]{width:20px;height:20px}
+.crumbs a{display:inline-block;padding:10px 4px}
+.footer-nav a{padding:10px 16px}
+.skip-link{background:#412a68}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #5b3a8e;outline-offset:2px}
+input[type="checkbox"]{accent-color:#5b3a8e}
