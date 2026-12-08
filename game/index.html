@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>合格への道｜資格を目指す社会人を育てる育成ゲーム｜ぱぐおとお勉強</title>
-<meta name="description" content="単語カードで貯めたコインで模試を受け、資格を目指す社会人キャラを育てる育成ゲーム「合格への道」。目玉キャラは元アイドルの「ゆめ」⭐︎5。本番試験は1人につき1回だけ。無料・登録不要・課金なしです。">
+<meta name="description" content="単語カードで貯めたコインで模試を受け、資格を目指す社会人キャラを育てる育成ゲーム「合格への道」。育てて育てて、本番1回で何個の資格に合格できるか（全部で10個）。目玉キャラは元アイドルの「ゆめ」⭐︎5。本番試験は1人につき1回だけ。無料・登録不要・課金なしです。">
 <link rel="canonical" href="https://tools.pug-o.jp/game/">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ぱぐおとお勉強">
 <meta property="og:title" content="合格への道｜資格を目指す社会人を育てる育成ゲーム｜ぱぐおとお勉強">
-<meta property="og:description" content="単語カードで貯めたコインで模試を受け、資格を目指す社会人キャラを育てる育成ゲーム「合格への道」。目玉キャラは元アイドルの「ゆめ」⭐︎5。本番試験は1人につき1回だけ。無料・登録不要・課金なしです。">
+<meta property="og:description" content="単語カードで貯めたコインで模試を受け、資格を目指す社会人キャラを育てる育成ゲーム「合格への道」。育てて育てて、本番1回で何個の資格に合格できるか（全部で10個）。目玉キャラは元アイドルの「ゆめ」⭐︎5。本番試験は1人につき1回だけ。無料・登録不要・課金なしです。">
 <meta property="og:url" content="https://tools.pug-o.jp/game/">
 <meta property="og:image" content="https://tools.pug-o.jp/game/chars/yume.webp">
 <meta property="og:image:width" content="384">
@@ -104,11 +104,11 @@ body{padding-bottom:76px}
 <div class="wrap" style="max-width:900px; margin:0 auto; padding:24px 16px 48px;">
 <p class="breadcrumb"><a href="/">トップ</a> ＞ 合格への道</p>
 <h1>🎮 合格への道</h1>
-<p>模試で育てて、<strong>本番はキャラ1人につき1回だけ</strong>。コインは<a href="/wordbook/">⭐︎自作単語帳</a>で勉強して貯めます。</p>
+<p>育てて育てて、<strong>本番1回で何個の資格に合格できるか</strong>（全部で10個）。<strong>本番はキャラ1人につき1回だけ</strong>。コインは<a href="/wordbook/">⭐︎自作単語帳</a>で勉強して貯めます。</p>
 <section class="gk-medama" aria-label="目玉キャラ">
   <img src="chars/yume.webp" alt="目玉キャラ ゆめ（元アイドル・⭐︎5）" width="96" height="96">
   <div><p class="gk-medama-title">👑 目玉キャラ ⭐︎5「ゆめ」（元アイドル）</p>
-  <p>ステージを降りて、今度は資格の舞台へ。ガチャで迎えたら、模試で育てて本番一発勝負に挑みましょう。</p></div>
+  <p>ステージを降りて、今度は資格の舞台へ。ガチャで迎えたら、模試で育てて、本番で何個の資格に合格できるか挑みましょう。</p></div>
 </section>
 <p id="gk-sugoroku-memory" class="gk-note" style="display:none"></p>
 <p id="gk-ticket-msg" class="gk-msg" style="display:none"></p>
@@ -120,9 +120,9 @@ body{padding-bottom:76px}
     <p id="gk-hero-career"></p>
     <p id="gk-hero-profile"></p>
     <p id="gk-hero-specialty"></p>
-    <p style="margin-top:10px"><label for="gk-qual"><strong>目指す資格：</strong></label><br>
-    <select id="gk-qual" class="gk-select"></select></p>
+    <p style="margin-top:10px"><strong>目指すのは全10資格</strong>（危険物・電気工事士・FP・簿記・宅建・証券化・行政書士・社労士・鑑定士・司法書士）</p>
     <p class="gk-note" id="gk-qual-note"></p>
+    <details class="gk-fold"><summary>10資格の合格ライン（ゲーム内の目安）</summary><ul id="gk-qual-list" style="margin:6px 0;padding-left:1.2em;line-height:1.8"></ul><p class="gk-note">本番の点数がライン以上なら、その資格に合格です。10個全部合格は満点級の難しさです。ラインはゲーム内の目安で、実際の合格基準・難易度とは異なります。公式情報を確認してください。</p></details>
     <div class="gk-stats">
       <div class="gk-stat"><span>今の学力（期待点の目安）</span><b id="gk-expected">0点くらい</b></div>
       <div class="gk-stat"><span>模試を受けた回数</span><b id="gk-mocks">0回</b></div>
@@ -146,7 +146,7 @@ body{padding-bottom:76px}
   </div>
   <div id="gk-final-warn" class="gk-warn" style="display:none"></div>
   <div id="gk-msg" class="gk-msg">模試を受けると学力が少しずつ上がります。コインが足りないときは、下のバーから⭐︎自作単語帳へ行って勉強して貯めてください。</div>
-  <details class="gk-fold"><summary>本番の点数・判定について</summary><p class="gk-note">本番の点数は、今の学力を中心に運の要素も入ります。模試をたくさん受けるほど、本番の点数は安定しやすくなります（くわしい仕組みは秘密です）。判定はS・A・B・C・D・Eで、B以上が「合格圏の目安」です。点数は100点満点換算のゲーム内の目安で、実際の合格基準は試験ごとに異なります。公式情報を確認してください。</p></details>
+  <details class="gk-fold"><summary>本番の点数・判定について</summary><p class="gk-note">本番は1回だけ受けて、その点数で全10資格を判定します。点数が各資格の合格ライン以上なら合格で、合格した資格の数が結果です。10個全部合格は満点級で、非常に非常に非常に難しい挑戦です。本番の点数は、今の学力を中心に運の要素も入ります。模試をたくさん受けるほど、本番の点数は安定しやすくなります（くわしい仕組みは秘密です）。判定は合格した数でS・A・B・C・D・Eに分かれます。点数とラインは100点満点換算のゲーム内の目安で、実際の合格基準は試験ごとに異なります。公式情報を確認してください。合格を保証するものではありません。</p></details>
 </section>
 
 <section aria-label="ガチャ">
@@ -188,9 +188,9 @@ body{padding-bottom:76px}
   <ul>
     <li><strong>コインの貯め方：</strong><a href="/wordbook/">⭐︎自作単語帳</a>で勉強するとコインが貯まります（答えを開く・「覚えた」・今日のミッション・連続学習・セット制覇など）。世界一周すごろくで貯めたコイン残高も、そのまま引き継がれます。</li>
     <li><strong>模試（30コイン）：</strong>何度でも受けられ、受けるたびに学力が少し上がります。自動模試をオンにすると、コインがある間は自動で模試を受け続けます。「本番分の100コインを残す」をオンにすると、自動模試は本番代を残して止まります。</li>
-    <li><strong>本番（100コイン）：</strong>キャラ1人につき1回だけ、手動で受けます。確認ダイアログの代わりに2回押し確認です（1回目で警告、もう一度押すと実行）。受けたあとはそのキャラの育成は終了し、記録が本番記録図鑑に残ります。</li>
+    <li><strong>本番（100コイン）：</strong>キャラ1人につき1回だけ、手動で受けます。その1回の点数で全10資格を判定し、何個に合格したかが結果です。確認ダイアログの代わりに2回押し確認です（1回目で警告、もう一度押すと実行）。受けたあとはそのキャラの育成は終了し、記録が本番記録図鑑に残ります。</li>
     <li><strong>ガチャ：</strong>コインでは引けません。チケットは単語帳カード追加の節目3枚のみで、確率は上のとおり明示しています。課金はありません。</li>
-    <li><strong>点数と判定：</strong>100点満点換算のゲーム内の目安です。合格圏目安もゲーム内の目安で、実際の合格基準は試験ごとに異なります。公式情報を確認してください。合格を保証するものではありません。</li>
+    <li><strong>点数と判定：</strong>100点満点換算のゲーム内の目安です。10資格の合格ラインもゲーム内の目安で、実際の合格基準・難易度は試験ごとに異なります。公式情報を確認してください。合格を保証するものではありません。</li>
     <li><strong>セーブ：</strong>データはこの端末のブラウザの中にだけ保存されます（サーバーには送信されません）。ブラウザのデータを消したり、シークレットモードで開いたりすると消えます。別の端末へ移すときは、単語帳の「データ・あいことば」タブのあいことば（WBK1-ではじまるもの）を使ってください。あいことばには単語帳と一緒に、このゲームの状態（キャラ・学力・チケット・本番記録）も含まれて一緒に移ります。あいことばはセーブデータそのものなので、公開したり知らない人に送ったりしないでください。</li>
     <li><strong>音：</strong>このゲームでは音は出ません。</li>
     <li>キャラは全員、架空の人物です。</li>
@@ -225,7 +225,8 @@ body{padding-bottom:76px}
   var MOCK_COST = 30;
   var FINAL_COST = 100;
   var CHARS = [{"id": "sakura", "name": "さくら", "rarity": 1, "career": "OL（事務職）", "profile": "仕事帰りのカフェが勉強部屋。手帳に付箋を貼るのが好き", "specialty": "事務・総務系", "rate": 1.4}, {"id": "kenji", "name": "けんじ", "rarity": 1, "career": "営業マン", "profile": "移動中の電車が勉強時間。数字には強いが暗記は苦手", "specialty": "営業・マーケ系", "rate": 1.35}, {"id": "paguo", "name": "ぱぐお", "rarity": 1, "career": "努力家ぱぐお", "profile": "強がるけどしっぽは正直。飼い主に応援されながら勉強中", "specialty": "全般（バランス型）", "rate": 1.35}, {"id": "miho", "name": "みほ", "rarity": 1, "career": "主婦・子育て中", "profile": "子どもが寝たあとの30分が勝負。家計簿は完璧", "specialty": "家計・生活系", "rate": 1.3}, {"id": "takuya", "name": "たくや", "rarity": 1, "career": "コンビニ店長", "profile": "夜勤明けに勉強。接客で鍛えた記憶力が武器", "specialty": "接客・販売系", "rate": 1.28}, {"id": "yuko", "name": "ゆうこ", "rarity": 1, "career": "新入社員", "profile": "入社1年目。先輩に追いつきたくて資格に挑戦", "specialty": "基礎全般", "rate": 1.25}, {"id": "aya", "name": "あや", "rarity": 2, "career": "看護師", "profile": "夜勤の合間に勉強。人の役に立つ資格を目指す", "specialty": "医療・福祉系", "rate": 1.2}, {"id": "daisuke", "name": "だいすけ", "rarity": 2, "career": "公務員", "profile": "窓口対応で鍛えた丁寧さ。条文を読むのが得意", "specialty": "法律・行政系", "rate": 1.18}, {"id": "nana", "name": "なな", "rarity": 2, "career": "保育士", "profile": "子どもと遊ぶのが仕事。覚える歌は全部暗記できる", "specialty": "教育・子ども系", "rate": 1.16}, {"id": "shin", "name": "しん", "rarity": 2, "career": "宅配ドライバー", "profile": "地理と道は全部頭の中。地図を見るのが趣味", "specialty": "不動産・地理系", "rate": 1.14}, {"id": "rie", "name": "りえ", "rarity": 2, "career": "美容師", "profile": "お客さんとの会話で情報収集。手先が器用", "specialty": "美容・接客系", "rate": 1.12}, {"id": "koji", "name": "こうじ", "rarity": 2, "career": "工場勤務", "profile": "ものづくりの現場20年。図面と数字に強い", "specialty": "技術・製造系", "rate": 1.1}, {"id": "mai", "name": "まい", "rarity": 3, "career": "フリーランスデザイナー", "profile": "独立して税金と契約に直面。自分で守るために勉強", "specialty": "デザイン・独立系", "rate": 1.05}, {"id": "hiro", "name": "ひろ", "rarity": 3, "career": "元教師", "profile": "教える側から学ぶ側へ。ノートの取り方はプロ級", "specialty": "教育・文章系", "rate": 1.03}, {"id": "sora", "name": "そら", "rarity": 3, "career": "元客室乗務員", "profile": "世界を飛び回ったあと、地に足をつける決意", "specialty": "語学・接客系", "rate": 1.0}, {"id": "go", "name": "ごう", "rarity": 3, "career": "元消防士", "profile": "現場の判断力は一級品。体力もまだまだ現役", "specialty": "防災・安全系", "rate": 0.98}, {"id": "chie", "name": "ちえ", "rarity": 3, "career": "料理人", "profile": "味覚と段取りのプロ。原価計算はお手のもの", "specialty": "飲食・衛生系", "rate": 0.96}, {"id": "ren", "name": "れん", "rarity": 3, "career": "起業家（小さな会社）", "profile": "経営の数字を自分で読めるようになりたい", "specialty": "経営・会計系", "rate": 0.95}, {"id": "kai", "name": "かい", "rarity": 4, "career": "元プロ野球選手（架空）", "profile": "引退後の第二の人生。勝負強さは本物", "specialty": "スポーツ・勝負系", "rate": 0.9}, {"id": "riku", "name": "りく", "rarity": 4, "career": "元パイロット", "profile": "空の上では冷静沈着。マニュアル暗記は得意分野", "specialty": "技術・法規系", "rate": 0.86}, {"id": "hana", "name": "はな", "rarity": 4, "career": "元バレリーナ", "profile": "毎日の稽古で鍛えた継続力。姿勢がきれい", "specialty": "継続・集中系", "rate": 0.85}, {"id": "jin", "name": "じん", "rarity": 4, "career": "元力士", "profile": "土俵で培った胆力。暗記は「四股を踏むように」毎日", "specialty": "胆力・継続系", "rate": 0.84}, {"id": "mio", "name": "みお", "rarity": 4, "career": "元アナウンサー", "profile": "言葉のプロ。条文の音読が誰より上手い", "specialty": "言葉・法律系", "rate": 0.82}, {"id": "hikari", "name": "ひかり", "rarity": 4, "career": "元オリンピック選手（架空）", "profile": "金メダルの次は合格証。追い込みの強さは別格", "specialty": "勝負・追い込み系", "rate": 0.88}, {"id": "yume", "name": "ゆめ", "rarity": 5, "career": "元アイドル", "profile": "ステージを降りて、今度は資格の舞台へ。このゲームの目玉キャラ", "specialty": "表現・暗記系", "rate": 0.67}, {"id": "reina", "name": "れいな", "rarity": 5, "career": "モデル引退後に資格挑戦", "profile": "ランウェイから試験会場へ。集中力と美意識は一級品", "specialty": "表現・集中系", "rate": 0.72}, {"id": "ten", "name": "てん", "rarity": 5, "career": "天才肌の元棋士", "profile": "読む力は天下一品。盤面のように論点を整理する", "specialty": "論理・戦略系", "rate": 0.7}, {"id": "akari", "name": "あかり", "rarity": 5, "career": "元宇宙飛行士候補生", "profile": "宇宙には行けなかったが、知識の宇宙は無限", "specialty": "科学・技術系", "rate": 0.69}, {"id": "so", "name": "そう", "rarity": 5, "career": "元マジシャン", "profile": "手品の種明かしのように、条文の仕掛けを見抜く", "specialty": "観察・記憶系", "rate": 0.68}, {"id": "paguo-legend", "name": "ぱぐお（伝説）", "rarity": 5, "career": "伝説のぱぐお", "profile": "耳と顔が金色に光るという噂。会えたら奇跡", "specialty": "全般（最強）", "rate": 0.67}];
-  var QUALS = [{"id": "takken", "name": "宅建（宅地建物取引士）", "pass": 70}, {"id": "boki", "name": "日商簿記", "pass": 70}, {"id": "fp", "name": "FP技能検定", "pass": 60}, {"id": "gyoseishoshi", "name": "行政書士", "pass": 60}, {"id": "shokenka", "name": "不動産証券化マスター", "pass": 70}, {"id": "kantei", "name": "不動産鑑定士", "pass": 65}];
+  var QUALS = [{"id": "kikenbutsu", "name": "危険物取扱者", "short": "危険物", "pass": 40}, {"id": "denkikojishi", "name": "電気工事士", "short": "電気工事士", "pass": 48}, {"id": "fp", "name": "FP技能検定", "short": "FP", "pass": 55}, {"id": "boki", "name": "日商簿記", "short": "簿記", "pass": 62}, {"id": "takken", "name": "宅建（宅地建物取引士）", "short": "宅建", "pass": 68}, {"id": "shokenka", "name": "不動産証券化マスター", "short": "証券化", "pass": 74}, {"id": "gyoseishoshi", "name": "行政書士", "short": "行政書士", "pass": 80}, {"id": "sharoushi", "name": "社会保険労務士（社労士）", "short": "社労士", "pass": 86}, {"id": "kantei", "name": "不動産鑑定士", "short": "鑑定士", "pass": 93}, {"id": "shihoshoshi", "name": "司法書士", "short": "司法書士", "pass": 100}];
+  var LEGACY_PASS = {"takken": 70, "boki": 70, "fp": 60, "gyoseishoshi": 60, "shokenka": 70, "kantei": 65};
   var MILESTONES = [
     { at: 10, kind: 'normal', id: 'marks10' },
     { at: 50, kind: 'normal', id: 'marks50' },
@@ -248,7 +249,7 @@ body{padding-bottom:76px}
   }
   function stars(r) { var s = ''; for (var i = 0; i < r; i++) s += '⭐︎'; return s; }
   function defaultOwned() {
-    return { mu: 0, mocks: 0, finals: 0, best: null, finalScore: null, finalQual: '', finalDate: '' };
+    return { mu: 0, mocks: 0, finals: 0, best: null, finalScore: null, finalQual: '', finalDate: '', finalPassed: null };
   }
   function defaultGoukaku() {
     return { v: 1, owned: { paguo: defaultOwned() }, selected: 'paguo', qual: 'takken',
@@ -337,24 +338,44 @@ body{padding-bottom:76px}
     if (s > 100) s = 100;
     return s;
   }
-  function judge(score, pass) {
-    if (score >= pass + 20) return { rank: 'S', label: '合格圏を大きく上回る目安' };
-    if (score >= pass + 10) return { rank: 'A', label: '合格圏を上回る目安' };
-    if (score >= pass) return { rank: 'B', label: '合格圏の目安' };
-    if (score >= pass - 10) return { rank: 'C', label: '合格圏まであと少しの目安' };
-    if (score >= pass - 25) return { rank: 'D', label: '合格圏まで距離がある目安' };
-    return { rank: 'E', label: 'これから伸びしろの目安' };
+  function passedQuals(score) {
+    return QUALS.filter(function (q) { return score >= q.pass; });
+  }
+  function judgeCount(n) {
+    if (n >= 10) return { rank: 'S', label: '10個全部合格・満点級' };
+    if (n >= 8) return { rank: 'A', label: '大半の資格に合格' };
+    if (n >= 6) return { rank: 'B', label: '半分以上の資格に合格' };
+    if (n >= 4) return { rank: 'C', label: '複数の資格に合格' };
+    if (n >= 2) return { rank: 'D', label: '資格合格への第一歩' };
+    return { rank: 'E', label: 'これから伸びしろ' };
+  }
+  /* 記録の合格資格一覧。新仕様は finalPassed、旧仕様の記録は当時の1資格判定で表示 */
+  function recordPassed(o) {
+    if (Array.isArray(o.finalPassed)) {
+      return o.finalPassed.map(function (id) { return qualById[id]; })
+        .filter(function (q) { return !!q; });
+    }
+    var q = qualById[o.finalQual];
+    var pass = LEGACY_PASS[o.finalQual];
+    if (q && typeof pass === 'number' && o.finalScore >= pass) return [q];
+    return [];
+  }
+  function nextQual(score) {
+    for (var i = 0; i < QUALS.length; i++) {
+      if (score < QUALS[i].pass) return QUALS[i];
+    }
+    return null;
   }
   function cur() { return charById[G.selected]; }
   function curOwned() { return G.owned[G.selected]; }
-  function curQual() { return qualById[G.qual]; }
+
 
   /* ---------- 描画 ---------- */
   var finalArmed = false;
   function setMsg(t) { $('gk-msg').textContent = t; }
 
   function renderHero() {
-    var c = cur(), o = curOwned(), q = curQual();
+    var c = cur(), o = curOwned();
     $('gk-hero-img').src = 'chars/' + c.id + '.webp';
     $('gk-hero-img').alt = c.name;
     $('gk-hero-name').textContent = c.name;
@@ -362,24 +383,29 @@ body{padding-bottom:76px}
     $('gk-hero-career').textContent = (c.id === 'yume' ? '👑 目玉キャラ／' : '') + '経歴：' + c.career;
     $('gk-hero-profile').textContent = c.profile;
     $('gk-hero-specialty').textContent = '得意分野：' + c.specialty;
-    $('gk-qual').value = G.qual;
-    $('gk-qual-note').textContent = q.name + 'の合格圏目安は' + q.pass +
-      '点くらいです（100点満点換算・ゲーム内の目安。実際の合格基準は試験ごとに異なります。公式情報を確認してください）';
+    var expCount = passedQuals(o.mu * 100).length;
+    var nxt = nextQual(o.mu * 100);
+    $('gk-qual-note').textContent = '今の学力（期待点' + expected(o) + '点くらい）なら、本番で' +
+      expCount + '個の資格に合格できるペースです' +
+      (nxt ? '。次は' + nxt.name + '（ライン' + nxt.pass + '点）' : '。10個全部合格は満点級の難しさです') +
+      '（ラインはゲーム内の目安）';
     $('gk-expected').textContent = expected(o) + '点くらい';
     $('gk-mocks').textContent = o.mocks + '回';
     $('gk-best').textContent = (o.best === null ? '—' : o.best + '点');
     $('gk-coins').textContent = state.coins;
     $('gk-switch-coins').textContent = state.coins;
-    var pct = Math.min(100, Math.round(o.mu * 100 / q.pass * 100));
+    var pct = Math.min(100, Math.round(o.mu * 100));
     $('gk-progress').style.width = pct + '%';
-    $('gk-progress-note').textContent = '合格圏目安（' + q.pass + '点）までの進み具合：約' + pct + '%';
+    $('gk-progress-note').textContent = '満点（10個全部合格）までの進み具合：約' + pct + '%';
     var done = o.finals > 0;
     $('gk-final-done').style.display = done ? 'block' : 'none';
     if (done) {
-      var fq = qualById[o.finalQual] || q;
-      var j = judge(o.finalScore, fq.pass);
-      $('gk-final-done').textContent = '🏁 本番受験済み：' + fq.name + ' ' + o.finalScore +
-        '点（判定' + j.rank + '・' + j.label + '／' + o.finalDate + '）このキャラの育成は終了です。別のキャラを育てましょう。';
+      var passed = recordPassed(o);
+      var j = judgeCount(passed.length);
+      $('gk-final-done').textContent = '🏁 本番受験済み：' + o.finalScore + '点で' + passed.length +
+        '個の資格に合格（判定' + j.rank + '・' + j.label + '／' + o.finalDate + '）' +
+        (passed.length ? '合格：' + passed.map(function (x) { return x.short; }).join('・') + '。' : '') +
+        'このキャラの育成は終了です。別のキャラを育てましょう。';
     }
     $('gk-mock').disabled = done || state.coins < MOCK_COST;
     $('gk-final').disabled = done || state.coins < FINAL_COST;
@@ -422,7 +448,7 @@ body{padding-bottom:76px}
       '<span class="gk-char-sub">' + c.career + '</span>';
     if (o) {
       html += '<span class="gk-char-sub">模試' + o.mocks + '回／期待点' + expected(o) + '点くらい' +
-        (o.finals > 0 ? '<br>本番 ' + o.finalScore + '点' : '') + '</span>';
+        (o.finals > 0 ? '<br>本番 ' + o.finalScore + '点・' + recordPassed(o).length + '個合格' : '') + '</span>';
       html += '<button type="button" data-select="' + c.id + '"' +
         (G.selected === c.id ? ' disabled' : '') + '>' +
         (G.selected === c.id ? '育成中' : '育てる') + '</button>';
@@ -471,13 +497,15 @@ body{padding-bottom:76px}
     var html = '';
     recs.forEach(function (r, idx) {
       if (idx === 3) html += '<details class="gk-fold"><summary>記録をもっと見る（残り' + (recs.length - 3) + '件）</summary>';
-      var q = qualById[r.o.finalQual] || curQual();
-      var j = judge(r.o.finalScore, q.pass);
+      var passed = recordPassed(r.o);
+      var j = judgeCount(passed.length);
       html += '<div class="gk-record">' +
         '<img src="chars/' + r.c.id + '.webp" alt="' + r.c.name + '" width="72" height="72">' +
         '<div class="gk-record-main"><b>' + r.c.name + '</b> ' + stars(r.c.rarity) +
-        '（' + r.c.career + '）<br>' + q.name + '　<strong>' + r.o.finalScore + '点</strong>　判定' +
-        j.rank + '（' + j.label + '）<br><span class="gk-note">模試' + r.o.mocks + '回／' +
+        '（' + r.c.career + '）<br><strong>' + r.o.finalScore + '点・' + passed.length +
+        '個の資格に合格</strong>　判定' + j.rank + '（' + j.label + '）<br>' +
+        (passed.length ? '合格：' + passed.map(function (x) { return x.short; }).join('・') + '<br>' : '合格した資格はありませんでした<br>') +
+        '<span class="gk-note">模試' + r.o.mocks + '回／' +
         r.o.finalDate + '受験</span></div>' +
         '<button type="button" class="gk-btn" style="padding:10px 16px" data-card="' + r.c.id +
         '">記録カードを作る</button></div>';
@@ -516,8 +544,11 @@ body{padding-bottom:76px}
     if (o.best === null || score > o.best) o.best = score;
     save();
     renderAll();
-    setMsg((auto ? '自動模試' : '模試') + 'の結果：' + score + '点（' + curQual().name +
-      '・合格圏目安' + curQual().pass + '点）\n' + c.name + 'の学力は期待点' + expected(o) +
+    var pace = passedQuals(score).length;
+    var nxt2 = nextQual(score);
+    setMsg((auto ? '自動模試' : '模試') + 'の結果：' + score + '点（本番なら' + pace +
+      '個の資格に合格できるペース' + (nxt2 ? '／次は' + nxt2.short + '・ライン' + nxt2.pass + '点' : '／10個全部！') + '）\n' +
+      c.name + 'の学力は期待点' + expected(o) +
       '点くらいまで上がりました。模試' + o.mocks + '回／コイン残高' + state.coins);
     ga('goukaku_mock');
     return true;
@@ -547,7 +578,7 @@ body{padding-bottom:76px}
   }, 1200);
 
   $('gk-final').addEventListener('click', function () {
-    var c = cur(), o = curOwned(), q = curQual();
+    var c = cur(), o = curOwned();
     if (o.finals > 0) return;
     if (state.coins < FINAL_COST) {
       setMsg('コインが足りません（本番は100コイン）。⭐︎自作単語帳で勉強してコインを貯めてください。');
@@ -557,8 +588,9 @@ body{padding-bottom:76px}
       finalArmed = true;
       $('gk-final-warn').style.display = 'block';
       $('gk-final-warn').textContent = '⚠️ 本番試験は' + c.name + 'にとって1回だけです。' +
-        q.name + '（合格圏目安' + q.pass + '点）に、今の学力（期待点' + expected(o) +
-        '点くらい・模試' + o.mocks + '回）で挑みます。やり直しはできません。' +
+        'その1回の点数で全10資格を判定します。今の学力（期待点' + expected(o) +
+        '点くらい・模試' + o.mocks + '回）なら' + passedQuals(o.mu * 100).length +
+        '個に合格できるペースです。10個全部合格は満点級の難しさです。やり直しはできません。' +
         '本当に受ける場合は、もう一度ボタンを押してください。';
       renderHero();
       return;
@@ -569,24 +601,20 @@ body{padding-bottom:76px}
     var score = drawScore(o);
     o.finals = 1;
     o.finalScore = score;
-    o.finalQual = G.qual;
+    o.finalQual = '';
+    o.finalPassed = passedQuals(score).map(function (x) { return x.id; });
     o.finalDate = today();
     save();
     renderAll();
-    var j = judge(score, q.pass);
-    setMsg('🏁 本番結果：' + c.name + 'は' + q.name + 'で' + score + '点、判定' + j.rank +
-      '（' + j.label + '）でした。\n模試' + o.mocks + '回の積み重ね、おつかれさまでした。' +
+    var passed = passedQuals(score);
+    var j = judgeCount(passed.length);
+    setMsg('🏁 本番結果：' + c.name + 'は' + score + '点で、' + passed.length +
+      '個の資格に合格しました！判定' + j.rank + '（' + j.label + '）\n' +
+      (passed.length ? '合格：' + passed.map(function (x) { return x.short; }).join('・') + '\n' : '') +
+      '模試' + o.mocks + '回の積み重ね、おつかれさまでした。' +
       '記録は本番記録図鑑に残りました。記録カード画像も作れます。');
     ga('goukaku_final');
     makeCard(c.id);
-  });
-
-  $('gk-qual').addEventListener('change', function () {
-    G.qual = this.value;
-    finalArmed = false;
-    $('gk-final-warn').style.display = 'none';
-    save();
-    renderAll();
   });
 
   /* ---------- ガチャ・種 ---------- */
@@ -638,8 +666,8 @@ body{padding-bottom:76px}
     var c = charById[id], o = G.owned[id];
     if (!c || !o || o.finals === 0) return;
     cardCharId = id;
-    var q = qualById[o.finalQual] || curQual();
-    var j = judge(o.finalScore, q.pass);
+    var passed = recordPassed(o);
+    var j = judgeCount(passed.length);
     var canvas = $('gk-card-canvas');
     var ctx = canvas.getContext('2d');
     var img = new Image();
@@ -663,19 +691,30 @@ body{padding-bottom:76px}
       ctx.fillStyle = '#b8860b';
       ctx.fillText(stars(c.rarity) + ' ' + c.career, 570, 285);
       ctx.fillStyle = '#26231f';
-      ctx.font = '42px sans-serif';
-      ctx.fillText(q.name, 570, 350);
-      ctx.font = 'bold 110px sans-serif';
+      ctx.font = 'bold 64px sans-serif';
       ctx.fillStyle = '#5b3a8e';
-      ctx.fillText(o.finalScore + '点', 570, 470);
-      ctx.font = 'bold 52px sans-serif';
+      ctx.fillText(passed.length + '個の資格に合格！', 570, 345);
+      ctx.font = 'bold 110px sans-serif';
+      ctx.fillText(o.finalScore + '点', 570, 450);
+      ctx.font = 'bold 44px sans-serif';
       ctx.fillStyle = '#412a68';
-      ctx.fillText('判定' + j.rank + '（' + j.label + '）', 570, 540);
+      ctx.fillText('判定' + j.rank + '（' + j.label + '）', 570, 505);
+      ctx.font = '30px sans-serif';
+      ctx.fillStyle = '#5a6570';
+      var names = passed.length ? '合格：' + passed.map(function (x) { return x.short; }).join('・') : '合格した資格はありませんでした';
+      /* 長い場合は2行に分ける */
+      if (ctx.measureText(names).width > 560 && passed.length > 5) {
+        var half = Math.ceil(passed.length / 2);
+        ctx.fillText('合格：' + passed.slice(0, half).map(function (x) { return x.short; }).join('・'), 570, 545);
+        ctx.fillText(passed.slice(half).map(function (x) { return x.short; }).join('・'), 570, 580);
+      } else {
+        ctx.fillText(names, 570, 545);
+      }
       ctx.font = '32px sans-serif';
       ctx.fillStyle = '#5a6570';
       ctx.fillText('模試' + o.mocks + '回／' + o.finalDate + '受験', 70, 585);
       ctx.textAlign = 'right';
-      ctx.fillText('ぱぐおとお勉強', 1130, 585);
+      ctx.fillText('ぱぐおとお勉強', 1130, 90);
       $('gk-card-area').style.display = 'block';
       $('gk-card-msg').textContent = c.name + 'の記録カードです。画像を保存してシェアできます。';
     };
@@ -683,10 +722,10 @@ body{padding-bottom:76px}
   }
   function cardText() {
     var c = charById[cardCharId], o = G.owned[cardCharId];
-    var q = qualById[o.finalQual] || curQual();
-    var j = judge(o.finalScore, q.pass);
-    return '「合格への道」で' + c.name + 'が' + q.name + 'の本番に挑戦！' +
-      o.finalScore + '点・判定' + j.rank + '（模試' + o.mocks + '回） #ぱぐおとお勉強';
+    var passed = recordPassed(o);
+    var j = judgeCount(passed.length);
+    return '「合格への道」で' + c.name + 'が本番に挑戦！' + o.finalScore + '点で' +
+      passed.length + '個の資格に合格・判定' + j.rank + '（模試' + o.mocks + '回） #ぱぐおとお勉強';
   }
   $('gk-card-download').addEventListener('click', function () {
     $('gk-card-canvas').toBlob(function (blob) {
@@ -719,13 +758,9 @@ body{padding-bottom:76px}
   });
 
   /* ---------- 初期化 ---------- */
-  var qualSel = $('gk-qual');
-  QUALS.forEach(function (q) {
-    var opt = document.createElement('option');
-    opt.value = q.id;
-    opt.textContent = q.name + '（合格圏目安' + q.pass + '点）';
-    qualSel.appendChild(opt);
-  });
+  $('gk-qual-list').innerHTML = QUALS.map(function (q) {
+    return '<li><a href="/' + q.id + '/">' + q.name + '</a>：ライン' + q.pass + '点</li>';
+  }).join('');
   if (newTickets.length > 0) {
     var names = newTickets.map(function (m) {
       return (m.kind === 'rare' ? 'レア' : '通常') + 'チケット（カード' + m.at + '枚到達）';
