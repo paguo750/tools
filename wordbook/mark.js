@@ -34,29 +34,23 @@
   }
 
 
-  /* 本人の勉強を「合格への道」の実力に反映する分として貯める（ゲーム画面で反映）。 */
-  function studyGrow(kind) {
+  /* 解説を開くとコインが貯まる（同じカードは1日1回まで、1日の上限50コインは単語帳と共通）。 */
+  function explainCoin() {
     var ref = currentKey();
     if (!ref) return;
     var s = load();
-    if (!s.goukaku || typeof s.goukaku !== 'object') s.goukaku = {};
-    var g = s.goukaku;
     var d0 = new Date();
     var t = d0.getFullYear() + '-' + ('0' + (d0.getMonth() + 1)).slice(-2) + '-' + ('0' + d0.getDate()).slice(-2);
-    if (!g.studyDaily || g.studyDaily.date !== t) {
-      g.studyDaily = { date: t, points: 0, flipKeys: [], knownKeys: [], explainKeys: [] };
+    if (!s.explainDaily || s.explainDaily.date !== t) s.explainDaily = { date: t, keys: [] };
+    if (!Array.isArray(s.explainDaily.keys)) s.explainDaily.keys = [];
+    if (s.explainDaily.keys.indexOf(ref) >= 0) return;
+    s.explainDaily.keys.push(ref);
+    if (!s.flipDaily || s.flipDaily.date !== t) s.flipDaily = { date: t, keys: [], earned: 0 };
+    if (typeof s.flipDaily.earned !== 'number') s.flipDaily.earned = 0;
+    if (s.flipDaily.earned < 50) {
+      s.coins = (typeof s.coins === 'number' ? s.coins : 0) + 1;
+      s.flipDaily.earned += 1;
     }
-    var d = g.studyDaily;
-    ['flipKeys', 'knownKeys', 'explainKeys'].forEach(function (k) {
-      if (!Array.isArray(d[k])) d[k] = [];
-    });
-    var keys = kind === 'explain' ? d.explainKeys : (kind === 'known' ? d.knownKeys : d.flipKeys);
-    if (keys.indexOf(ref) >= 0) return;
-    keys.push(ref);
-    var pts = kind === 'explain' ? 3 : (kind === 'known' ? 2 : 1);
-    var add = Math.min(pts, Math.max(0, 90 - (d.points || 0)));
-    d.points = (d.points || 0) + add;
-    g.studyPending = (typeof g.studyPending === 'number' ? g.studyPending : 0) + add;
     save(s);
   }
 
@@ -369,14 +363,8 @@
     explainP.className = 'fc-explain';
     var explainA = document.createElement('a');
     explainA.textContent = '解説はこちら →'; explainA.target = '_blank'; explainA.rel = 'noopener';
-    explainA.addEventListener('click', function () { studyGrow('explain'); });
+    explainA.addEventListener('click', function () { explainCoin(); });
     explainP.appendChild(explainA);
-    var fcFlip = document.getElementById('fc-flip');
-    if (fcFlip) fcFlip.addEventListener('click', function () {
-      setTimeout(function () { if (fcCard && fcCard.classList.contains('flipped')) studyGrow('flip'); }, 0);
-    });
-    var fcKnown = document.getElementById('fc-known');
-    if (fcKnown) fcKnown.addEventListener('click', function () { studyGrow('known'); });
 
     /* コマンドボタンを3段に組み替える（通常表示・全画面とも同じ配置） */
     if (nav) {
