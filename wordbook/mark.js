@@ -109,6 +109,24 @@
     bulkRm.className = 'wbk-bulk-remove';
     var msg = document.createElement('span');
     msg.className = 'wbk-bulk-msg';
+    var armAdd = 0, armRm = 0, armTimer = null;
+    function disarm() { armAdd = 0; armRm = 0; if (armTimer) clearTimeout(armTimer); bulk.style.background = ''; bulkRm.style.background = ''; }
+    function arm(which, n) {
+      disarm();
+      if (which === 'add') { armAdd = n; bulk.style.background = '#fdf6e3'; bulk.textContent = 'もう一度押すと' + n + '枚を追加'; }
+      else { armRm = n; bulkRm.style.background = '#fdf6e3'; bulkRm.textContent = 'もう一度押すと' + n + '枚を外す'; }
+      msg.textContent = 'よければ同じボタンをもう一度押してください（15秒で自動で戻ります）';
+      armTimer = setTimeout(function () { disarm(); paintBulk(); msg.textContent = ''; }, 15000);
+    }
+    var armAdd = 0, armRm = 0, armTimer = null;
+    function disarm() { armAdd = 0; armRm = 0; if (armTimer) clearTimeout(armTimer); bulk.style.background = ''; bulkRm.style.background = ''; }
+    function arm(which, n) {
+      disarm();
+      if (which === 'add') { armAdd = n; bulk.style.background = '#fdf6e3'; bulk.textContent = 'もう一度押すと' + n + '枚を追加'; }
+      else { armRm = n; bulkRm.style.background = '#fdf6e3'; bulkRm.textContent = 'もう一度押すと' + n + '枚を外す'; }
+      msg.textContent = 'よければ同じボタンをもう一度押してください（15秒で自動で戻ります）';
+      armTimer = setTimeout(function () { disarm(); paintBulk(); msg.textContent = ''; }, 15000);
+    }
     function paintBulk() {
       var refs = setRefs();
       var s = load();
@@ -119,6 +137,7 @@
       bulkRm.disabled = (have === 0);
     }
     function afterBulk(s, text, undoFn) {
+      disarm();
       save(s);
       update();
       if (cornerPaint) cornerPaint();
@@ -143,7 +162,8 @@
       var s = load();
       var missing = refs.filter(function (r) { return s.marks.indexOf(r) < 0; });
       if (!missing.length) { paintBulk(); return; }
-      if (!window.confirm('このセットのカード' + missing.length + '枚を自作単語帳に追加しますか？')) return;
+      if (armAdd !== missing.length) { arm('add', missing.length); return; }
+      disarm();
       missing.forEach(function (r) { s.marks.push(r); });
       afterBulk(s, missing.length + '枚追加しました（単語帳は合計' + s.marks.length + '枚）', function (s2) {
         s2.marks = s2.marks.filter(function (r) { return missing.indexOf(r) < 0; });
@@ -154,7 +174,8 @@
       var s = load();
       var present = refs.filter(function (r) { return s.marks.indexOf(r) >= 0; });
       if (!present.length) { paintBulk(); return; }
-      if (!window.confirm('このセットのカード' + present.length + '枚を自作単語帳から外しますか？（コインは減りません）')) return;
+      if (armRm !== present.length) { arm('rm', present.length); return; }
+      disarm();
       s.marks = s.marks.filter(function (r) { return present.indexOf(r) < 0; });
       afterBulk(s, present.length + '枚外しました（単語帳は合計' + s.marks.length + '枚）', function (s2) {
         present.forEach(function (r) { if (s2.marks.indexOf(r) < 0) s2.marks.push(r); });
