@@ -13,7 +13,10 @@
 <meta property="og:title" content="自作単語帳について｜使い方・しおりとコイン・セーブのやり方｜ぱぐおとお勉強">
 <meta property="og:description" content="自作単語帳の使い方まとめ。カードへの★の付け方、並び替え、しおり（続きから再開）、学習コインとランク、セーブとあいことばのやり方、注意書きを説明します。">
 <meta property="og:url" content="https://tools.pug-o.jp/wordbook/about/">
-<meta property="og:image" content="https://tools.pug-o.jp/images/logo.png">
+<meta property="og:image" content="https://tools.pug-o.jp/images/ogp-wordbook.png">
+<meta property="og:image:alt" content="自作単語帳について｜使い方・しおりとコイン・セーブのやり方｜ぱぐおとお勉強">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
 <link rel="stylesheet" href="/style.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
@@ -137,18 +140,37 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 @media (max-width:560px){.wb-board{grid-template-columns:repeat(5,1fr)}}
 .wb-dice{font-size:2.4rem;text-align:center;margin:6px 0;min-height:3rem}
 .wb-msg{border:2px solid var(--navy);border-radius:14px;padding:14px 16px;background:#fff;margin:12px 0;white-space:pre-line;line-height:1.7}
+
+/* 二本柱・切り替えバー（受験サイトと同じ形 2026-12-08） */
+body{padding-bottom:150px}
+.wb-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.wb-duo a{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:16px 10px;font-weight:800;font-size:1.05rem;background:#fff;color:#412a68;border:2px solid #5b3a8e}
+.wb-duo a small{display:block;font-weight:700;font-size:.82rem;color:#6b5a8a;margin-top:4px}
+.wb-duo a.on{background:#5b3a8e;color:#fff}.wb-duo a.on small{color:#e4dcf5}
+.wb-game-cta{display:block;text-align:center;text-decoration:none;background:#412a68;color:#fff;border-radius:14px;padding:18px 12px;font-size:1.2rem;font-weight:800;margin:16px 0 6px}
+.wb-game-cta-note{text-align:center;color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.switchbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#ffffff;color:#26231f;border-top:2px solid #5b3a8e;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(65,42,104,.18)}
+.switchbar-inner{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.switchbar .coin-line{grid-column:1/-1;text-align:center;font-weight:900;color:#412a68}
+.switchbar .coin-line small{font-weight:700;color:#6b5a8a}
+.switchbar a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:12px;padding:13px 8px;font-weight:800;background:#fff;color:#412a68;border:2px solid #5b3a8e}
+.switchbar a[aria-current="page"]{background:#5b3a8e;color:#fff}
+.wb-tabs a{padding:9px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:.95rem;text-decoration:none}
+button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-color:#d9a441!important}
+@media (prefers-color-scheme:dark){.switchbar{background:#1d1826;color:#f0ebe2}.switchbar .coin-line{color:#d9c8ff}.switchbar .coin-line small{color:#b8a8d9}.switchbar a{background:#2a2138;color:#d9c8ff}.switchbar a[aria-current="page"]{background:#5b3a8e;color:#fff}.wb-duo a{background:#2a2138;color:#e4dcf5}.wb-duo a small{color:#b8a8d9}.wb-duo a.on{background:#5b3a8e;color:#fff}}
 </style>
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
-      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
       <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
     </a>
     <nav class="site-nav">
       <a href="/">トップ</a>
-      <a href="/wordbook/about/" style="font-weight:700;color:#5b3a8e">★自作単語帳</a>
+      <a href="/wordbook/about/" style="font-weight:700;color:#5b3a8e">📚 ⭐︎自作単語帳</a>
+      <a href="/game/" style="font-weight:700;color:#5b3a8e">🎮 合格への道</a>
       <a href="/shikaku/">資格一覧・解説</a>
       <a href="/study/">一問一答・単語カード</a>
       <a href="/english/">英語学習</a>
@@ -160,7 +182,8 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 <div class="wrap" style="max-width:900px; margin:0 auto; padding:24px 16px 48px;">
 <p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/study/">学習ツール一覧</a> ＞ <a href="/wordbook/">自作単語帳</a> ＞ 自作単語帳について</p>
 <h1>自作単語帳について</h1>
-<a class="wb-bigbtn" href="/wordbook/">★ 自作単語帳を開く →</a>
+<a class="wb-bigbtn" href="/wordbook/">⭐︎自作単語帳&amp;合格への道を開く →</a>
+<div class="wb-duo" aria-label="メインの二つ"><a href="/wordbook/">📚 ⭐︎自作単語帳<small>単語カードで勉強してコインを貯める</small></a><a href="/game/">🎮 合格への道<small>社会人を育てて本番一発勝負に挑む</small></a></div>
 <p style="text-align:center;margin:0 0 18px">一問一答の単語カードを集めて、隙間時間に手軽に・無料で・効率的に。登録不要です。</p>
 <p>このサイトの単語カードは、全63セット・5,791枚あります。その中には、いまの自分に必要なものと、そうでないものが混ざっています。「自作単語帳」は、必要なカードに★を付けて集め、自分の順番で繰り返し学習するための道具です。このサイトの1番の売りとして、単語カード機能の中心に置いています。</p>
 
@@ -184,17 +207,17 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 <li>今日のミッション達成：+5</li>
 <li>セット制覇：+20（各セット1回だけ）</li>
 </ul>
-<p>累計コインで学習ランクが表示されます。見習い（0）→ 初級（30）→ 中級（100）→ 上級（250）→ 熟練（500）→ 達人（1,000）。コインは画面の上に静かに表示されるだけで、学習の流れを止めることはありません。貯めたコインは、下の「世界一周すごろく」で使えます。</p>
+<p>累計コインで学習ランクが表示されます。見習い（0）→ 初級（30）→ 中級（100）→ 上級（250）→ 熟練（500）→ 達人（1,000）。コインは画面の上に静かに表示されるだけで、学習の流れを止めることはありません。貯めたコインは、育成ゲーム「合格への道」で使えます。</p>
 <h3>連続学習日数（ストリーク）</h3>
 <p>学習した日が続くと、画面の上に「○日連続で勉強中」と表示されます。3日連続で+5コイン、7日連続で+15コインのボーナスがあります（1日の上限50コインの枠内です）。連続が途切れてもペナルティはありません。また気持ちを新たに始められます。</p>
 <h3>今日のミッション</h3>
 <p>毎日、日替わりの軽い目標が1つ、画面の上に表示されます（例：カードを10枚めくろう／新しいカードを3枚単語帳に入れよう／「覚えた」を5枚つけよう）。達成すると+5コインです。達成できなくてもペナルティはありません。</p>
 <h3>セット制覇バッジ</h3>
 <p>1つのセットのカードを全部単語帳に入れて、全部「覚えた」にすると、そのセットは「制覇」になり、セット一覧に👑マークが付きます。制覇したセット数（○/63セット）は画面の上に表示され、制覇のときに+20コイン（各セット1回だけ）もらえます。</p>
-<h3>コインの使い道：世界一周すごろく</h3>
-<p>単語帳の「すごろく」タブでは、貯めたコインを使って世界一周すごろくで遊べます。サイコロ1回＝10コインで、日本（東京）をスタートに世界各地の名所・全30マスを巡ります。止まったマスでは、その土地にちなんだ、ぱぐおからの応援メッセージが表示されます。特殊マスは少数だけです：飛行機マス（4マス先へワープ）とボーナスマス（5コイン戻る）。</p>
-<p>1周すると称号（世界一周旅行者→世界を巡る旅人→世界旅行マスター→世界一周レジェンド）とボーナスコイン（+30）がもらえ、周回数（○周目）も記録されます。ただし、1周にかかるサイコロ代は平均で約86コイン（30マス÷平均3.5マス×10コイン）で、ボーナスより大きいため、すごろくは「コインを増やす場所」ではなく「コインの使い道（消費先）」として作ってあります。勉強で貯めて、たまに旅に出る、くらいのペースがおすすめです。現在地と周回数はセーブ（あいことば）にも含まれます。</p>
-
+<h3>コインの使い道：育成ゲーム「合格への道」</h3>
+<p>「合格への道」は、資格を目指す社会人を育てるゲームです。単語カードで勉強して貯めたコインで模試（30コイン）を繰り返して学力を上げ、本番（100コイン）はキャラ1人につき1回だけ挑戦します。本番の記録は図鑑に収まり、記録カード画像を保存・シェアできます。目指す資格は宅建・簿記・FP・行政書士・不動産証券化マスター・不動産鑑定士から選べます。合格圏の表示はゲーム内の目安で、実際の合格基準は試験ごとに異なります。</p>
+<p>新しいキャラはコインでは引けず、自作単語帳へのカード追加の節目（10枚・50枚で通常チケット、100枚でレアチケット、各1回限り）でもらえるガチャチケットで引きます。確率は通常がレア度1〜5で45／30／15／9／1％、レアはレア度3以上で85／10／5％です。課金要素はありません。以前の世界一周すごろくのコイン残高はそのまま引き継がれ、周回記録はゲーム画面に「思い出」として表示されます。</p>
+<p><a class="wb-game-cta" href="/game/">🎮 合格への道はこちら →</a></p>
 <h2>セーブのやり方</h2>
 <p>データは自動でこの端末のブラウザに保存されます（会員登録は不要で、サーバーには送信されません）。別の端末やブラウザへ移したいときは、単語帳の「データ・あいことば」であいことばを発行し、移し先で貼り付けてください。</p>
 <p><strong>あいことばはセーブデータそのものです。</strong>ほかの人に知られると単語帳を複製されるおそれがあるため、公開したり、知らない人に送ったりしないでください。</p>
@@ -210,7 +233,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 
 <h2>関連リンク</h2>
 <ul>
-<li><a href="/wordbook/">自作単語帳を開く</a></li>
+<li><a href="/wordbook/">自作単語帳を開く</a>／<a href="/game/">合格への道（育成ゲーム）</a></li>
 <li><a href="/study/record.html">学習記録（全資格共通）</a></li>
 <li><a href="/study/">学習ツール一覧</a></li>
 <li><a href="/takken/">宅建（宅地建物取引士）のハブ</a>／<a href="/kantei/">不動産鑑定士のハブ</a>／<a href="/boki/">日商簿記検定のハブ</a>／<a href="/gyoseishoshi/">行政書士のハブ</a>／<a href="/fp/">FP技能検定のハブ</a>／<a href="/shihoshoshi/">司法書士のハブ</a>／<a href="/shokenka/">不動産証券化マスターのハブ</a></li>
