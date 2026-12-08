@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMBS・RMBS・ABS・ABCPとは｜証券化商品の種類と仕組み、信用補完を解説｜ぱぐおとお勉強</title>
+<meta name="description" content="CMBSは商業用不動産ローン、RMBSは住宅ローンを束ねた証券化商品です。ABS・ABCPとの違い、オリジネーターからSPVへの譲渡、真正売買、信用補完、サービサー、パススルーとペイスルーを初学者向けに整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/shokenka-shohin-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="CMBS・RMBS・ABS・ABCPとは｜証券化商品の種類と仕組み、信用補完を解説｜ぱぐおとお勉強">
+<meta property="og:description" content="CMBSは商業用不動産ローン、RMBSは住宅ローンを束ねた証券化商品です。ABS・ABCPとの違い、オリジネーターからSPVへの譲渡、真正売買、信用補完、サービサー、パススルーとペイスルーを初学者向けに整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/shokenka-shohin-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜105 ファイナンスの基礎 論点解説</p>
+    <h1>CMBS・RMBS・ABS・ABCPとは｜証券化商品の種類と仕組み、信用補完を解説</h1>
+    <p class="lead">証券化商品は、ローンや債権から将来入ってくるお金を裏付けに発行される証券です。名前は裏付け資産で決まります。まず種類の見分け方から、仕組みとリスクまで順に追います。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>CMBS＝商業用不動産ローン、RMBS＝住宅ローンが裏付け。ABSは資産担保証券の総称、ABCPは短期版</li>
+    <li>仕組みはオリジネーター→SPVへ資産譲渡→SPVが証券発行→投資家資金で資産を買い取る流れ</li>
+    <li>真正売買が倒産隔離の前提。信用補完は内部（優先劣後など）と外部（保証など）に分かれる</li>
+    <li>サービサーが回収・管理を担い、支払い方はパススルー（そのまま）とペイスルー（組み替え）がある</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#cmbs-rmbs-abs-abcp">CMBS・RMBS・ABS・ABCP：裏付け資産で見分ける</a></li>
+    <li><a href="#shikumi-true-sale">証券化の仕組みと真正売買：SPVへ売り切ることが要</a></li>
+    <li><a href="#shinyo-hokan">信用補完：内部と外部のクッション</a></li>
+    <li><a href="#servicer-passthrough">サービサーと支払い方：パススルー／ペイスルー</a></li>
+    <li><a href="#risk-joho">証券化商品のリスクとメリット：情報の非対称性</a></li>
+  </ol>
+
+  <section class="cluster-term" id="cmbs-rmbs-abs-abcp">
+    <h2>CMBS・RMBS・ABS・ABCP：裏付け資産で見分ける</h2>
+<p><a href="/shokenka/shokenka-ruikei-kaisetsu.html#abs-cmbs-rmbs">CMBS</a>は商業用不動産（オフィスや商業施設など）を担保とするローンを束ね、その返済金を裏付けに発行される証券です。<a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">投資家</a>が買うのは建物そのものではなく、ローン返済のお金を受け取る権利です。<a href="/shokenka/shokenka-ruikei-kaisetsu.html#abs-cmbs-rmbs">RMBS</a>は住宅ローン版で、多くの個人の返済を集めるため、1人の延滞の影響は小さくなります。</p><p><a href="/shokenka/shokenka-ruikei-kaisetsu.html#abs-cmbs-rmbs">ABS</a>は資産担保証券の総称で、自動車ローン、クレジットカード債権、<a href="/shokenka/lease-genson-kaisetsu.html#finance-operating-lease">リース</a>料など将来お金を生む資産が裏付けです。広い意味ではCMBSやRMBSもABSの一種です。ABCPは資産担保コマーシャルペーパー、つまり売掛債権などを裏付けにした短期の証券で、満期が短いため発行し直しながら資金を回します。</p><p>試験ポイントは「裏付けは何か」で即答できることです。商業用ならCMBS、住宅ならRMBS、短期ならABCPです。間違えやすいのはABSを別物と考えることで、ABSは大きな傘の名前です。</p><p>例えばオフィスビル向けローン10件・合計100億円を束ねればCMBS、住宅ローン1万件・合計100億円ならRMBSです。同じ100億円でも、少数の大型ローンか多数の小口ローンかでリスクの分散具合が大きく違います。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の35・36・37・38番</p>
+  </section>
+  <section class="cluster-term" id="shikumi-true-sale">
+    <h2>証券化の仕組みと真正売買：SPVへ売り切ることが要</h2>
+<p>基本の流れは3段階です。①資産の保有者（<a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">オリジネーター</a>＝元の持ち主）が資産を<a href="/shokenka/nonrecourse-loan-kaisetsu.html#spv-structured-finance">SPV</a>（特別目的事業体＝<a href="/shokenka/shokenka-shikumi-kaisetsu.html#shokenka-toha">証券化</a>専用の受け皿）へ譲渡します。②SPVがその資産の将来収入を裏付けに証券を発行し、投資家から資金を集めます。③集めた資金が資産の購入代金としてオリジネーターへ渡ります。</p><p>真正売買（トゥルーセール）は、この譲渡が「担保付きの借入」ではなく本当の売買として認められる状態です。売り切れていれば、オリジネーターが倒産しても資産はSPVのものとして守られやすくなります。これが<a href="/shokenka/nonrecourse-loan-kaisetsu.html#spv-structured-finance">倒産隔離</a>の前提です。</p><p>試験では「なぜSPVを使うのか」「真正売買が崩れると何が起きるか」が問われます。買い戻し約束が強いなど実質が借入に近いと、倒産時に資産がオリジネーター側へ戻され、投資家が損失を受ける恐れがあります。</p><p>例えば銀行が住宅ローン100億円分をSPVへ売り、SPVが証券を発行して100億円集め、銀行へ代金を払います。銀行は手元資金を得て、投資家は住宅ローン返済金を受け取る権利を得ます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の39・40番</p>
+  </section>
+  <section class="cluster-term" id="shinyo-hokan">
+    <h2>信用補完：内部と外部のクッション</h2>
+<p>信用補完とは、証券の信用力（約束通り払われる確からしさ）を高める仕組み全般です。優先劣後構造（損失をまず劣後部分が引き受ける並び順）や<a href="/shokenka/am-pm-jitsumu-kaisetsu.html#reserve-cash-trap">リザーブ口座</a>（予備資金の積立）、保証などが含まれます。クッションが厚いほど優先部分は安全になり、格付けや価格は高くなりやすくなります。</p><p>内部信用補完は仕組みの中で作るクッションで、優先劣後構造、超過担保（資産より少ない額だけ証券を発行すること）、リザーブ口座、余剰スプレッドの留保が代表例です。外部信用補完は第三者の保証、信用状、保険など、外の主体の信用力で補います。</p><p>間違えやすい点は、外部補完は保証する主体自体の信用力が落ちると効果も弱まることです。内部補完は資産プール自体の余裕で守るため、誰の保証かではなく「どれだけ厚いか」が焦点になります。</p><p>例えば資産105億円に対して証券を100億円だけ発行すれば、5億円の超過担保がクッションになります。損失が5億円以内なら、優先投資家への支払いは守られます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の41・42・43番</p>
+  </section>
+  <section class="cluster-term" id="servicer-passthrough">
+    <h2>サービサーと支払い方：パススルー／ペイスルー</h2>
+<p>サービサーは、証券化されたローンや債権の回収・管理を担う事業者です。返済金の集金、延滞者への督促、担保処分の手続きを行います。集金が滞れば投資家への配分も滞るため、サービサーの能力が直接影響します。</p><p>パススルー型は、集まった現金をそのまま投資家へ配る方式です。ペイスルー型は優先劣後など支払条件を組み替えて配る方式で、トランシェ（優先順位ごとに切り分けた部分）ごとに満期や利回りを変えられます。</p><p>試験ポイントは「そのまま配るか、組み替えて配るか」です。ペイスルーでは優先部分は早く・安全に、劣後部分は遅く・高利回りに設計できます。サービサー交代の取り決め（バックアップサービサー）も実務上の論点です。</p><p>例えば毎月1億円集まるプールを、優先部分へ先に8,000万円、残りを劣後部分へ配るのがペイスルーのイメージです。集金が9,000万円に減れば、まず劣後部分の取り分が減ります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の44・45番</p>
+  </section>
+  <section class="cluster-term" id="risk-joho">
+    <h2>証券化商品のリスクとメリット：情報の非対称性</h2>
+<p>CMBS投資家が注意する物件側リスクは、主要テナントの退去、賃料下落、空室率上昇、物件価値の下落、借換え不能です。少数の大型ローンに集中していると、1件のデフォルト（返済不能）の影響が大きくなります。裏付けローンの分散状況の確認が重要です。</p><p>資産保有者にとってのメリットは、保有資産の信用力を切り出して資金化できることです。自社の信用力だけでは得られない条件で調達できる可能性があり、資産売却の形になればバランスシートのスリム化にもつながります。</p><p>情報の非対称性とは、組成者と投資家で情報量に差があることです。裏付け資産が複雑だと投資家はリスクを把握しにくく、質の悪い資産を混ぜる誘因も生じかねません。開示情報、格付け、劣後部分を組成者が保有しているかを確認することが大切です。</p><p>例えばローン3件で100億円のCMBSなら、1件40億円が焦げ付けば全体の4割に影響します。住宅ローン1万件のRMBSとは集中度がまるで違うため、件数と金額の偏りを必ず見ます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の46・47・48番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：日本格付研究所「ストラクチャード・ファイナンス格付の方法（総論）」、金融商品取引法・資産の流動化に関する法律の関連規定（2026年12月8日確認）。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

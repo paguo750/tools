@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資本コスト・WACC・EVAとは｜計算式と具体例で理解する資金調達コスト｜ぱぐおとお勉強</title>
+<meta name="description" content="資本コストは負債の利息だけでなく株主が期待する収益率も含みます。WACCの計算式、資本構成との関係、EVAとNOPATの意味を、数字例で検算しながら整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/shihon-cost-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="資本コスト・WACC・EVAとは｜計算式と具体例で理解する資金調達コスト｜ぱぐおとお勉強">
+<meta property="og:description" content="資本コストは負債の利息だけでなく株主が期待する収益率も含みます。WACCの計算式、資本構成との関係、EVAとNOPATの意味を、数字例で検算しながら整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/shihon-cost-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜101 企業と不動産 論点解説</p>
+    <h1>資本コスト・WACC・EVAとは｜計算式と具体例で理解する資金調達コスト</h1>
+    <p class="lead">お金を借りれば利息がかかりますが、株主から預かったお金にも「見返り」が求められます。その両方を合わせた資金調達の値段が資本コストで、投資判断の物差しになります。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>資本コストは負債コストと株主資本コストの両方を含む、資金提供者の要求リターン</li>
+    <li>WACCは両者を資本構成の割合（時価ベース）で加重平均したもの</li>
+    <li>負債コストは税引後で考える。利息率2％・税率30％なら1.4％</li>
+    <li>EVA＝NOPAT−投下資本×WACC。プラスなら資本コストを上回る価値を生んだ</li>
+    <li>会計上黒字でも、株主資本コストを賄えなければEVAはマイナスになり得る</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#shihon-cost-toha">資本コスト・負債コスト・株主資本コスト</a></li>
+    <li><a href="#wacc-keisan">WACCの計算式と企業価値への影響</a></li>
+    <li><a href="#shihon-kosei">資本構成がWACCに与える影響</a></li>
+    <li><a href="#eva-keisan">EVAの計算式とNOPAT</a></li>
+    <li><a href="#eva-minus">EVAマイナスの意味と会計利益との違い</a></li>
+  </ol>
+
+  <section class="cluster-term" id="shihon-cost-toha">
+    <h2>資本コスト・負債コスト・株主資本コスト</h2>
+<p><a href="/shokenka/index-leverage-kaisetsu.html#capital-cost-tax-capm">資本コスト</a>とは、企業が資金を調達するために負担するコストのことです。借入の利息だけでなく、株主が期待する収益率も含みます。言い換えると、資金を出す人が求める最低限のリターン（見返り）です。</p><p>負債コストは借入金や社債に支払う利息率です。利息は税金の計算で経費（損金）になるため、実質負担は「利息率×（1−実効税率）」で考えます。利息率2％・税率30％なら、税引後の負債コストは2％×0.7＝1.4％です。</p><p>株主資本コストは、株主が投資に対して期待する収益率です。配当や株価上昇で得られる見返りの要求水準で、利息のような契約上の支払いはありませんが、経済的にはコストとして扱います。リスクが高い事業ほど要求は高くなります。</p><p>投資案件の判断基準は、その収益率が資本コストを上回るかどうかです。上回らなければ、資金提供者の期待に応えられていないことになります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の11・12・13番</p>
+  </section>
+  <section class="cluster-term" id="wacc-keisan">
+    <h2>WACCの計算式と企業価値への影響</h2>
+<p>WACC（加重平均資本コスト）は、負債コストと株主資本コストを、資本構成の割合で加重平均したものです。会社全体の資金調達コストを表し、DCF評価の<a href="/shokenka/shueki-kangen-kaisetsu.html#dcf-discount-pv">割引率</a>や投資判断のハードルレート（最低限超えるべき水準）に使われます。</p><p>計算式は「WACC＝負債割合×負債コスト×（1−税率）＋株主資本割合×株主資本コスト」です。割合は帳簿価額ではなく時価ベースが原則です。負債40％・<a href="/shokenka/index-leverage-kaisetsu.html#capital-cost-tax-capm">税引後負債コスト</a>1.4％、株主資本60％・株主資本コスト8％なら、WACCは0.4×1.4％＋0.6×8％＝0.56％＋4.8％＝5.36％となります。</p><p>DCF評価では将来の<a href="/shokenka/shokenka-shikumi-kaisetsu.html#waterfall-yusen-retto">キャッシュフロー</a>をWACCで割り引くため、WACCが下がると<a href="/shokenka/shueki-kangen-kaisetsu.html#dcf-discount-pv">現在価値</a>は大きくなり、上がると企業価値は小さくなります。割引率の小さな変化でも評価額が大きく動く点が要注意です。</p><p>間違えやすいのは負債コストに税引前の利息率をそのまま使うことです。WACCの計算では必ず（1−税率）を掛けた税引後の値を使います。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の14・15・16番</p>
+  </section>
+  <section class="cluster-term" id="shihon-kosei">
+    <h2>資本構成がWACCに与える影響</h2>
+<p>一般に負債コストは株主資本コストより低いため、借入の割合を高めるとWACCは下がりやすくなります。安い資金を多く使うほど、平均の調達コストは下がるからです。</p><p>ただし借入が増えすぎると財務リスクが高まり、銀行も株主もより高い見返りを求めるようになります。負債コストも株主資本コストも上昇し、WACCはかえって上がりかねません。バランスの取れた資本構成が求められます。</p><p>EVA（経済的利益）は、税引後営業利益（NOPAT）から、投下資本に対する資本コストを差し引いた残りの利益です。会計上の利益が出ていても、資本コストを賄えなければ経済的には価値を生んでいないと判断します。</p><p>EVAは株主の視点を入れた業績指標です。資本をたくさん使って少しだけ利益を出す経営は、EVAで見ると評価が下がります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の17・18番</p>
+  </section>
+  <section class="cluster-term" id="eva-keisan">
+    <h2>EVAの計算式とNOPAT</h2>
+<p>EVAの計算式は「EVA＝NOPAT−投下資本×WACC」です。NOPATが60億円、投下資本1,000億円、WACC5％なら、資本コストは1,000億円×5％＝50億円で、EVAは60−50＝10億円のプラスになります。</p><p>プラスであれば、資本コストを上回る価値を生んだことになります。逆にマイナスなら、使った資本に見合う利益を上げられていない状態です。</p><p>NOPATは営業利益に（1−実効税率）を掛けた税引後の営業利益です。営業利益80億円・税率25％ならNOPATは60億円です。支払利息の影響を除き、本業そのものの稼ぐ力を税引後で見る数値で、EVAやROICの分子に使われます。</p><p>間違えやすいのは分子に当期純利益を使うことです。純利益は利息を引いた後の値なので、資本全体のコストと比べるEVAには合いません。本業ベースのNOPATを使うのが原則です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の19・20番</p>
+  </section>
+  <section class="cluster-term" id="eva-minus">
+    <h2>EVAマイナスの意味と会計利益との違い</h2>
+<p>EVAがマイナスとは、資本コストを賄うだけの利益を上げられず、投下資本に対して価値が毀損している状態です。使われていない<a href="/shokenka/cre-pre-kaisetsu.html#hoyu-chinshaku-handan">遊休不動産</a>のように、資本を寝かせたまま利益を生まない資産はEVAを押し下げます。</p><p>改善策としては、資産の売却や活用、事業への再投資などが検討されます。不動産の保有を見直す議論は、このEVAの視点から説明できることが多い論点です。</p><p>会計利益との違いは、株主資本のコストを差し引くかどうかです。会計利益は負債の利息は差し引きますが、株主資本コストは差し引きません。経済的利益は全資本のコストを差し引きます。</p><p>そのため、会計上は黒字でも経済的利益はマイナスになり得ます。「黒字＝価値を生んでいる」とは限らない点が、この単元の核心です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の21・22番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：不動産証券化協会（ARES）公表資料、資本コスト・EVAに関する一般的な考え方。計算例は学習用の仮定数値で、検算済みです。2026年12月8日確認。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

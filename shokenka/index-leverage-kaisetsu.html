@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インデックス・レバレッジ・WACCとは｜東証REIT指数、借入の効果、資本コストの計算を解説｜ぱぐおとお勉強</title>
+<meta name="description" content="東証REIT指数やAJPIなどのインデックス（物差し）、時価総額加重の考え方、鑑定評価ベース指数の注意点、レバレッジ効果と逆レバレッジの計算、LTV・DSCRとの関係、WACCと資本コスト、税引後負債コスト、株主資本コストの推定、NPVとの関係、最適資本構成を、身近な数字の例で整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/index-leverage-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="インデックス・レバレッジ・WACCとは｜東証REIT指数、借入の効果、資本コストの計算を解説｜ぱぐおとお勉強">
+<meta property="og:description" content="東証REIT指数やAJPIなどのインデックス（物差し）、時価総額加重の考え方、鑑定評価ベース指数の注意点、レバレッジ効果と逆レバレッジの計算、LTV・DSCRとの関係、WACCと資本コスト、税引後負債コスト、株主資本コストの推定、NPVとの関係、最適資本構成を、身近な数字の例で整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/index-leverage-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜105 ファイナンスの基礎 論点解説</p>
+    <h1>インデックス・レバレッジ・WACCとは｜東証REIT指数、借入の効果、資本コストの計算を解説</h1>
+    <p class="lead">この単元は3つの道具を扱います。インデックスは運用成績を測る物差し、レバレッジは借入を使って自己資金の収益率を押し上げる効果、WACC（加重平均資本コスト）は資金調達全体のコストです。どれも不動産投資の判断に直結するので、数字の例で1つずつ確かめながら進みます。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>東証REIT指数は上場J-REIT全体の値動きを表す指数。AJPIは賃料収入と価格変動を合わせた実物不動産の総合収益率の指数</li>
+    <li>時価総額加重型は大きな銘柄ほど指数への影響が大きい。鑑定評価ベースの指数は変動が小さく見える（スムージング）点に注意</li>
+    <li>レバレッジ効果は、物件の収益率が借入金利を上回るときに働く。下回れば逆レバレッジで自己資金の収益率が下がる</li>
+    <li>WACC＝負債比率×税引後負債コスト＋自己資本比率×株主資本コスト。負債コストは利息の節税効果で税引後に直す</li>
+    <li>WACCはNPVの割引率として使い、事業の収益率がWACCを上回れば価値を生むと判断される</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#reit-index-weighted-ajpi">東証REIT指数、時価総額加重、AJPI</a></li>
+    <li><a href="#smoothing-benchmark">鑑定評価ベース指数の注意点とベンチマークの使い方</a></li>
+    <li><a href="#leverage-reverse-example">レバレッジ効果と逆レバレッジ：計算例</a></li>
+    <li><a href="#ltv-dscr-wacc-example">レバレッジとLTV・DSCR、WACCの公式と計算例</a></li>
+    <li><a href="#capital-cost-tax-capm">資本コスト、税引後負債コスト、株主資本コストの推定</a></li>
+    <li><a href="#wacc-npv-optimal">WACCとNPV、最適資本構成のトレードオフ</a></li>
+  </ol>
+
+  <section class="cluster-term" id="reit-index-weighted-ajpi">
+    <h2>東証REIT指数、時価総額加重、AJPI</h2>
+<p>東証REIT指数とは、東京証券取引所に上場する<a href="/shokenka/shokenka-ruikei-kaisetsu.html#jreit-shibo">J-REIT</a>（上場不動産投資信託）全体の値動きを表す指数です。分配金の再投資を考慮するタイプなど、複数の算出方法があります。AJPIのような不動産インデックスは、不動産の賃料収入と価格変動を合わせた総合収益率を継続的に計測して指数化したもので、用途別・地域別の収益率が公表されています。</p><p>試験ポイントは、<a href="/shokenka/jreit-shihyo-kaisetsu.html#jika-sogaku-ffo-bairitsu">時価総額</a>加重型指数の考え方です。構成銘柄の時価総額（株価×発行済み口数など、市場での価値の合計）が大きいほど、指数への影響も大きくなる算出方法です。市場全体の価値の変化をそのまま反映しやすい反面、大型銘柄の値動きに指数が左右されやすくなります。</p><p>間違えやすいのは、東証REIT指数とAJPIの対象の混同です。東証REIT指数は上場している<a href="/shokenka/shokenka-ruikei-kaisetsu.html#equity-debt">投資口</a>（REITの証券）の価格の動き、AJPIは実物の不動産そのものの収益率を測る指数です。前者は証券市場の値動き、後者は建物から得られる賃料と価格変化の合計、と対象を分けて覚えましょう。</p><p>具体例です。時価総額900億円のREIT・Aと100億円のREIT・Bだけで指数ができているとします。Aが10％上がって990億円になり、Bが横ばいなら、合計は1,000億円から1,090億円へ、指数は約9％上昇します。小さいBが10％上がっても指数への影響は約1％にとどまります。大きさで重みが決まるのが時価総額加重です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の177・178・179番</p>
+  </section>
+  <section class="cluster-term" id="smoothing-benchmark">
+    <h2>鑑定評価ベース指数の注意点とベンチマークの使い方</h2>
+<p>インデックスは、運用成績が市場平均と比べてどうかを測る物差し（ベンチマーク）として使われます。例えばREIT運用の成果を東証REIT指数と比較します。資産配分の検討では、各資産クラスの代表的な収益率としても利用されます。物差しがあることで、「上がった・下がった」だけでなく「市場より良かったか」が分かります。</p><p>試験では、鑑定評価ベースの不動産インデックスの注意点が問われます。鑑定評価（<a href="/shokenka/shokenka-shikumi-kaisetsu.html#servicer-trustee-senmonka">専門家</a>による価格の見積もり）は取引価格より緩やかに動くため、指数の変動が実勢より小さく見える傾向があり、これをスムージングと呼びます。リスク（変動の大きさ）を過小評価する恐れがあるため、他の資産と比較する際は注意が必要です。</p><p>間違えやすいのは、「変動が小さい＝安全な資産」と短絡してしまうことです。鑑定評価は過去の事例などを踏まえて緩やかに更新されるため、実際の売買価格が急に下がっても指数には遅れて、小さく表れます。株式の指数とそのまま変動の大きさを比べると、不動産が実際より安定して見えてしまいます。</p><p>具体例です。あるREIT運用の1年の収益率が＋8％でも、東証REIT指数が＋10％なら、市場平均に2ポイント負けたことになります。逆に収益率が−3％でも指数が−5％なら、下落局面では市場より2ポイント守れたと評価できます。絶対の数字だけでなく、物差しとの差で見るのがベンチマークの使い方です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の180・181番</p>
+  </section>
+  <section class="cluster-term" id="leverage-reverse-example">
+    <h2>レバレッジ効果と逆レバレッジ：計算例</h2>
+<p><a href="/shokenka/shueki-kangen-kaisetsu.html#irr-leverage-btcf">レバレッジ</a>効果（正のレバレッジ）とは、借入を使うことで、自己資金に対する収益率を物件自体の収益率より高める効果です。てこの原理のように、少ない自己資金で大きな物件を保有できる点も特徴です。ただし、この効果が働くのは物件の収益率が借入金利を上回るときだけです。</p><p>試験では計算例がそのまま問われやすいので、手順を押さえましょう。価格10億円・NOI（賃料収入から運営費を引いた純収益）5,000万円、利回り5％の物件を、自己資金4億円と金利2％の借入6億円で買ったとします。利息は6億円×2％＝1,200万円、手残りは5,000万円−1,200万円＝3,800万円、自己資金利回りは3,800万円÷4億円＝9.5％です。物件利回り5％を大きく上回ります。</p><p>間違えやすいのは、借入を増やせば常に得だと思ってしまうことです。物件の収益率が借入金利を下回り、借入を使うことで自己資金の収益率がかえって下がる状態を逆レバレッジと呼びます。金利上昇や賃料下落で生じやすく、借入比率が高いほど影響は大きくなります。</p><p>具体例です。先ほどの物件で金利が6％に上がると、利息は6億円×6％＝3,600万円、手残りは5,000万円−3,600万円＝1,400万円、自己資金利回りは1,400万円÷4億円＝3.5％となり、物件利回り5％を下回ります。金利が物件利回り5％を超えた時点で、借入は味方から重荷に変わります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の182・183・184番</p>
+  </section>
+  <section class="cluster-term" id="ltv-dscr-wacc-example">
+    <h2>レバレッジとLTV・DSCR、WACCの公式と計算例</h2>
+<p>レバレッジを高めると、借入が増えるほど<a href="/shokenka/am-pm-jitsumu-kaisetsu.html#ltv-covenants">LTV</a>（物件価値に対する借入の割合）は上がり、返済額が増えるためDSCR（純収益を返済額で割った、返済余力の倍率）は下がります。収益率の押し上げと引き換えに、収入が落ちたときの余裕は小さくなります。貸し手が<a href="/shokenka/nonrecourse-loan-kaisetsu.html#yuushi-gaku-ltv">LTVとDSCRの両面</a>で上限を設けるのはこのためです。</p><p>試験ポイントはWACC（加重平均資本コスト）の公式です。<a href="/shokenka/shihon-cost-kaisetsu.html#shihon-cost-toha">負債コスト</a>と<a href="/shokenka/shihon-cost-kaisetsu.html#shihon-cost-toha">株主資本コスト</a>を、それぞれの構成比で加重平均した資本コストで、公式は「負債比率×税引後負債コスト＋自己資本比率×株主資本コスト」です。事業全体の資金調達コストを表し、構成比は負債と自己資本の割合で決まります。</p><p>間違えやすいのは、WACCの計算で構成比の掛け忘れや、負債コストを税引前にしてしまうことです。計算例で確かめましょう。負債比率50％・税引後負債コスト2％、自己資本比率50％・株主資本コスト8％なら、WACCは0.5×2％＋0.5×8％＝5％です。この5％が、事業が最低限上回るべき収益率<a href="/shokenka/shokenka-kaikei-kaisetsu.html#risk-ratio-5percent">の目安</a>になります。</p><p>具体例です。NOIが年間6,000万円の物件で、年間の返済額が4,000万円ならDSCRは6,000÷4,000＝1.5倍です。借入を増やして返済額が5,000万円になれば、DSCRは6,000÷5,000＝1.2倍に下がります。自己資金利回りは上がっても、空室などで収入が2割落ちれば返済が苦しくなる、という余裕の減少が数字に表れます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の185・186・187番</p>
+  </section>
+  <section class="cluster-term" id="capital-cost-tax-capm">
+    <h2>資本コスト、税引後負債コスト、株主資本コストの推定</h2>
+<p>資本コストとは、資金の出し手が求める見返りのことで、企業にとっては資金調達のコストです。債権者（お金を貸した側）には利息、株主には配当や株価上昇という形で報いる必要があります。資本コストを上回る収益を上げて初めて価値が生まれる、というのが基本の考え方です。</p><p>試験では、WACCで負債コストを税引後にする理由が問われます。支払利息は税務上の費用として課税所得から差し引けるため、実質的な負担が税率分だけ軽くなるからです。例えば金利3％・税率30％なら、税引後コストは3％×（1−0.3）＝2.1％です。これを負債の節税効果と呼びます。</p><p>間違えやすいのは、株主資本コストの推定方法と水準です。CAPM（資本資産価格モデル）を使って、無リスク利子率にベータ（市場全体の動きへの感応度）と市場リスクプレミアム（市場全体に期待される上乗せ収益）を掛けた分を加えて推定するのが一般的です。株主は債権者より後順位でリスクを負うため、株主資本コストは負債コストより高くなります。</p><p>具体例です。無リスク利子率1％、ベータ1.2、市場リスクプレミアム5％なら、株主資本コストは1％＋1.2×5％＝7％と推定されます。また、利息1,000万円を払うと税率30％では税金が300万円減るため、実質負担は700万円です。負債が安く見えるのは、この節税効果があるためです。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の188・189・190番</p>
+  </section>
+  <section class="cluster-term" id="wacc-npv-optimal">
+    <h2>WACCとNPV、最適資本構成のトレードオフ</h2>
+<p>WACCは、将来キャッシュフロー（将来受け取る現金）を割り引く割引率として使われます。WACCを上回る収益率の事業はNPV（正味現在価値、将来の現金を今の価値に直して投資額を引いたもの）がプラスになり、企業価値を高めると判断されます。資本構成が変わればWACCも変わる点に注意が必要です。</p><p>試験ポイントは、最適資本構成のトレードオフです。負債を増やすと節税効果でWACCは下がりますが、倒産リスクや財務の不安定さが増してコストが上がります。この相反する効果のバランスが取れる点が最適資本構成とされます。REITでも借入比率の目安設定にこの考え方が使われます。</p><p>間違えやすいのは、「負債は税引後で安いから、借りるほどWACCは下がり続ける」と考えてしまうことです。借入が増えすぎると、貸し手は金利を上げ、株主も高い見返りを求めるため、途中からWACCは上がり始めます。節税の得と倒産リスクの損の釣り合いが、借入比率の目安を決めます。</p><p>具体例です。WACCが5％の会社が100万円を投資し、1年後に105万円を受け取る事業では、105万円÷1.05＝100万円でNPVはちょうど0です。受け取りが110.25万円なら現在価値は110.25万円÷1.05＝105万円となり、NPVは＋5万円で価値を生むと判断されます。WACCは「最低限超えるべきハードル」として働きます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の191・192番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：日本取引所グループ（JPX）「東証REIT指数」関連資料（指数の算出方法）。一般社団法人不動産証券化協会（ARES）「AJPI（ARES Japan Property Index）」公表資料。2026年12月8日確認。計算例は学習用の仮定数値です。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

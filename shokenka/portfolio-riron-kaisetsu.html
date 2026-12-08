@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポートフォリオ理論とは｜期待リターン・分散・相関係数と分散投資の効果を解説｜ぱぐおとお勉強</title>
+<meta name="description" content="ポートフォリオ理論は、複数の資産を組み合わせてリスクとリターンのバランスを整える考え方です。期待リターン、分散と標準偏差、共分散と相関係数、効率的フロンティア、分散できるリスクとできないリスクを身近な数字で整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/portfolio-riron-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="ポートフォリオ理論とは｜期待リターン・分散・相関係数と分散投資の効果を解説｜ぱぐおとお勉強">
+<meta property="og:description" content="ポートフォリオ理論は、複数の資産を組み合わせてリスクとリターンのバランスを整える考え方です。期待リターン、分散と標準偏差、共分散と相関係数、効率的フロンティア、分散できるリスクとできないリスクを身近な数字で整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/portfolio-riron-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜105 ファイナンスの基礎 論点解説</p>
+    <h1>ポートフォリオ理論とは｜期待リターン・分散・相関係数と分散投資の効果を解説</h1>
+    <p class="lead">ポートフォリオとは、株式・債券・不動産など複数の資産の組み合わせのことです。「卵を一つのカゴに盛るな」と言われるように、組み合わせ方しだいで、見込める儲けを大きく落とさずに値動きの荒さを抑えられます。その仕組みを数字で考えるのがポートフォリオ理論です。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>期待リターンは「起こりうる結果×確率」の平均で、実際にその値になるとは限らない</li>
+    <li>リスクは分散・標準偏差（結果のばらつき）で測り、標準偏差はリターンと同じ％の単位で読める</li>
+    <li>分散投資の効果は相関係数が低いほど大きく、＋1で完全に連動すると効果は消える</li>
+    <li>効率的フロンティアは「同じリスクで最高のリターン」の組み合わせの集まり</li>
+    <li>個別企業固有のリスクは分散で消せるが、市場全体のリスクは消せない</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#kitai-return">期待リターンとは：結果に確率を掛けた平均の見込み</a></li>
+    <li><a href="#bunsan-hyojun-hensa">分散と標準偏差：結果のばらつきを測る物差し</a></li>
+    <li><a href="#kyobunsan-sokan">共分散と相関係数：資産同士が一緒に動くかどうか</a></li>
+    <li><a href="#portfolio-keisan">ポートフォリオの期待リターンとリスクの計算</a></li>
+    <li><a href="#bunsan-toshi-koritsu">分散投資の効果と効率的フロンティア</a></li>
+    <li><a href="#saiteki-bunri-cal">最適ポートフォリオ・分離定理・資本配分線（CAL）</a></li>
+    <li><a href="#systematic-risk">システマティックリスクと非システマティックリスク</a></li>
+  </ol>
+
+  <section class="cluster-term" id="kitai-return">
+    <h2>期待リターンとは：結果に確率を掛けた平均の見込み</h2>
+<p>期待リターンとは、起こりうる結果（リターン＝投資額に対する儲けの割合）に、それぞれが起こる確率を掛けて合計した「平均的な見込み」のことです。例えば100万円を投資して、好況なら＋20％（120万円）、不況なら−10％（90万円）、確率は半々とします。期待リターンは20％×0.5＋（−10％）×0.5＝5％です。</p><p>注意したいのは、実際に5％になるわけではない点です。結果は＋20％か−10％のどちらかで、5％はあくまで平均の物差しです。同じ投資を何度も繰り返せば平均は5％に近づきますが、1回きりの結果は大きく振れます。</p><p>試験では「期待リターンは確率で加重平均する」という計算の型が問われます。確率の合計が100％になっているかを確認し、各結果に確率を掛けて足す、という手順を押さえてください。</p><p>期待リターンだけでは投資の良し悪しは決まりません。平均5％でも、振れ幅が±30％のものと±5％のものでは安心感がまったく違います。そこで次に、振れ幅を測る分散と標準偏差が必要になります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の81・82番</p>
+  </section>
+  <section class="cluster-term" id="bunsan-hyojun-hensa">
+    <h2>分散と標準偏差：結果のばらつきを測る物差し</h2>
+<p>分散とは、リターンが期待値（平均の見込み）の周りにどれだけ散らばっているかを表す指標です。計算は三つの手順で、①各結果から期待リターンを引いて「ずれ」を出す、②ずれを2乗してマイナスを消す、③確率を掛けて合計する、という流れです。</p><p>先ほどの例（＋20％と−10％が半々、期待値5％）では、ずれは＋15％と−15％です。2乗するとどちらも0.0225（15％＝0.15、その2乗）になり、分散は0.0225です。ただし分散の単位は「％の2乗」で直感的に読みにくいため、平方根を取って元の％の単位に戻したものが標準偏差で、この例では15％になります。</p><p>標準偏差15％は「結果が平均5％から、おおむね±15％程度振れる」という読み方をします。標準偏差が大きいほど結果のばらつき、つまりリスクが大きいという意味です。例えば分散が0.04なら標準偏差は0.2＝20％です。</p><p>間違えやすいのは、分散と標準偏差を取り違えることです。ポートフォリオの計算では分散の形で足し引きし、最後に平方根を取って標準偏差で表すのが定石です。数字の大小だけでなく「単位が％に戻っているか」を確認する癖を付けてください。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の83・84・85番</p>
+  </section>
+  <section class="cluster-term" id="kyobunsan-sokan">
+    <h2>共分散と相関係数：資産同士が一緒に動くかどうか</h2>
+<p>共分散とは、2つの資産のリターンが一緒にどう動くかを表す指標です。両方が同じ方向に動く傾向が強いと正の大きな値、逆方向に動く傾向が強いと負の値になります。ただし共分散は単位や値動きの大きさに左右され、そのままでは強弱を比べにくいのが難点です。</p><p>そこで共分散を、それぞれの資産の標準偏差で割って−1から＋1の範囲に収めたものが相関係数です。＋1は完全に同じ方向へ連動、0は連動の傾向なし、−1は完全に逆方向、という意味です。例えば傘屋とアイスクリーム屋の売上は天気が逆に働くため、相関は低くなりやすいイメージです。</p><p>分散投資の効果は、相関係数が低いほど大きくなります。相関＋1では2つの資産がそっくり同じ動きをするため、組み合わせても振れ幅は減りません。逆に相関が低い、あるいは負であれば、一方の下落を他方が和らげます。現実の資産同士で−1になることはまずありません。</p><p>試験では「相関係数は共分散を標準偏差の積で割る」「範囲は−1から＋1」という定義と、相関が低いほど分散効果が大きいという方向性が問われます。共分散の符号（正か負か）と相関係数の符号は一致することも押さえてください。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の86・87・88番</p>
+  </section>
+  <section class="cluster-term" id="portfolio-keisan">
+    <h2>ポートフォリオの期待リターンとリスクの計算</h2>
+<p>ポートフォリオの期待リターンは、各資産の期待リターンを配分比率で加重平均するだけです。例えば資産Aに60％（期待リターン8％）、資産Bに40％（期待リターン3％）なら、8％×0.6＋3％×0.4＝6.0％です。平均は単純に混ぜた分だけになります。</p><p>ところがリスク（標準偏差）は単純な加重平均になりません。資産同士が完全に連動していない場合、一方の下落を他方が和らげるため、全体の振れ幅は各資産の振れ幅の加重平均より小さくなります。これが分散投資の効果の源泉です。</p><p>2資産ポートフォリオの分散は「Aの比率の2乗×Aの分散＋Bの比率の2乗×Bの分散＋2×Aの比率×Bの比率×共分散」で求めます。最後の共分散の項が連動の影響を表し、共分散が小さい（相関が低い）ほど全体の分散は小さくなります。例えばA・Bとも標準偏差20％（分散0.04）を半々に持ち、相関が0なら、分散は0.25×0.04＋0.25×0.04＋0＝0.02、標準偏差は約14.1％まで下がります。</p><p>検算のコツは、相関＋1のときに全体の標準偏差が加重平均（この例では20％）に戻るか確かめることです。共分散＝0.2×0.2＝0.04なら分散は0.01＋0.01＋2×0.5×0.5×0.04＝0.04となり、標準偏差20％で一致します。公式を丸暗記するより、この両端で確かめる癖が役立ちます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の89・90・91番</p>
+  </section>
+  <section class="cluster-term" id="bunsan-toshi-koritsu">
+    <h2>分散投資の効果と効率的フロンティア</h2>
+<p>分散投資の効果とは、相関の低い資産を組み合わせることで、期待リターンを大きく落とさずにリスクを下げられることです。株式と債券、不動産のように値動きの要因が違うものを組み合わせると、全体の値動きが平準化されやすくなります。</p><p>ただし万能ではありません。金融危機のように市場全体が大きく下がる局面では、多くの資産が一緒に下がり、相関が高まって効果が弱まることがあります。「分散すれば損をしない」ではなく「振れ幅を抑えられる」と理解してください。</p><p>効率的フロンティアとは、同じリスクで最も高い期待リターン、あるいは同じ期待リターンで最も低いリスクを実現するポートフォリオの集合です。横軸にリスク、縦軸に期待リターンを取ったグラフでは、左上側の境界線として描かれます。この線より下にある組み合わせは、同じリスクでもっと儲かる組み合わせが存在するため「非効率」とされます。</p><p>試験では、効率的フロンティアが「左上の境界」であることと、その下側が非効率であることが問われます。リスクを下げる方向は左、リターンを上げる方向は上、というグラフの向きを最初に確認してください。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の92・93番</p>
+  </section>
+  <section class="cluster-term" id="saiteki-bunri-cal">
+    <h2>最適ポートフォリオ・分離定理・資本配分線（CAL）</h2>
+<p>最適ポートフォリオは、効率的フロンティア上の候補の中から、<a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">投資家</a>自身のリスク許容度（どれだけの値動きまで受け入れられるか）に合ったものが選ばれます。リスクを嫌う人ほど左側の低リスクな点、積極的な人ほど右側の高リターンな点を選びます。つまり最適の位置は投資家ごとに異なります。</p><p>分離定理とは、①リスク資産同士の最適な組み合わせを決めることと、②リスク資産と無リスク資産（国債など、値動きがほぼない資産）への配分比率を決めることは、分けて考えられるという考え方です。まず全員が同じ最適なリスク資産ポートフォリオを持ち、次に個人の好みで無リスク資産との比率を調整します。</p><p>資本配分線（CAL）とは、無リスク資産とリスク資産ポートフォリオを組み合わせたときに得られる、リスクと期待リターンの組み合わせを示す直線です。無リスク資産の比率を上げるとリスクとリターンは比例して下がり、借入をしてリスク資産を増やせば直線の先へ進みます。効率的フロンティアに接する点が、最適なリスク資産の組み合わせです。</p><p>間違えやすいのは、CALと後述する資本市場線（CML）の区別です。CALは任意のリスク資産ポートフォリオとの組み合わせ全般を指し、そのうち最適な組み合わせ（接点ポートフォリオ）を使ったものがCMLです。まず「直線＝無リスク資産との混ぜ方」と押さえてください。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の94・95・96番</p>
+  </section>
+  <section class="cluster-term" id="systematic-risk">
+    <h2>システマティックリスクと非システマティックリスク</h2>
+<p>システマティックリスクとは、市場全体に影響するリスクで、分散投資をしても消せません。例えば金利の上昇や景気後退は、多くの資産に同時に影響します。市場全体の動きに連動する部分なので「市場リスク」とも呼ばれます。</p><p>非システマティックリスクとは、個別企業固有のリスクで、分散により小さくできます。例えば特定企業の<a href="/shokenka/setsumei-sekinin-kaisetsu.html#fushyoji-kujo">不祥事</a>や工場の事故は、その企業だけの問題です。多くの銘柄に分けて持てば、1社の不祥事が全体に与える影響は小さくなります。これを分散可能リスクとも呼びます。</p><p>大事な帰結として、分散で消せるリスクには、市場は原則として追加のリターンを与えません。消せるリスクをわざわざ負っても見返りがないためです。リターンの見返りが付くのは、消せないシステマティックリスクの分だけ、というのが次のCAPMにつながる考え方です。</p><p>試験では具体例の振り分けが問われます。金利・為替・景気など全体に効くものはシステマティック、経営者の交代・特定商品の不振など個別のものは非システマティック、と切り分けてください。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の97・98番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：日本証券業協会・東京証券取引所の投資教育資料（分散投資、リスクとリターンの考え方）。計算例は学習用の仮定数値で、検算済みです。2026年12月8日確認。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

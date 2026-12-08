@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCF法による企業価値評価とは｜割引計算・ターミナルバリュー・EV/EBITDA倍率｜ぱぐおとお勉強</title>
+<meta name="description" content="DCF法は将来のフリーキャッシュフローをWACCで割り引いて企業価値を求める方法です。割引の考え方、基本手順、ターミナルバリュー、注意点、不動産の扱い、マルチプル法を整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/dcf-kigyo-kachi-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="DCF法による企業価値評価とは｜割引計算・ターミナルバリュー・EV/EBITDA倍率｜ぱぐおとお勉強">
+<meta property="og:description" content="DCF法は将来のフリーキャッシュフローをWACCで割り引いて企業価値を求める方法です。割引の考え方、基本手順、ターミナルバリュー、注意点、不動産の扱い、マルチプル法を整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/dcf-kigyo-kachi-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜101 企業と不動産 論点解説</p>
+    <h1>DCF法による企業価値評価とは｜割引計算・ターミナルバリュー・EV/EBITDA倍率</h1>
+    <p class="lead">将来もらえるお金は、今もらえるお金より価値が低くなります。その差を計算に入れて、会社が将来生む現金を今の値段に直すのがDCF法です。不動産の収益還元法と同じ発想です。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>DCF法は将来FCFをWACCで割り引き、合計して企業価値を求める</li>
+    <li>割引率5％なら1年後の105万円の現在価値は100万円</li>
+    <li>手順はFCF予測の割引＋ターミナルバリュー、合計から純負債を引いて株主価値</li>
+    <li>ターミナルバリューは翌年FCF÷（WACC−成長率）。感度が高く前提明示が必須</li>
+    <li>EV/EBITDA倍率はDCFの検証に使う補助。EBITDAは営業利益＋減価償却費</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#dcf-toha">DCF法と割引計算の考え方</a></li>
+    <li><a href="#dcf-tejun">DCF評価の基本手順とターミナルバリュー</a></li>
+    <li><a href="#dcf-chuui">DCF評価の注意点と不動産の扱い</a></li>
+    <li><a href="#multiple-ebitda">マルチプル法（倍率法）とEBITDA</a></li>
+  </ol>
+
+  <section class="cluster-term" id="dcf-toha">
+    <h2>DCF法と割引計算の考え方</h2>
+<p>DCF法による企業価値評価は、将来のフリー<a href="/shokenka/shokenka-shikumi-kaisetsu.html#waterfall-yusen-retto">キャッシュフロー</a>を<a href="/shokenka/index-leverage-kaisetsu.html#capital-cost-tax-capm">資本コスト</a>（WACC）で割り引いて<a href="/shokenka/shueki-kangen-kaisetsu.html#dcf-discount-pv">現在価値</a>に直し、合計して企業価値を求める方法です。将来生む現金に着目する点が特徴で、不動産の収益還元法と同じ発想に基づきます。</p><p>割引計算の考え方は、将来の現金は待つ時間とリスクの分だけ現在の現金より価値が低い、というものです。今の100万円を年5％で運用すれば1年後に105万円になるので、逆に1年後の105万円の現在価値は105÷1.05＝100万円です。</p><p>年数が長いほど割引の影響は大きくなります。同じ105万円でも、10年後にもらう場合は現在価値が約64万円まで下がります。</p><p>間違えやすいのは<a href="/shokenka/shueki-kangen-kaisetsu.html#dcf-discount-pv">割引率</a>に負債の利息率だけを使うことです。企業全体のFCFを割り引く率は、<a href="/shokenka/shihon-cost-kaisetsu.html#shihon-cost-toha">株主資本コスト</a>も含めたWACCです。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の33・34番</p>
+  </section>
+  <section class="cluster-term" id="dcf-tejun">
+    <h2>DCF評価の基本手順とターミナルバリュー</h2>
+<p>基本手順は、まず将来数年分のFCFを予測して割り引き、次に予測期間以降の価値をターミナルバリュー（残存価値）として加えます。合計が企業価値となり、そこから純負債を引くと株主価値になります。</p><p>ターミナルバリューは、予測期間の先も事業が続く前提で、それ以降のキャッシュフローの価値をまとめて表したものです。定率成長モデルでは「翌年のFCF÷（WACC−成長率）」で計算します。</p><p>例えば翌年FCF54億円、WACC5％、成長率2％なら、ターミナルバリューは54÷（0.05−0.02）＝54÷0.03＝1,800億円です。企業価値の大きな割合を占めることが多く、感度が高い部分です。</p><p>予測の前提条件の置き方が結果を大きく左右します。FCF予測・WACC・成長率の根拠を明示することが、評価の信頼性を支えます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の35・36番</p>
+  </section>
+  <section class="cluster-term" id="dcf-chuui">
+    <h2>DCF評価の注意点と不動産の扱い</h2>
+<p>DCF評価で注意すべきは、FCF予測、WACC、成長率といった前提の少しの違いで評価額が大きく変わることです。前提を明示し、条件を変えた感応度分析を併せて示すことが望ましいとされます。</p><p>一つの数値を絶対視しない姿勢が重要です。WACCが1％違うだけで、ターミナルバリューは大きく動きます。幅を持った見方が求められます。</p><p>企業価値評価における不動産の扱いは、事業用不動産ならFCF予測の中に賃料相当や維持コストとして織り込むのが基本です。事業に使っていない<a href="/shokenka/cre-pre-kaisetsu.html#hoyu-chinshaku-handan">遊休不動産</a>は、非事業用資産として時価を別途加算する方法もあります。</p><p>注意点は二重計上です。賃料収入をFCFに入れた不動産の時価まで加算すると、同じ価値を二回数えることになります。整理の仕方を最初に決める必要があります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の37・38番</p>
+  </section>
+  <section class="cluster-term" id="multiple-ebitda">
+    <h2>マルチプル法（倍率法）とEBITDA</h2>
+<p>マルチプル法（倍率法）は、EV／EBITDA倍率など、利益やキャッシュフローの指標に倍率を掛けて企業価値を推定する方法です。同業他社の倍率と比較しやすいのが利点です。</p><p>例えばEV1,200億円・EBITDA150億円ならEV／EBITDA倍率は8倍です。同業が10倍前後なら、その企業は相対的に割安に見える、といった比較ができます。DCF法の結果を検証する補助として併用されることが多い方法です。</p><p>EBITDAは営業利益に減価償却費を加えた、現金創出力に近い利益指標です。営業利益100億円・減価償却費50億円ならEBITDAは150億円です。</p><p>不動産や設備を多く持つ企業では減価償却が大きく、EBITDAで見ると収益力が分かりやすくなります。EV／EBITDA倍率の分母に使われる理由はここにあります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の39・40番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：不動産証券化協会（ARES）公表資料、不動産鑑定評価基準（収益還元法の考え方）。計算例は学習用の仮定数値で、検算済みです。2026年12月8日確認。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

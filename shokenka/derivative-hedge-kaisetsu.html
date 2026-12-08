@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デリバティブとヘッジとは｜先物・オプション・金利スワップ・金利キャップの仕組みを解説｜ぱぐおとお勉強</title>
+<meta name="description" content="デリバティブは、株式や金利など元のものの値動きから価値が決まる取引です。先物、コール・プットオプションとオプション料、金利スワップ、金利キャップ、ヘッジの目的とトレードオフ、証拠金、カウンターパーティリスク、不動産証券化での使い方を、身近な数字の例で整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/derivative-hedge-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="デリバティブとヘッジとは｜先物・オプション・金利スワップ・金利キャップの仕組みを解説｜ぱぐおとお勉強">
+<meta property="og:description" content="デリバティブは、株式や金利など元のものの値動きから価値が決まる取引です。先物、コール・プットオプションとオプション料、金利スワップ、金利キャップ、ヘッジの目的とトレードオフ、証拠金、カウンターパーティリスク、不動産証券化での使い方を、身近な数字の例で整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/derivative-hedge-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜105 ファイナンスの基礎 論点解説</p>
+    <h1>デリバティブとヘッジとは｜先物・オプション・金利スワップ・金利キャップの仕組みを解説</h1>
+    <p class="lead">デリバティブ（金融派生商品）とは、株そのものや建物そのものではなく、「金利が上がるか」「価格が下がるか」といった値動きを対象にする取引です。不動産証券化では、借入の金利が上がる不安を抑える道具として使われます。まず種類の違いから、ヘッジ（損失を抑える工夫）の考え方まで順に追います。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>デリバティブ＝原資産（株・金利・為替など元のもの）の価格変動から価値が決まる取引。代表は先物・オプション・スワップ</li>
+    <li>先物は「将来、決めた価格で売買する約束」で義務が生じる。オプションは「買う権利・売る権利」で、買い手は使わない選択もできる</li>
+    <li>金利スワップは固定金利と変動金利の支払いを交換し、借入を実質固定化する。金利キャップは金利上昇に天井を付ける権利を買う</li>
+    <li>ヘッジは利益を狙うのではなく損失を抑えることが目的。その代わり、有利に動いたときの利益も手放すことがある</li>
+    <li>オプション買い手の最大損失はオプション料まで。先物は証拠金で大きな取引ができる分、損失も拡大しやすい</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#derivative-futures-option">デリバティブとは：先物とオプションの違い</a></li>
+    <li><a href="#premium-swap-cap">オプション料、金利スワップ、金利キャップ</a></li>
+    <li><a href="#hedge-tradeoff-cap">ヘッジとは：目的とトレードオフ、金利キャップの例</a></li>
+    <li><a href="#swap-example-margin-option-loss">金利スワップの固定化例、証拠金、オプション買い手の損失限定</a></li>
+    <li><a href="#counterparty-securitization">カウンターパーティリスクと不動産証券化での使い道</a></li>
+  </ol>
+
+  <section class="cluster-term" id="derivative-futures-option">
+    <h2>デリバティブとは：先物とオプションの違い</h2>
+<p>デリバティブ（金融派生商品）とは、株式、金利、為替など原資産（もとになる資産や指標）の価格変動から価値が決まる金融商品の総称です。株そのものを買うのではなく、「株価が上がれば得をする約束」や「金利が上がれば補填を受けられる権利」といった形を取ります。代表例は先物、オプション、スワップの3つです。</p><p>試験ではまず、この3つの区別が問われます。先物取引は、将来の決められた日に、決められた価格で原資産を売買することを約束する取引で、約束した以上は原則として実行する義務があります。一方オプションは権利の取引で、コールオプションは決められた価格で買う権利、プットオプションは決められた価格で売る権利です。</p><p>間違えやすいのは、オプションの買い手と売り手の立場の取り違えです。買い手は都合が悪ければ権利を使わない選択ができますが、売り手は買い手が行使すれば応じる義務を負います。「権利を持つのは買い手、義務を負うのは売り手」と対で覚えましょう。先物は売り手・買い手の双方に義務がある点も対照的です。</p><p>具体例です。3か月後に株価指数を一定価格で買う先物の約束をすれば、その後指数が上がっても約束の価格で買えますが、下がれば割高な価格で買う義務が残ります。同じ場面でコールオプションを買えば、上がったときだけ権利を使い、下がったときは使わずに済みます。義務か権利かで、値動きへの向き合い方が変わります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の163・164・165番</p>
+  </section>
+  <section class="cluster-term" id="premium-swap-cap">
+    <h2>オプション料、金利スワップ、金利キャップ</h2>
+<p>オプション料（プレミアム）とは、オプションの買い手が売り手に支払う「権利の対価」です。保険料のようなもので、買い手の最大損失はこのオプション料に限られます。金利スワップは、固定金利の支払いと変動金利の支払いを交換する契約で、元本自体は交換せず、利息の差額だけをやり取りするのが一般的です。</p><p>試験ポイントは、金利スワップと金利キャップの役割の違いです。金利キャップは、変動金利が上限（キャップ）を超えた場合に、その超過分を受け取れる権利を買う取引で、対価としてキャップ料（プレミアム）を支払います。スワップは支払いを固定に置き換える仕組み、キャップは上限を超えた分だけ補填を受ける権利、と整理しましょう。</p><p>間違えやすい点は2つあります。1つ目は、オプション料は原資産の価格変動が大きいほど高くなる傾向があることです。大きく動くほど権利が役立つ可能性が高まるためです。2つ目は、スワップで元本を交換するわけではないことです。やり取りするのは利息の差額だけなので、借入そのものは元の貸し手との間に残ります。</p><p>具体例です。借入10億円に上限2％の金利キャップを付け、市場金利が3％に上がったとします。超過する1％分、つまり10億円×1％＝1,000万円がキャップから補填され、実質負担は2％程度に抑えられます。逆に金利が1.5％に下がれば、補填は受けられませんが、低い金利の恩恵はそのまま受けられます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の166・167・168番</p>
+  </section>
+  <section class="cluster-term" id="hedge-tradeoff-cap">
+    <h2>ヘッジとは：目的とトレードオフ、金利キャップの例</h2>
+<p>ヘッジとは、価格や金利の変動による損失を抑えるために、逆方向に動く取引を組み合わせることです。例えば変動金利の借入に対して金利スワップで支払いを固定化するのがヘッジです。大切なのは、利益を狙うのではなく、リスク（損失の可能性）を減らすことが目的だという点です。</p><p>試験では、ヘッジのトレードオフ（あちらを立てればこちらが立たない関係）がよく問われます。損失のリスクを減らす代わりに、価格が有利に動いた場合の利益も放棄することになる点です。金利を固定化すれば、金利が下がっても恩恵を受けられません。保険料に相当するコストがかかる場合もあります。</p><p>間違えやすいのは、「ヘッジすれば損をしない」と考えてしまうことです。ヘッジは変動を小さくする工夫であって、コストがかかることもあれば、固定化した金利が結果的に割高になることもあります。また、投機（値動きで利益を狙う取引）と同じ道具を使っていても、目的が逆である点も区別が必要です。</p><p>具体例です。変動金利借入に上限2％の金利キャップを付けたとします。市場金利が3％に上がっても、超過する1％分が補填され、実質負担は2％程度に抑えられます。金利が下がれば低い金利の恩恵はそのまま受けられますが、最初に払ったキャップ料は戻りません。「上限の安心」と「料のコスト」の交換がトレードオフです。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の169・170・171番</p>
+  </section>
+  <section class="cluster-term" id="swap-example-margin-option-loss">
+    <h2>金利スワップの固定化例、証拠金、オプション買い手の損失限定</h2>
+<p>金利スワップで借入を固定化する仕組みを、数字で見てみましょう。変動金利で借りている事業者が、固定2％を払って変動金利を受け取るスワップを結んだとします。借入利息の変動分はスワップの受取で相殺され、実質負担は固定2％程度に安定します。将来の支払額が見通しやすくなるのが狙いです。</p><p>試験ポイントは、先物取引の証拠金（取引のための担保として預けるお金）です。価格変動で損失が出たときに支払い不能にならないよう担保を預けるためで、損失が一定水準を超えると追加の証拠金が求められます。少ない資金で大きな取引ができる反面、損失も拡大しやすい点に注意が必要です。</p><p>間違えやすいのは、オプション買い手と先物の損失の広がり方の混同です。オプション買い手は権利を持つだけで義務を負わないため、不利な場合は権利を放棄すればよく、最大損失は最初に払ったオプション料までです。一方、オプションの売り手や先物の取引者は、値動き次第で損失が大きく広がり得ます。</p><p>具体例です。証拠金10万円で100万円分の先物取引をし、価格が10％下がれば損失は100万円×10％＝10万円となり、預けた証拠金がほぼ消えます。対して、オプション料5万円で買った権利は、どんなに不利に動いても損失は5万円までです。同じデリバティブでも、損失の上限があるかどうかが大きく違います。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の172・173・174番</p>
+  </section>
+  <section class="cluster-term" id="counterparty-securitization">
+    <h2>カウンターパーティリスクと不動産証券化での使い道</h2>
+<p>カウンターパーティリスクとは、取引相手が倒産するなどして、契約どおりの支払いを受けられなくなるリスクです。取引所を通さず相手と直接結ぶ店頭デリバティブでは、相手方の信用力（約束を守れる力）が重要になります。担保の差し入れや清算機関（取引の間に入って決済を保証する機関）の利用で軽減が図られます。</p><p>試験では、不動産<a href="/shokenka/shokenka-shikumi-kaisetsu.html#shokenka-toha">証券化</a>でデリバティブが使われる場面が問われます。代表例は、変動金利ローンの<a href="/shokenka/merit-risk-esg-kaisetsu.html#akishitsu-kinri-ryudosei">金利上昇リスク</a>を金利スワップや金利キャップで抑える場面です。返済額を安定させることで、<a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">投資家</a>への配分の見通しが立てやすくなります。外貨建て調達の為替ヘッジに使われることもあります。</p><p>間違えやすいのは、「ヘッジを付けたから金利リスクは消えた」と言い切ってしまうことです。取引相手が倒れれば補填を受けられず、元の変動金利の負担に戻ります。つまり、金利のリスクを相手方の信用のリスクに置き換えている面があるため、相手先の選定や担保の有無もあわせて見る必要があります。</p><p>具体例です。賃料収入が年間5,000万円の物件で、借入の利息が金利上昇で年間1,200万円から1,800万円に増えれば、投資家へ配れるお金は600万円減ります。あらかじめ金利スワップで利息を固定しておけば、この変動を抑え、配分の見通しを安定させられます。証券化では、この「見通しの安定」が価値を持ちます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の175・176番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：日本取引所グループ（JPX）「デリバティブ取引」関連資料（先物・オプションの仕組み、証拠金の説明）。一般社団法人不動産証券化協会（ARES）公表資料における不動産証券化と金利ヘッジの解説。2026年12月8日確認。計算例は学習用の仮定数値です。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

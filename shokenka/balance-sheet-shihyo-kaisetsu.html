@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バランスシートと不動産｜オフバランス・自己資本比率・減損・時価開示を解説｜ぱぐおとお勉強</title>
+<meta name="description" content="バランスシート（貸借対照表）の基本、オフバランス、自己資本比率、帳簿価額と時価の違い、減損会計、賃貸等不動産の時価開示、リースのオンバランス化、不動産保有が会計指標に与える影響まで整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/balance-sheet-shihyo-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="バランスシートと不動産｜オフバランス・自己資本比率・減損・時価開示を解説｜ぱぐおとお勉強">
+<meta property="og:description" content="バランスシート（貸借対照表）の基本、オフバランス、自己資本比率、帳簿価額と時価の違い、減損会計、賃貸等不動産の時価開示、リースのオンバランス化、不動産保有が会計指標に与える影響まで整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/balance-sheet-shihyo-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜101 企業と不動産 論点解説</p>
+    <h1>バランスシートと不動産｜オフバランス・自己資本比率・減損・時価開示を解説</h1>
+    <p class="lead">不動産を持つと、会社の財務諸表の見え方が大きく変わります。ここでは貸借対照表の読み方から、資産を外すオフバランス、含み損益や減損まで、数字の裏側を押さえます。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li><strong>バランスシート</strong>は資産＝負債＋純資産。不動産は主に有形固定資産に計上される。</li>
+    <li><strong>オフバランス</strong>で総資産を圧縮すると資産効率指標は改善するが、リスクが残っていないか確認が必要。</li>
+    <li><strong>自己資本比率</strong>＝自己資本÷総資産。売却資金で返済すると改善する。</li>
+    <li>帳簿価額と時価の差が含み損益。賃貸等不動産は時価が注記開示される。</li>
+    <li>リースのオンバランス化で、借り戻し部分も負債として表れる方向にある。</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#balance-sheet-offbalance">バランスシートとオフバランス</a></li>
+    <li><a href="#jiko-shihon-hiritsu-chobo-jika">自己資本比率と帳簿価額・時価の違い</a></li>
+    <li><a href="#genson-jika-kaiji">減損会計と賃貸等不動産の時価開示</a></li>
+    <li><a href="#lease-onbalance-shihyo-matome">リースのオンバランス化と指標への影響まとめ</a></li>
+  </ol>
+
+  <section class="cluster-term" id="balance-sheet-offbalance">
+    <h2>バランスシートとオフバランス</h2>
+<p>バランスシート（貸借対照表）とは、ある時点で企業が持つ資産と、その調達源である負債・純資産を示す財務諸表です。左側の資産と右側の負債＋純資産は必ず一致します。不動産は主に有形固定資産として計上されます。「何を持っていて、そのお金はどこから来たか」を一枚で示す表だと考えてください。</p><p><strong>試験で問われるポイント</strong>：オフバランスとは、資産や負債を貸借対照表に計上しない、または外すことです。不動産売却や<a href="/shokenka/shokenka-shikumi-kaisetsu.html#shokenka-toha">証券化</a>により資産を外すと総資産が圧縮され、資産効率の指標が改善します。ただし実態としてリスクが残っていないかの確認が重要です。</p><p><strong>間違えやすい点</strong>：オフバランスは「消えた」ことと同義ではありません。買い戻し約束や保証が残っていれば、実質的なリスクは会社に残ります。形式と実態の区別が問われます。</p><p><strong>具体例</strong>：総資産1,000億円・利益50億円の会社の<a href="/shokenka/roe-roic-kaisetsu.html#roe-roa-roic">ROA</a>は5％です。<a href="/shokenka/cre-pre-kaisetsu.html#hoyu-chinshaku-handan">遊休不動産</a>200億円を売却して返済に充てると総資産は800億円になり、利益が同じでもROAは6.25％に改善します。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の60・61番</p>
+  </section>
+  <section class="cluster-term" id="jiko-shihon-hiritsu-chobo-jika">
+    <h2>自己資本比率と帳簿価額・時価の違い</h2>
+<p>自己資本比率は自己資本÷総資産で計算する、財務の安定性を示す指標です。比率が高いほど借入への依存が低く、返済余力があると見られます。不動産の売却資金で借入を返済すると、総資産と負債が同時に減るため比率は改善します。</p><p><strong>試験で問われるポイント</strong>：固定資産の帳簿価額は取得原価から減価償却（建物の価値の目減りを毎年費用にする処理）を差し引いた会計上の金額で、時価は現在の市場価値です。地価上昇局面では時価が帳簿価額を大きく上回り<a href="/shokenka/jreit-shihyo-kaisetsu.html#dpu-90percent-fukumieki">含み益</a>が生じます。貸借対照表だけでは不動産の実態価値は分かりません。</p><p><strong>間違えやすい点</strong>：土地は減価償却されません。何十年前に買った土地は当時の価格のまま帳簿に残るため、含み益が大きく膨らみやすい資産です。建物と土地で扱いが違う点を押さえてください。</p><p><strong>具体例</strong>：自己資本300億円・総資産1,000億円なら自己資本比率は30％です。不動産200億円を売却して借入返済に充てると、自己資本300億円・総資産800億円で比率は37.5％に上がります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の62・63番</p>
+  </section>
+  <section class="cluster-term" id="genson-jika-kaiji">
+    <h2>減損会計と賃貸等不動産の時価開示</h2>
+<p>減損会計とは、収益性が低下して投資額の回収が見込めなくなった固定資産について、帳簿価額を回収可能価額（取り戻せる見込みの金額）まで切り下げる処理です。遊休化した不動産や収益の落ちた店舗などが対象になりやすく、減損損失は当期利益を押し下げます。</p><p><strong>試験で問われるポイント</strong>：賃貸等不動産の時価開示とは、賃貸収益や売却益を目的に保有する不動産について、時価などを財務諸表の注記で開示する制度です。帳簿価額と時価の差から含み損益を読み取れます。<a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">投資家</a>が企業の資産実態を把握するための情報です。</p><p><strong>間違えやすい点</strong>：減損は「売ったときの損失」ではありません。保有したまま、価値が下がった分を先に損失として認める処理です。また、自社利用不動産は時価開示の対象ではなく、賃貸等不動産が対象である点も区別してください。</p><p><strong>具体例</strong>：帳簿価額10億円の店舗の収益が落ち、回収可能価額が6億円と見積もられれば、差額4億円が減損損失として計上されます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の64・65番</p>
+  </section>
+  <section class="cluster-term" id="lease-onbalance-shihyo-matome">
+    <h2>リースのオンバランス化と指標への影響まとめ</h2>
+<p><a href="/shokenka/lease-genson-kaisetsu.html#finance-operating-lease">リース</a>取引のオンバランス化とは、借り手がリース資産（使う権利）とリース負債（払う義務）を貸借対照表に計上する考え方です。セール<a href="/shokenka/lease-genson-kaisetsu.html#shiyouken-sale-leaseback">アンド</a><a href="/shokenka/lease-genson-kaisetsu.html#shiyouken-sale-leaseback">リースバック</a>でも借り戻し部分は負債として表れる方向にあり、オフバランスの効果は従来より限定的になっています。</p><p><strong>試験で問われるポイント</strong>：不動産保有が会計指標に与える影響をまとめると、総資産が膨らんでROAや総資産回転率が低下しやすく、減価償却費や維持費が利益を圧迫します。一方で含み益や担保価値は、財務の「含み」として評価される場合があります。指標と実態の両面で見ることが大切です。</p><p><strong>間違えやすい点</strong>：「売って借り戻せば資産も負債も消える」という昔の感覚は通用しません。新しいリース会計では借り戻しの義務が負債に残るため、自己資本比率の改善効果も限られます。</p><p><strong>具体例</strong>：自社ビルを売却して借り戻すと、建物は資産から消えますが、将来の賃料支払義務がリース負債として計上されます。見た目の軽さと実態の義務を分けて読むことが求められます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の66・67番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：企業会計基準委員会（ASBJ）の固定資産の減損・賃貸等不動産の時価開示・リースに関する会計基準等で照合（2026年12月8日確認）。過去問の問題文・選択肢の転載はありません。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROE・ROA・ROIC・フリーキャッシュフローとは｜計算式と使い分けを解説｜ぱぐおとお勉強</title>
+<meta name="description" content="ROEは株主資本、ROAは総資産、ROICは投下資本に対する収益率です。デュポン分解、財務レバレッジ、フリーキャッシュフローの計算と、利益との違いを数字例で整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/roe-roic-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="ROE・ROA・ROIC・フリーキャッシュフローとは｜計算式と使い分けを解説｜ぱぐおとお勉強">
+<meta property="og:description" content="ROEは株主資本、ROAは総資産、ROICは投下資本に対する収益率です。デュポン分解、財務レバレッジ、フリーキャッシュフローの計算と、利益との違いを数字例で整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/roe-roic-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜101 企業と不動産 論点解説</p>
+    <h1>ROE・ROA・ROIC・フリーキャッシュフローとは｜計算式と使い分けを解説</h1>
+    <p class="lead">利益の大きさだけでは経営の良し悪しは分かりません。どれだけの資本や資産を使って稼いだかという「率」で見るのがROE・ROA・ROICで、現金の残りを見るのがフリーキャッシュフローです。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>ROE＝当期純利益÷自己資本、ROA＝利益÷総資産、ROIC＝NOPAT÷投下資本</li>
+    <li>ROICがWACCを上回れば価値創造。その差×投下資本がEVAになる</li>
+    <li>ROEは利益率×資産回転率×財務レバレッジに分解できる。借入でも上がる</li>
+    <li>FCF＝営業キャッシュフロー−設備投資。企業価値評価の中心数値</li>
+    <li>利益が出ていても、売掛金増加や大型投資でFCFはマイナスになり得る</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#roe-roa-roic">ROE・ROA・ROICの計算式と使い分け</a></li>
+    <li><a href="#roic-wacc-dupont">ROICとWACCの比較、デュポン分解と財務レバレッジ</a></li>
+    <li><a href="#fcf-toha">フリーキャッシュフロー（FCF）の意味と計算</a></li>
+    <li><a href="#fcf-rieki-chigai">利益とFCFがずれる場合、不動産保有との関係</a></li>
+  </ol>
+
+  <section class="cluster-term" id="roe-roa-roic">
+    <h2>ROE・ROA・ROICの計算式と使い分け</h2>
+<p>ROE（自己資本利益率）は「当期純利益÷自己資本」で、株主が出した資本に対してどれだけ利益を上げたかを示します。純利益50億円・自己資本500億円ならROEは10％です。</p><p>ROA（総資産利益率）は「利益÷総資産」で、持っている資産全体をどれだけ効率よく使ったかを示します。純利益50億円・総資産1,000億円なら5％です。分子には純利益や営業利益など複数の定義があるため、比較時は定義の統一が必要です。不動産を多く持つ企業は総資産が膨らみ、ROAが低くなりやすくなります。</p><p>ROIC（投下資本利益率）は「NOPAT÷投下資本」で、負債と株主資本を合わせた事業用資本に対する本業の収益力を示します。NOPAT60億円・投下資本1,000億円ならROICは6％です。</p><p>使い分けは、分母が何かで整理できます。株主の資本だけならROE、資産全体ならROA、事業に投じた資本ならROICです。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の23・24・25番</p>
+  </section>
+  <section class="cluster-term" id="roic-wacc-dupont">
+    <h2>ROICとWACCの比較、デュポン分解と財務レバレッジ</h2>
+<p>ROICとWACCの比較が重要なのは、「（ROIC−WACC）×投下資本」がEVAになるためです。ROIC6％・WACC5％・投下資本1,000億円なら、差1％×1,000億円＝10億円でEVAのプラスと一致します。</p><p>ROICがWACCを上回れば価値創造、下回れば価値毀損と判断できます。収益率と<a href="/shokenka/index-leverage-kaisetsu.html#capital-cost-tax-capm">資本コスト</a>の両面から経営を評価できるのが、この比較の強みです。</p><p>ROEの分解（デュポン分解）は、ROEを「売上高純利益率×総資産回転率×財務<a href="/shokenka/shueki-kangen-kaisetsu.html#irr-leverage-btcf">レバレッジ</a>」に分けて見る方法です。例えば利益率5％×回転率1.0回×レバレッジ2倍＝10％となります。利益率・資産効率・借入活用のどれがROEを動かしているか分かります。</p><p>借入を増やして自己資本の割合を下げると、利益が同じでもROEは高くなります。これが財務レバレッジ効果です。ただし返済負担と財務リスクも増えるため、ROEの上昇がそのまま良い経営とは限りません。中身の確認が欠かせません。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の26・27・28番</p>
+  </section>
+  <section class="cluster-term" id="fcf-toha">
+    <h2>フリーキャッシュフロー（FCF）の意味と計算</h2>
+<p>フリー<a href="/shokenka/shokenka-shikumi-kaisetsu.html#waterfall-yusen-retto">キャッシュフロー</a>（FCF）は、事業活動で得た現金から、事業を維持・拡大するための投資を差し引いた、自由に使える現金です。借入返済や配当、追加投資に回せる原資になります。</p><p>代表的な計算は「営業キャッシュフロー−設備投資」です。営業CF120億円・設備投資70億円ならFCFは50億円です。「NOPAT＋減価償却費−設備投資−運転資本の増加」という組み立てでも計算できます。</p><p>FCFは企業価値評価（DCF）の中心となる数値です。将来のFCFを割り引いて合計したものが企業価値になります。</p><p>間違えやすいのは、FCFを利益と同一視することです。FCFはあくまで現金の残りで、会計上の利益とは動きがずれます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の29・30番</p>
+  </section>
+  <section class="cluster-term" id="fcf-rieki-chigai">
+    <h2>利益とFCFがずれる場合、不動産保有との関係</h2>
+<p>利益が出ていてもFCFがマイナスになることがあります。売掛金の増加や在庫の積み上がり、大型の設備投資があると、帳簿上は黒字でも現金は減ります。売れたのに代金がまだ入っていない状態をイメージしてください。</p><p>反対に減価償却が大きい企業は、利益が小さくてもFCFはプラスになりやすくなります。減価償却は現金の支出を伴わない費用だからです。利益と現金の動きは分けて見る必要があります。</p><p>収益を生まない不動産を保有すると、総資産や投下資本が膨らんでROA・ROICは低下します。売却して現金を事業投資や株主還元に回せば、指標の改善につながる場合があります。</p><p>ただし賃料収入や事業上の必要性との比較が前提です。指標だけを見て売却を決めるのではなく、その不動産が生む現金と資本コストを比べて判断します。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の31・32番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：不動産証券化協会（ARES）公表資料、財務指標に関する一般的な考え方。計算例は学習用の仮定数値で、検算済みです。2026年12月8日確認。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

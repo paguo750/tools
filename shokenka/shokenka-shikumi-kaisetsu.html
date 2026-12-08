@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>証券化の仕組みと登場人物｜オリジネーター・SPC・倒産隔離・アレンジャーを解説｜ぱぐおとお勉強</title>
+<meta name="description" content="証券化・不動産証券化の基本、オリジネーター、アレンジャー、SPCとヴィークル、倒産隔離と真正譲渡、サービサー・受託者・投資家、資金と資産の流れ、ウォーターフォール、優先劣後、信用補完・流動性補完、格付け、AM・PM、オフバランス化、ノンリコースまで整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/shokenka-shikumi-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="証券化の仕組みと登場人物｜オリジネーター・SPC・倒産隔離・アレンジャーを解説｜ぱぐおとお勉強">
+<meta property="og:description" content="証券化・不動産証券化の基本、オリジネーター、アレンジャー、SPCとヴィークル、倒産隔離と真正譲渡、サービサー・受託者・投資家、資金と資産の流れ、ウォーターフォール、優先劣後、信用補完・流動性補完、格付け、AM・PM、オフバランス化、ノンリコースまで整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/shokenka-shikumi-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜102 不動産証券化の概要 論点解説</p>
+    <h1>証券化の仕組みと登場人物｜オリジネーター・SPC・倒産隔離・アレンジャーを解説</h1>
+    <p class="lead">証券化は、ビルや貸出債権などが生む将来のお金（家賃や返済金）を裏付けに、証券や出資持分を売って資金を集める仕組みです。登場人物が多いので、「資産を持つ人」「器」「お金を出す人」「支える専門家」に分けて見ると全体像がつかめます。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>証券化は資産の将来収入を裏付けに資金を集める仕組み。不動産証券化は家賃収入などが裏付け</li>
+    <li>オリジネーターが資産を器（SPC等）へ譲渡し、器が証券・出資持分を発行して投資家から資金を集める</li>
+    <li>倒産隔離と真正譲渡が要。オリジネーターが倒れても資産を守れる設計にする</li>
+    <li>入った現金はウォーターフォール（決めた順番）で配り、優先劣後・信用補完・流動性補完で安全性を高める</li>
+    <li>AMは投資判断、PMは建物の日常運営。役割の区別が試験で問われる</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#shokenka-toha">証券化・不動産証券化とヴィークル（器）</a></li>
+    <li><a href="#originator-arranger-spc">オリジネーター・アレンジャー・SPC</a></li>
+    <li><a href="#tosan-kakuri-true-sale">SPCを使う理由・倒産隔離・真正譲渡</a></li>
+    <li><a href="#servicer-trustee-senmonka">サービサー・トラスティ（受託者）・専門家</a></li>
+    <li><a href="#toshika-nagare">投資家と資産・資金の流れ</a></li>
+    <li><a href="#waterfall-yusen-retto">キャッシュフロー・ウォーターフォールと優先劣後構造</a></li>
+    <li><a href="#shin-yo-hokan-kakuzuke">信用補完・流動性補完・格付け機関</a></li>
+    <li><a href="#am-pm">アセットマネージャー（AM）とプロパティマネージャー（PM）</a></li>
+    <li><a href="#offbalance-nonrecourse">オフバランス化・ノンリコース・資産の信用・デューデリジェンス</a></li>
+  </ol>
+
+  <section class="cluster-term" id="shokenka-toha">
+    <h2>証券化・不動産証券化とヴィークル（器）</h2>
+<p>証券化とは、資産が生む将来の現金収入（キャッシュフロー）を裏付けに、証券や出資持分を発行して資金を集める仕組みです。たとえば賃貸ビルの家賃収入を裏付けに<a href="/shokenka/shokenka-ruikei-kaisetsu.html#equity-debt">投資口</a>を売れば、大きなビルを直接買えない人でも少額から参加できます。</p><p>不動産証券化は、その裏付けが不動産や家賃収入である場合をいいます。高額で売買しにくいビルや物流施設を<a href="/shokenka/shokenka-ruikei-kaisetsu.html#tokumei-open-closed">小口化</a>できるため、個人や<a href="/shokenka/kikan-toshika-kaisetsu.html#kikan-toshika-toha">年金基金</a>など幅広い<a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">投資家</a>が不動産投資に参加できるようになります。</p><p>ヴィークル（器）とは、証券化で資産を保有し、証券や出資持分を発行するために使う法的な入れ物のことです。投資法人、特定目的会社（<a href="/shokenka/vehicle-kazei-kaisetsu.html#tmk-toshi-hojin-dokan">TMK</a>）、合同会社、信託などが使われ、器の選び方で税金や手続き、投資家保護の形が変わります。</p><p>試験では「裏付けは資産の収入」「器が資産を持ち証券を出す」という二点を押さえましょう。会社が自社の信用で社債を出すのとは違い、返済や配当の原資が対象資産の収益である点が証券化の特徴です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/102.html">102 不動産証券化の概要 単語カード</a>の1・2・22番</p>
+  </section>
+  <section class="cluster-term" id="originator-arranger-spc">
+    <h2>オリジネーター・アレンジャー・SPC</h2>
+<p><a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">オリジネーター</a>とは、証券化の対象資産を元々保有し、それをSPCなどの器へ譲渡する主体です。自社ビルを持つ事業会社や、貸出債権を持つ銀行が例になります。資産を売ることで、借入に頼らずまとまった資金を得られます。</p><p>アレンジャーとは、証券化の仕組み全体を設計し、関係者を調整して案件を組成する主体です。どの器を使うか、資金調達をどう組み立てるか、投資家へどう売るかを取りまとめ、証券会社や銀行が担うことが多くあります。</p><p>SPCとは、証券化のために作られる特別目的会社（Special Purpose Company）のことです。対象資産だけを持ち、証券や出資持分を発行して資金を集める器として使われ、余計な事業を行わないのが原則です。</p><p>登場人物は役割で覚えましょう。資産を出すのがオリジネーター、仕組みを作るのがアレンジャー、資産を持つ入れ物がSPCです。この三者の区別は102全体の土台になります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/102.html">102 不動産証券化の概要 単語カード</a>の3・4・5番</p>
+  </section>
+  <section class="cluster-term" id="tosan-kakuri-true-sale">
+    <h2>SPCを使う理由・倒産隔離・真正譲渡</h2>
+<p>SPCを使う理由は、対象資産をオリジネーターの他の財産や債務から<a href="/shokenka/spc-tosan-kakuri-kaisetsu.html#spc-to-tosan-kakuri">切り離す</a>ためです。これにより、オリジネーターが倒産しても対象資産がその債権者に取られにくくなり、投資家は資産そのものの収益を見て投資できます。</p><p><a href="/shokenka/nonrecourse-loan-kaisetsu.html#spv-structured-finance">倒産隔離</a>とは、証券化した資産をオリジネーターの倒産の影響から守る考え方です。資産をSPCへ真正に譲渡し、SPC自体も倒産しにくい設計にすることで実現を目指します。隔離が弱いと、投資家はオリジネーターの<a href="/shokenka/merit-risk-esg-kaisetsu.html#shinyo-rieki-saigai">信用リスク</a>まで負うことになります。</p><p>真正譲渡（トゥルーセール）とは、資産の譲渡が担保付き借入ではなく本当の売買として認められる状態をいいます。売買として扱われれば、オリジネーターが倒産しても資産はその財産に戻らないと考えやすくなります。</p><p>三つはセットで理解しましょう。SPCへ「本当に売る」（真正譲渡）ことで「倒産の影響から切り離す」（倒産隔離）のが狙いです。買い戻し約束が強いなど売買の実態が弱いと、借入とみなされるおそれがあります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/102.html">102 不動産証券化の概要 単語カード</a>の6・7・8番</p>
+  </section>
+  <section class="cluster-term" id="servicer-trustee-senmonka">
+    <h2>サービサー・トラスティ（受託者）・専門家</h2>
+<p>サービサーとは、証券化した資産の回収や管理を実際に行う主体です。貸出債権の証券化では借り手からの返済回収、不動産では家賃回収や物件管理の手配などを担います。オリジネーターがそのままサービサーを続ける場合もあります。</p><p>トラスティ（受託者）とは、投資家のために資産や権利を預かり、管理する受託者のことです。信託を使う証券化では<a href="/shokenka/kinyu-shijo-kikan-kaisetsu.html#shintaku-shoken-gaisha">信託銀行</a>などが受託者となり、受益者である投資家の利益を守る立場に立ちます。</p><p>証券化では専門家がそれぞれ確認を行います。弁護士が法的な仕組みを、不動産鑑定士が物件価格を、公認会計士が会計処理を、エンジニアリング会社が建物の状態や環境リスクを調べます。</p><p>試験では担当の振り分けが問われます。回収・管理の実務はサービサー、投資家のために預かるのは受託者、価格の評価は鑑定士、というように役割で整理すると判断しやすくなります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/102.html">102 不動産証券化の概要 単語カード</a>の9・10・19番</p>
+  </section>
+  <section class="cluster-term" id="toshika-nagare">
+    <h2>投資家と資産・資金の流れ</h2>
+<p>証券化における投資家とは、証券や出資持分を買って資金を出す主体です。投資家は対象資産が生む収益から配当や利息を受け取り、資産価値の変動による損益も負います。個人のほか年金基金や保険会社などの機関投資家も参加します。</p><p>資産譲渡の流れは、まずオリジネーターが対象資産をSPCや信託などの器へ譲渡し、次に器がその資産を裏付けに証券や出資持分を発行して投資家から資金を集める、という順序です。集めた資金は資産の購入代金としてオリジネーターへ渡ります。</p><p>資金調達の流れはその逆向きで、投資家が出した資金が器を通じてオリジネーターへ渡ります。オリジネーターは資産を売ることで銀行借入に頼らずまとまった資金を得られ、その後は資産の収益が投資家への支払いに回ります。</p><p>「資産はオリジネーターから器へ」「お金は投資家から器を経てオリジネーターへ」「その後の収益は器から投資家へ」という三つの流れを図に描けると、仕組み全体が一気に理解できます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/102.html">102 不動産証券化の概要 単語カード</a>の11・12・13番</p>
+  </section>
+  <section class="cluster-term" id="waterfall-yusen-retto">
+    <h2>キャッシュフロー・ウォーターフォールと優先劣後構造</h2>
+<p>キャッシュフロー・ウォーターフォールとは、資産から入った現金をあらかじめ決めた順番で関係者へ配る仕組みです。たとえば税金や管理費を払い、次に借入の利息と元本、最後に投資家への配当という順序が定められます。滝（ウォーターフォール）のように上から順に流れていくイメージです。</p><p>優先劣後構造とは、投資家への支払いに順位を付け、損失を先に受ける部分（劣後）と後に受ける部分（優先）に分ける仕組みです。劣後部分が先に損失を吸収するため、優先部分は相対的に安全になります。</p><p>その代わり、劣後部分はリスクが高い分だけ高い収益が期待できる設計になります。たとえば100億円の資産で劣後20億円・優先80億円なら、損失15億円は劣後が吸収し、優先は守られます。</p><p>試験では順番の理解が大切です。費用や借入返済が先、配当は後というウォーターフォールと、損失は劣後から受ける優先劣後は、どちらも「誰が先に受け取り、誰が先に損をするか」の決めごとです。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/102.html">102 不動産証券化の概要 単語カード</a>の14・15番</p>
+  </section>
+  <section class="cluster-term" id="shin-yo-hokan-kakuzuke">
+    <h2>信用補完・流動性補完・格付け機関</h2>
+<p>信用補完とは、証券化商品の信用力を高め、投資家が損失を受けにくくする工夫の総称です。優先劣後構造や超過担保（資産額より少ない証券発行）、保証の付与などが例に当たります。補完が厚いほど安全になりますが、その分コストや収益への影響も出ます。</p><p>流動性補完とは、一時的な資金不足で支払いが滞らないよう、短期の資金手当てを用意する仕組みです。家賃の入金が遅れた月に備えて銀行の融資枠を設定しておく方法などがあり、資産の価値そのものではなく「お金のタイミング」を支えます。</p><p>格付け機関の役割は、証券化商品が約束どおり支払われる可能性を評価し、記号で示すことです。投資家は格付けを参考にリスクと収益のバランスを判断しますが、格付けは将来の支払いを保証するものではありません。</p><p>信用補完と流動性補完の区別が頻出です。損失そのものへの備えが信用補完、一時的な資金繰りへの備えが流動性補完です。格付けはその仕組み全体を見て付けられる評価だと理解しましょう。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/102.html">102 不動産証券化の概要 単語カード</a>の16・17・18番</p>
+  </section>
+  <section class="cluster-term" id="am-pm">
+    <h2>アセットマネージャー（AM）とプロパティマネージャー（PM）</h2>
+<p>アセットマネージャー（AM）とは、投資家やファンドのために不動産の取得・売却や運用方針を決める運用者です。どの物件を買うか、いつ売るか、資金調達をどうするかといった投資判断を担い、J-REITでは資産運用会社がこの役割を果たします。</p><p>プロパティマネージャー（PM）とは、建物の日常運営を担う管理者です。テナント対応、家賃回収、修繕や清掃の手配など現場に近い業務を行います。</p><p>たとえばAMが「このビルを買って、3年後に売ろう」と決め、PMがその間テナント対応や修繕を回す、という分担です。投資判断と現場運営を分けることで、それぞれの専門性を活かせます。</p><p>試験ではAM＝投資判断、PM＝日常運営の区別が問われます。サービサー（回収・管理の実務）とも混同しやすいので、AM・PM・サービサーの三つを並べて覚えましょう。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/102.html">102 不動産証券化の概要 単語カード</a>の20・21番</p>
+  </section>
+  <section class="cluster-term" id="offbalance-nonrecourse">
+    <h2>オフバランス化・ノンリコース・資産の信用・デューデリジェンス</h2>
+<p>オフバランス化とは、資産を自社の貸借対照表（バランスシート）から外すことです。オリジネーターが不動産をSPCへ売却すれば、その不動産は原則として自社の資産から外れ、財務指標の改善につながる場合があります。</p><p>ノンリコースとは、返済の原資が対象資産の収益や売却代金に限られ、借り手の他の財産には及ばない融資の形です。ビルを裏付けにした借入で返済できなくても、原則としてそのビルの範囲で処理されます。</p><p>証券化が「資産の信用」で資金調達するとは、返済や配当の原資がオリジネーター全体の信用力ではなく対象資産の収益であるという意味です。優良な賃貸ビルを持つ企業は、会社全体の評価が低くても、そのビルの収益を裏付けに資金を集められる場合があります。</p><p>デューデリジェンスとは、投資や組成の前に資産の法務・財務・物的状態などを詳しく調査することです。不動産では権利関係、賃貸借契約、建物の劣化や環境リスクを確認し、見つかった問題は価格や条件に反映されます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/102.html">102 不動産証券化の概要 単語カード</a>の23・24・25・26番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/102.html">102 不動産証券化の概要 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：国土交通省「不動産証券化に係る用語集」、資産の流動化に関する法律、投資信託及び投資法人に関する法律。2026年12月8日確認。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

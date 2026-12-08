@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配当割引モデル・効用・正規分布とは｜株価の求め方、リスク回避、68・95・99.7の法則を解説｜ぱぐおとお勉強</title>
+<meta name="description" content="定率成長配当割引モデルの公式と計算例、効用関数と限界効用逓減、リスク回避者・確実性等価・リスクプレミアム、正規分布と標準偏差の関係（68・95・99.7）を、検算済みの数字の例で整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/haito-waribiki-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="配当割引モデル・効用・正規分布とは｜株価の求め方、リスク回避、68・95・99.7の法則を解説｜ぱぐおとお勉強">
+<meta property="og:description" content="定率成長配当割引モデルの公式と計算例、効用関数と限界効用逓減、リスク回避者・確実性等価・リスクプレミアム、正規分布と標準偏差の関係（68・95・99.7）を、検算済みの数字の例で整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/haito-waribiki-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜105 ファイナンスの基礎 論点解説</p>
+    <h1>配当割引モデル・効用・正規分布とは｜株価の求め方、リスク回避、68・95・99.7の法則を解説</h1>
+    <p class="lead">株の価値は、将来もらえる配当を今の価値に割り引いた合計だと考えることができます。これが配当割引モデルです。あわせて、投資家がリスクをどう感じるか（効用）と、リターンのばらつきをどう表すか（正規分布）を扱います。まず株価の求め方から見ていきます。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>定率成長配当割引モデル：株価＝来期の配当÷（要求収益率−配当成長率）</li>
+    <li>要求収益率が成長率より大きいことが前提。成長率が近づくほど株価は急激に大きくなる</li>
+    <li>効用は満足度のこと。資産が増えるほど追加1円の満足度は小さくなる（限界効用逓減）</li>
+    <li>リスク回避者は期待値が同じなら確実な方を選ぶ。期待値と確実性等価の差がリスクプレミアム</li>
+    <li>正規分布では平均±標準偏差1つ分に約68％、2つ分に約95％、3つ分に約99.7％が入る</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#haito-waribiki-koshiki">定率成長配当割引モデルの公式と計算例</a></li>
+    <li><a href="#seichoritsu-zentei">要求収益率＞成長率が前提になる理由と、前提の影響</a></li>
+    <li><a href="#koyo-genkai-koyo">効用関数と限界効用逓減：満足度を数式で表す</a></li>
+    <li><a href="#risk-kaihi-kakujitsusei">リスク回避者、確実性等価、リスクプレミアム</a></li>
+    <li><a href="#risk-kaihi-do-seiki-bunpu">絶対的リスク回避度、正規分布と68・95・99.7</a></li>
+    <li><a href="#tail-risk-kitai-koyo">正規分布近似の限界と期待効用最大化</a></li>
+  </ol>
+
+  <section class="cluster-term" id="haito-waribiki-koshiki">
+    <h2>定率成長配当割引モデルの公式と計算例</h2>
+<p>配当割引モデルとは、株価を「将来受け取る配当の<a href="/shokenka/shueki-kangen-kaisetsu.html#dcf-discount-pv">現在価値</a>の合計」と考える評価方法です。配当が毎年一定率で成長し続ける前提の定率成長モデルでは、株価は「来期の配当÷（要求収益率−配当成長率）」で求められます。要求収益率とは<a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">投資家</a>が最低限求める収益率、配当成長率とは配当が毎年増える割合です。</p><p>分母の「要求収益率−成長率」が小さいほど、株価は高くなります。成長率が高い株ほど将来の配当が大きくなるため、価値が高く評価されるという直感と一致します。なお分子は「今期の配当」ではなく「来期の配当」である点が、試験でよく問われる引っかけです。</p><p><a href="/shokenka/index-leverage-kaisetsu.html#leverage-reverse-example">計算例</a>です。来期配当105円、要求収益率8％、成長率3％とすると、株価は105円÷（0.08−0.03）＝105円÷0.05＝2,100円です。成長率が4％になれば、105円÷（0.08−0.04）＝105円÷0.04＝2,625円まで上がります。成長率が1ポイント違うだけで、株価は525円（25％）も変わります。</p><p>間違えやすいのは、パーセントをそのまま使って105÷（8−3）＝21円としてしまうことです。利率は小数（0.08、0.03）に直してから計算します。また、これは永久年金の式「毎期の受取額÷<a href="/shokenka/shueki-kangen-kaisetsu.html#dcf-discount-pv">割引率</a>」の応用で、配当が成長する分だけ分母が小さくなっている、と理解すると覚えやすくなります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の149・150番</p>
+  </section>
+  <section class="cluster-term" id="seichoritsu-zentei">
+    <h2>要求収益率＞成長率が前提になる理由と、前提の影響</h2>
+<p>定率成長モデルでは、要求収益率が配当成長率より大きいことが前提になります。分母の「要求収益率−成長率」がゼロやマイナスになると、株価が無限大や負の値になってしまうためです。永遠に要求収益率以上の成長が続く前提は現実的ではありません。</p><p>この前提は、モデルの成り立つ条件として試験で重要です。例えば要求収益率8％に対して成長率8％を置くと分母がゼロになり、株価は計算できません。成長率が要求収益率を超えれば、分母が負になって株価も負になり、意味を持ちません。</p><p>成長率が要求収益率に近づくほど分母が小さくなり、株価は急激に大きくなります。先ほどの例でも、成長率3％で2,100円、4％で2,625円と、わずかな前提の違いで評価額が大きく変わりました。成長率7％なら105円÷0.01＝10,500円にもなります。</p><p>具体例として、成長率の見込みを少し楽観的に置くだけで「割安」に見えてしまう危険があります。そのため、このモデルを使うときは前提の妥当性を慎重に検討する必要があります。試験では「分母が小さい＝株価が前提に敏感」という感覚を持っているかが問われます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の151・152番</p>
+  </section>
+  <section class="cluster-term" id="koyo-genkai-koyo">
+    <h2>効用関数と限界効用逓減：満足度を数式で表す</h2>
+<p>効用関数とは、お金や消費から得られる満足度（効用）を数式で表したものです。資産が増えるほど効用は増えますが、増え方は人によって異なります。投資家のリスクに対する態度（どれだけリスクを嫌うか）を表す道具として使われます。</p><p>限界効用逓減（げんかいこうようていげん）とは、資産が増えるほど、追加の1円から得られる満足度の増分が小さくなることです。「限界」は「追加の1単位分」、「逓減」は「だんだん減る」という意味です。効用関数のグラフは、右へ行くほど緩やかになる曲線で表されます。</p><p>例えば資産100万円の人にとっての10万円と、資産1億円の人にとっての10万円では重みが違います。前者には生活を左右する金額でも、後者には誤差に近い金額です。同じ金額でも満足度の増え方が違うことが、限界効用逓減の身近な例です。</p><p>この考え方はリスク回避の背景にあります。100万円増える喜びより、100万円減る痛みの方が大きいと感じるのは、資産が少ない状態での1円の重みが大きいためです。試験では「限界効用逓減→リスク回避」というつながりで整理しておきましょう。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の153・154番</p>
+  </section>
+  <section class="cluster-term" id="risk-kaihi-kakujitsusei">
+    <h2>リスク回避者、確実性等価、リスクプレミアム</h2>
+<p>リスク回避者とは、期待値（確率で重み付けした平均）が同じなら、結果が確実な方を選ぶ投資家です。例えば確実に100万円もらえる場合と、50％の確率で200万円・50％で0円の場合では、期待値はどちらも100万円ですが、リスク回避者は前者を選びます。不確実性を引き受けるには追加の見返りを求めます。</p><p>確実性等価とは、不確実な投資とちょうど同じ満足度になる、確実に受け取れる金額のことです。例えば期待値100万円の投資に対して確実性等価が85万円なら、その投資は「確実な85万円と同じ価値」と感じられています。期待値より低い金額と等しく感じるのがリスク回避者の特徴です。</p><p>リスクプレミアムは、期待値と確実性等価の差として表すことができます。期待値100万円、確実性等価85万円なら、差の15万円がリスクを引き受ける代償として差し引かれた分です。リスク回避が強い人ほど、この差は大きくなります。</p><p>具体例で言えば、確実性等価が70万円の人は、期待値100万円の投資と確実な70万円が同じ満足度なので、リスクプレミアムは30万円です。85万円の人よりリスクを嫌う度合いが強いことになります。試験では「リスクプレミアム＝期待値−確実性等価」という式の向きを間違えないことが大切です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の155・156・157番</p>
+  </section>
+  <section class="cluster-term" id="risk-kaihi-do-seiki-bunpu">
+    <h2>絶対的リスク回避度、正規分布と68・95・99.7</h2>
+<p>絶対的リスク回避度とは、投資家がどれだけリスクを嫌うかを数値で表した指標で、効用関数の曲がり具合から求められます。値が大きいほど、同じリスクに対してより大きな見返りを求めます。最適なリスク資産への配分額（いくら投資するか）の決定に使われます。</p><p>正規分布とは、平均を中心に左右対称の釣鐘型（つりがね型）をした分布で、平均と標準偏差（ばらつきの大きさ）の2つで形が決まります。リターンの分布を近似するのによく使われます。平均から離れるほど、その結果が起こる確率は小さくなります。</p><p>正規分布では、平均から標準偏差1つ分の範囲に約68％、2つ分の範囲に約95％、3つ分の範囲に約99.7％の結果が入ります。この「68・95・99.7」の数字の組み合わせは試験の定番です。標準偏差が大きいほど、分布は横に広がります。</p><p>計算例です。平均リターン5％・標準偏差10％なら、標準偏差2つ分は20％なので、約95％の確率でリターンは5％−20％＝−15％から5％＋20％＝＋25％の範囲に入ります。間違えやすいのは、68％が「標準偏差2つ分」だと取り違えることです。1つ分＝約68％、2つ分＝約95％と対応を固定しましょう。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の158・159・160番</p>
+  </section>
+  <section class="cluster-term" id="tail-risk-kitai-koyo">
+    <h2>正規分布近似の限界と期待効用最大化</h2>
+<p>リターンを正規分布で近似することには限界があります。現実の市場では、正規分布が想定するより極端な下落（テールリスク、分布の裾＝テールで起こる極端な事象）が起こりやすいとされます。大きな損失の確率を過小評価する危険があるため、ストレスシナリオ（厳しい前提での試算）の検討も併せて行われます。</p><p>例えば標準偏差10％の資産では、正規分布なら30％を超える下落は標準偏差3つ分を超えるため、確率は約0.1％程度と見積もられます。しかし実際の市場では、金融危機のような局面でそれ以上の下落が現実に起こっています。モデルの前提を疑う視点が重要です。</p><p>期待効用最大化とは、各シナリオ（起こりうる結果）の効用に発生確率を掛けて合計した期待効用が、最も大きくなる選択肢を選ぶという意思決定の考え方です。単なる期待値（金額の平均）ではなく、リスクへの態度を織り込んで判断できます。</p><p>具体例です。期待値が同じ100万円の「確実な100万円」と「50％で200万円・50％で0円」では、金額の期待値は同じでも、限界効用逓減のもとでは後者の期待効用が小さくなります。だからリスク回避者は前者を選びます。期待効用最大化はポートフォリオ選択の理論的基礎になっています。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の161・162番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：国土交通省「不動産鑑定評価基準」（収益還元法・割引率の考え方）、総務省統計局の統計学習に関する公表資料（正規分布・標準偏差の説明）、金融庁・金融広報中央委員会の金融リテラシーに関する公表資料で照合（2026年12月8日確認）。計算例は学習用の仮定数値で、検算済みです。過去問の問題文・選択肢の転載はありません。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

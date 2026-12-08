@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LTV・DSCR・デットイールドとは｜公式と計算例、キャッシュスイープ／トラップ、ウォーターフォールを解説｜ぱぐおとお勉強</title>
+<meta name="description" content="ローンの安全度を測るLTV（ローン残高÷物件価値）、DSCR（NOI÷年間元利返済額）、デットイールド（NOI÷ローン残高）の公式と計算例、キャッシュスイープとキャッシュトラップの違い、リザーブ口座、ウォーターフォール、優先劣後構造とメザニンローンまで整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/loan-shihyo-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="LTV・DSCR・デットイールドとは｜公式と計算例、キャッシュスイープ／トラップ、ウォーターフォールを解説｜ぱぐおとお勉強">
+<meta property="og:description" content="ローンの安全度を測るLTV（ローン残高÷物件価値）、DSCR（NOI÷年間元利返済額）、デットイールド（NOI÷ローン残高）の公式と計算例、キャッシュスイープとキャッシュトラップの違い、リザーブ口座、ウォーターフォール、優先劣後構造とメザニンローンまで整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/loan-shihyo-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜105 ファイナンスの基礎 論点解説</p>
+    <h1>LTV・DSCR・デットイールドとは｜公式と計算例、キャッシュスイープ／トラップ、ウォーターフォールを解説</h1>
+    <p class="lead">不動産証券化のローンでは、「どれだけ借りているか」と「収入で返せるか」を数字で管理します。代表的な物差しがLTV、DSCR、デットイールドの3つで、現金の配分順序を決めるウォーターフォールと合わせて理解すると全体像が見えてきます。公式はどれも割り算1回なので、計算例で確かめながら進みましょう。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>LTV＝ローン残高÷物件価値×100。高いほど借入依存度が高く、価値下落時の余裕が小さい</li>
+    <li>DSCR＝NOI÷年間元利返済額。1.0倍未満は物件収入だけでは返済を賄えない状態</li>
+    <li>デットイールド＝NOI÷ローン残高×100。金利や返済期間に左右されない物差し</li>
+    <li>スイープは余剰現金を繰上返済へ、トラップは口座に留め置く。どちらも分配を止めて貸し手を守る</li>
+    <li>ウォーターフォールは現金配分の優先順位。不足すれば下位の投資家分配から先に削られる</li>
+    <li>優先劣後構造では劣後部分が先に損失を吸収し、優先部分を守る</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#ltv-keisan">LTVとは：物件価値に対するローン残高の割合</a></li>
+    <li><a href="#dscr-debt-yield">DSCRとデットイールド：収入で返せるかを見る2つの物差し</a></li>
+    <li><a href="#sweep-trap">キャッシュスイープとキャッシュトラップの違い</a></li>
+    <li><a href="#reserve-koza">リザーブ口座（積立口座）と修繕積立</a></li>
+    <li><a href="#waterfall-junjo">ウォーターフォール：現金配分の優先順位</a></li>
+    <li><a href="#tranche-yusen-retsugo">トランシェと優先劣後構造</a></li>
+    <li><a href="#mezzanine-bridge">メザニンローン、ブリッジローン、劣後が優先を守る数値例</a></li>
+  </ol>
+
+  <section class="cluster-term" id="ltv-keisan">
+    <h2>LTVとは：物件価値に対するローン残高の割合</h2>
+<p><a href="/shokenka/am-pm-jitsumu-kaisetsu.html#ltv-covenants">LTV</a>（Loan to Value、ローン・トゥ・バリュー）は、物件価値に対してローン残高がどれだけ大きいかを示す比率です。公式は「ローン残高÷物件価値×100」で表します。例えば1,000万円の車を買うのに600万円借りたら、借入割合は60％です。これと同じ考え方を不動産に当てはめたものがLTVです。</p><p><a href="/shokenka/index-leverage-kaisetsu.html#leverage-reverse-example">計算例</a>です。物件価値20億円、ローン残高12億円のとき、LTVは12億円÷20億円×100＝60％です。残りの40％（8億円）が自己資金のクッション（衝撃を吸収する余裕）になります。物件価値が4割下がって12億円になれば、ローン残高と同額になりクッションはなくなります。</p><p>値が高いほど借入依存度が高く、価値下落時の余裕が小さいことを意味します。国土交通省の用語集でも、LTVは<a href="/shokenka/index-leverage-kaisetsu.html#ltv-dscr-wacc-example">DSCR</a>と並んで借入金返済の安全度を測る尺度とされ、数値が小さいほど元本償還の安全度が高いと説明されています。金融機関が融資する際の担保掛目（担保価値を割り引いて見る割合）の考え方とも関係します。</p><p>間違えやすいのは、分母が「購入価格」ではなく「現在の物件価値（評価額）」だという点です。購入後に価値が下がれば、借り換えていないのにLTVは上がります。試験では、価値変動後のLTVを計算させる形で問われることがあります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の17・18番</p>
+  </section>
+  <section class="cluster-term" id="dscr-debt-yield">
+    <h2>DSCRとデットイールド：収入で返せるかを見る2つの物差し</h2>
+<p>DSCR（Debt Service Coverage Ratio、借入金償還余裕率）は、物件の純収益で元利返済をどれだけ賄えるかを示す倍率です。公式は「NOI（純営業収益、賃料収入から管理費などを引いたもの）÷年間元利返済額」です。家計で言えば、手取り収入がローン返済額の何倍あるかを見る感覚に近い指標です。</p><p>計算例です。NOIが年間6,000万円、年間元利返済額が4,000万円のとき、DSCRは6,000万円÷4,000万円＝1.5倍です。返済額の1.5倍の収益があるので、収入が多少落ちても返済を続けられる余裕があります。逆にDSCRが1.0倍を下回ると、物件の純収益だけでは元利返済額を賄えず、不足分を積立口座や自己資金で補う必要が生じます。貸し手は通常、1.0倍を大きく上回る水準を求めます。</p><p>デットイールド（Debt Yield）は、NOIをローン残高で割った指標で、公式は「NOI÷ローン残高×100」です。例えばNOI5,000万円、ローン残高10億円なら、5,000万円÷10億円×100＝5％です。金利や返済期間に左右されずに、物件収益と借入規模のバランスを見られます。</p><p>3指標の役割分担を整理しましょう。LTVは価値に対する借金の大きさ、DSCRは収入に対する返済の重さ、デットイールドは借入額に対する収益の割合です。DSCRは金利が上がると悪化しますが、デットイールドは金利に影響されません。試験では公式の取り違えが狙われるので、分母が「価値・返済額・残高」のどれかを確実に押さえてください。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の19・20・21・22番</p>
+  </section>
+  <section class="cluster-term" id="sweep-trap">
+    <h2>キャッシュスイープとキャッシュトラップの違い</h2>
+<p>キャッシュスイープとは、余った現金（余剰現金）を<a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">投資家</a>への配分ではなく、ローンの繰上返済（予定より早く返すこと）に回す仕組みです。DSCRが一定水準を下回った場合などに発動することがあります。借入残高を早く減らして、貸し手のリスクを下げる効果があります。「スイープ」は掃き集めるという意味で、現金を返済へ掃き寄せるイメージです。</p><p><a href="/shokenka/am-pm-jitsumu-kaisetsu.html#reserve-cash-trap">キャッシュトラップ</a>とは、条件に抵触したときに、余剰現金を投資家へ配らず、積立口座などに留め置く仕組みです。例えばDSCRが下がったときに現金を捕捉（トラップ）して将来の返済に備えます。条件が回復すれば配分が再開される設計もあります。</p><p>違いは現金の行き先です。スイープは繰上返済に充てて残高自体を減らすのに対し、トラップは口座に留め置いて将来に備えます。どちらも投資家への配分を止めて貸し手を守る仕組みですが、スイープは一度返すと戻らないのに対し、トラップは回復時に解放される場合があります。</p><p>具体例です。年間余剰現金が1,000万円あり、DSCR低下で仕組みが発動した場合、スイープなら1,000万円分ローン残高が減り、トラップなら1,000万円が口座に積み上がります。試験では「残高を減らすか、留め置くか」の区別がそのまま問われます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の23・24・25番</p>
+  </section>
+  <section class="cluster-term" id="reserve-koza">
+    <h2>リザーブ口座（積立口座）と修繕積立</h2>
+<p><a href="/shokenka/am-pm-jitsumu-kaisetsu.html#reserve-cash-trap">リザーブ口座</a>（積立口座）とは、税金、保険料、<a href="/shokenka/lease-genson-kaisetsu.html#tochi-shihonteki">修繕費</a>、将来の返済などに備えて、現金をあらかじめ積み立てておく口座です。大きな支出が来たときに資金不足にならないよう、支出を平準化（ならして均等にすること）する役割があります。マンションの修繕積立金と同じ発想です。貸し手が口座を管理したり、担保を取ったりすることもあります。</p><p>修繕積立のためのリザーブが求められるのは、屋上防水や空調更新などの大規模修繕が、一時期に大きな支出になるためです。毎期少しずつ積み立てて備える必要があります。例えば10年後に5,000万円の修繕が見込まれるなら、毎年500万円ずつ積み立てる計算です。</p><p>積立がないと、修繕を先送りして物件価値が下がったり、修繕費で返済資金が圧迫されたりします。貸し手にとっては、担保物件の価値維持と返済原資の確保の両面で重要です。そのため融資条件として、毎月の積立額や最低残高が定められることがあります。</p><p>間違えやすいのは、リザーブが「自由に使える余剰現金」ではない点です。目的が決まった現金なので、投資家への分配には回せません。ウォーターフォール（現金配分の順序）でも、分配より前に積立が置かれるのが一般的です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の26・27番</p>
+  </section>
+  <section class="cluster-term" id="waterfall-junjo">
+    <h2>ウォーターフォール：現金配分の優先順位</h2>
+<p>ウォーターフォール（資金配分の優先順位）とは、物件から入った現金を、あらかじめ決めた順番で各支払いに配分する仕組みです。水が上から順に流れ落ちる様子に例えられます。優先順位の高い支払いが済まないと、次の順位にはお金が回りません。家計で「家賃とローンを先に払い、残りで趣味に使う」のと同じ考え方です。</p><p>典型的な順序は、税金や管理費などの物件費用、次にローンの利息、元本返済、リザーブ積立、そして最後に投資家への配分です。現金が不足すれば、下位の投資家配分から先に削られます。貸し手への返済が投資家配分より前にあることで、貸し手の回収が守られます。</p><p>具体例です。ある月の入金が1,000万円で、物件費用200万円、利息150万円、元本返済300万円、積立100万円なら、残り250万円が投資家配分になります。入金が700万円に減れば、費用・利息・返済・積立で750万円必要なので、投資家配分はゼロになり、さらに不足分への対応が問題になります。</p><p>試験では順序の並べ替えが問われます。「投資家配分は最後」「物件費用と返済が先」という骨格を押さえれば判断できます。キャッシュトラップやスイープは、この流れの途中で分配を止める仕掛けだと位置付けると整理しやすくなります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の28・29番</p>
+  </section>
+  <section class="cluster-term" id="tranche-yusen-retsugo">
+    <h2>トランシェと優先劣後構造</h2>
+<p>トランシェとは、証券やローンをリスクとリターン（見返り）の異なる複数の層（クラス）に分けた、一つひとつの層のことです。フランス語で「切り分けた一切れ」という意味です。優先トランシェは低リスク・低利回り、劣後トランシェは高リスク・高利回りになりやすい構造です。ケーキを層に分けて、上の層から安全に配るイメージです。</p><p>優先劣後構造とは、損失が出たときに劣後部分が先に損失を吸収し、優先部分が守られる仕組みです。例えば全体100のうち劣後が20あれば、20までの損失は劣後が負い、優先80は無傷で済みます。優先部分の信用力（<a href="/shokenka/jreit-shikin-chotatsu-kaisetsu.html#refinance-rating-swap-nav">格付け</a>など）を高めるための設計で、<a href="/shokenka/shokenka-shikumi-kaisetsu.html#shokenka-toha">証券化</a>商品の基本構造です。</p><p>見返りの順序は損失の順序と逆になります。現金の配分では優先部分が先に受け取り、劣後部分は残りを受け取ります。その代わり劣後部分は高い利回りが期待できます。「先に損をする代わりに、うまくいけば多くもらえる」のが劣後部分の性格です。</p><p>間違えやすいのは、優先部分が絶対に安全なわけではない点です。損失が劣後部分の厚みを超えれば、優先部分にも影響が及びます。劣後の厚みが何％あるかが、優先部分の安全度を測る目安になります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の30・31番</p>
+  </section>
+  <section class="cluster-term" id="mezzanine-bridge">
+    <h2>メザニンローン、ブリッジローン、劣後が優先を守る数値例</h2>
+<p>メザニンローンとは、優先ローン（シニアローン）と自己資金（エクイティ）の中間に位置する劣後ローンです。「メザニン」は中二階という意味です。優先ローンより返済順位が低くリスクが高いため、金利も高くなります。自己資金を抑えながら調達額を増やしたいときに使われます。例えば物件価格100のうち、優先ローン60、メザニン20、自己資金20という組み立てがあります。</p><p>ブリッジローンとは、本格的な長期資金調達までの「つなぎ」として使う短期のローンです。例えば物件取得を先行させ、後から証券化や長期ローンで返済する前提で借ります。橋（ブリッジ）を架けて渡るイメージです。期間が短い分、<a href="/shokenka/jreit-shikin-chotatsu-kaisetsu.html#refinance-rating-swap-nav">借換え</a>ができなかった場合のリスクに注意が必要です。</p><p>劣後部分が優先部分を守る仕組みを数値で確認します。資産100億円のうち優先部分80億円、劣後部分20億円とします。資産価値が15億円下がって85億円になっても、損失15億円は劣後部分が吸収するので、優先部分80億円は全額保たれます。劣後部分は20億円から5億円に減ります。</p><p>損失が20億円を超えて初めて、優先部分にも影響が及びます。例えば価値が25億円下がって75億円になれば、劣後20億円では足りず、優先部分も80億円から75億円へ5億円の損失を受けます。試験ではこの「劣後の厚みまでが守りの範囲」という計算がそのまま問われます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の32・33・34番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：国土交通省「不動産証券化に係る用語集」（LTV、DSCRの定義）。投資法人の有価証券報告書・決算説明資料における財務指標・借入条件の開示例。2026年12月8日確認。計算例は学習用の仮定数値です。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

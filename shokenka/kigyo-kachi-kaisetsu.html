@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企業価値と株主価値とは｜関係式・時価総額・EV・純負債の違いを解説｜ぱぐおとお勉強</title>
+<meta name="description" content="企業価値は会社全体の値打ち、株主価値は借入を差し引いた株主の取り分です。関係式、時価総額、EV（エンタープライズバリュー）、純負債、含み益不動産との関係を、身近な数字例で整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/kigyo-kachi-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="企業価値と株主価値とは｜関係式・時価総額・EV・純負債の違いを解説｜ぱぐおとお勉強">
+<meta property="og:description" content="企業価値は会社全体の値打ち、株主価値は借入を差し引いた株主の取り分です。関係式、時価総額、EV（エンタープライズバリュー）、純負債、含み益不動産との関係を、身近な数字例で整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/kigyo-kachi-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜101 企業と不動産 論点解説</p>
+    <h1>企業価値と株主価値とは｜関係式・時価総額・EV・純負債の違いを解説</h1>
+    <p class="lead">会社を丸ごと買うときの値段と、株主の持ち分だけの値段は違います。まずこの区別をつかむと、後の資本コストやDCF評価が一本の線でつながります。住宅ローン付きの家をイメージすると分かりやすくなります。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>企業価値＝株主価値＋負債価値。株主価値は企業価値から純負債を引いて求める</li>
+    <li>時価総額＝株価×発行済株式数で、市場が付けた株主価値の目安</li>
+    <li>企業価値の源泉は将来のキャッシュフロー（現金の流れ）で、帳簿の資産額ではない</li>
+    <li>会計利益は過去の成果、企業価値は将来の見通し。混同しない</li>
+    <li>含み益のある不動産は企業価値を押し上げるが、現金化して初めて実現する</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#kigyo-kachi-kabunushi-kachi">企業価値と株主価値の違いと関係式</a></li>
+    <li><a href="#jika-sogaku">時価総額と企業価値の源泉</a></li>
+    <li><a href="#kabunushi-kachi-max">株主価値の最大化という考え方</a></li>
+    <li><a href="#jun-fusai">純負債（ネットデット）と含み益不動産</a></li>
+  </ol>
+
+  <section class="cluster-term" id="kigyo-kachi-kabunushi-kachi">
+    <h2>企業価値と株主価値の違いと関係式</h2>
+<p>企業価値とは、会社全体の経済的な値打ちのことです。将来生み出す<a href="/shokenka/shokenka-shikumi-kaisetsu.html#waterfall-yusen-retto">キャッシュフロー</a>、つまり事業から入ってくる現金の流れを、今の価値に直して合計したものと捉えるのが基本です。株主の分だけでなく、銀行などお金を貸した人（債権者）の分も含みます。</p><p>株主価値（株式価値）は、その企業価値から借入金などの負債の価値を差し引いた、株主に帰属する取り分です。関係式は「企業価値＝株主価値＋負債価値」で、逆に「株主価値＝企業価値−負債価値」となります。</p><p>住宅で考えると、5,000万円の家に3,000万円のローンが残っていれば、持ち主の実質的な取り分は2,000万円です。家の値段全体が企業価値、ローンを引いた2,000万円が株主価値に当たります。借入が多い会社は、企業価値が同じでも株主価値は小さくなります。</p><p>試験では、DCF評価でまず企業価値を求め、そこから純負債を引いて株主価値を出す流れが問われます。どちらを求めている数値なのかを取り違えないことが大切です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の1・2・3番</p>
+  </section>
+  <section class="cluster-term" id="jika-sogaku">
+    <h2>時価総額と企業価値の源泉</h2>
+<p><a href="/shokenka/jreit-shihyo-kaisetsu.html#jika-sogaku-ffo-bairitsu">時価総額</a>は「株価×発行済株式数」で計算する、株式市場が付けた株主価値<a href="/shokenka/shokenka-kaikei-kaisetsu.html#risk-ratio-5percent">の目安</a>です。例えば株価1,000円で株式が1億株あれば、時価総額は1,000億円になります。ただし市場の評価であり、理論上の株主価値と必ず一致するわけではありません。</p><p>企業価値の源泉は、将来のキャッシュフローを生む力です。中心は本業の収益力と成長性で、保有する不動産も賃料収入や売却益として現金に寄与すれば価値の源泉になります。帳簿に載った資産の金額そのものが価値ではない点に注意してください。</p><p>会計上の利益と企業価値も別物です。利益は過去の一定期間の成果を会計ルールで測ったもので、企業価値は将来の現金に基づく見通しです。減価償却のように現金の支出を伴わない費用は利益を減らしますが、キャッシュフローは減らしません。</p><p>間違えやすいのは「黒字だから企業価値が高い」「資産が多いから価値が高い」と短絡することです。将来どれだけ現金を生むかで見るのが、この科目全体の基本姿勢です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の4・5・6番</p>
+  </section>
+  <section class="cluster-term" id="kabunushi-kachi-max">
+    <h2>株主価値の最大化という考え方</h2>
+<p>株主価値の最大化とは、経営の目的を長期的に株主へ帰属する価値を高めることに置く考え方です。短期的に株価をつり上げることではなく、持続的にキャッシュフローを生み続けることが前提になります。</p><p>従業員や顧客、地域社会への配慮とどう両立させるかも、併せて議論される論点です。目先の配当や株価だけを追うと、将来の現金創出力を傷つけてかえって株主価値を下げることがあります。</p><p>EV（エンタープライズバリュー）は企業価値のことですが、実務では「時価総額＋有利子負債−現金等」で近似されることが多くあります。例えば時価総額1,000億円、借入300億円、現金100億円ならEVは1,200億円です。</p><p>EVは、買収者が会社全体を引き継ぐ場合に必要な対価のイメージです。現金が多い会社は、その分だけ実質の負担が軽くなります。時価総額だけでは会社の値段全体は分からない、という点がポイントです。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の7・8番</p>
+  </section>
+  <section class="cluster-term" id="jun-fusai">
+    <h2>純負債（ネットデット）と含み益不動産</h2>
+<p>純負債（ネットデット）は、有利子負債から現金・預金などを差し引いた正味の負債額です。借入300億円で現金100億円なら純負債は200億円で、企業価値1,200億円から引くと株主価値1,000億円となり、時価総額と一致します。</p><p>現金が負債を上回る状態はネットキャッシュと呼ばれます。この場合、株主価値は企業価値より大きくなります。差し引くのは借入の総額ではなく純負債である点を押さえてください。</p><p>帳簿価額より時価が高い不動産には<a href="/shokenka/jreit-shihyo-kaisetsu.html#dpu-90percent-fukumieki">含み益</a>があり、その分だけ企業価値を押し上げる要素になります。ただし売却や活用で現金化して初めて実現する価値で、保有コストや税金も差し引いて考える必要があります。</p><p>市場が含み益を株価にどれだけ織り込むかは企業ごとに異なります。不動産を多く持つ企業では、含み益の開示が企業価値評価の重要な材料になります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>の9・10番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/101-106.html">101・106 企業と不動産／倫理 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：不動産証券化協会（ARES）公表資料、企業価値評価に関する一般的な考え方。計算例は学習用の仮定数値で、検算済みです。2026年12月8日確認。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

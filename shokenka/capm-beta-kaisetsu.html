@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPM・ベータ・アルファとは｜公式と計算例、証券市場線（SML）の読み方を解説｜ぱぐおとお勉強</title>
+<meta name="description" content="CAPMは、資産の期待リターンが市場全体の動きへの感応度（ベータ）で決まるというモデルです。公式と計算例、ベータの意味と求め方、証券市場線と資本市場線の違い、アルファ、前提と限界、REIT評価への使い方を整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/capm-beta-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="CAPM・ベータ・アルファとは｜公式と計算例、証券市場線（SML）の読み方を解説｜ぱぐおとお勉強">
+<meta property="og:description" content="CAPMは、資産の期待リターンが市場全体の動きへの感応度（ベータ）で決まるというモデルです。公式と計算例、ベータの意味と求め方、証券市場線と資本市場線の違い、アルファ、前提と限界、REIT評価への使い方を整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/capm-beta-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜105 ファイナンスの基礎 論点解説</p>
+    <h1>CAPM・ベータ・アルファとは｜公式と計算例、証券市場線（SML）の読み方を解説</h1>
+    <p class="lead">CAPM（資本資産価格モデル）は、「その資産は、市場全体が動いたときにどれだけ大きく動くか」で、求められるリターンを決める考え方です。分散で消せるリスクには見返りが付かず、市場連動のリスクにだけ見返りが付く、という前ページの結論を式にしたものだと捉えてください。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>CAPMの式は「無リスク利子率＋ベータ×（市場の期待リターン−無リスク利子率）」</li>
+    <li>ベータは市場連動の感応度で、市場全体は1。1より大きいと市場より大きく動く</li>
+    <li>証券市場線（SML）は横軸ベータ、資本市場線（CML）は横軸標準偏差で対象も違う</li>
+    <li>アルファはCAPMで説明できる分を超えた成果で、短期では偶然も混じる</li>
+    <li>前提は単純化が多いため、結果は目安として他の指標と併用する</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#capm-koshiki">CAPMの公式と計算例</a></li>
+    <li><a href="#beta-toha">ベータ（β）とは：市場への感応度と求め方</a></li>
+    <li><a href="#sml-cml">証券市場線（SML）と資本市場線（CML）の違い</a></li>
+    <li><a href="#alpha-toha">アルファ（α）とは：CAPMを超えた成果</a></li>
+    <li><a href="#capm-zentei-genkai">市場ポートフォリオとCAPMの前提・限界</a></li>
+    <li><a href="#capm-reit-beta-hyojun">CAPMの不動産・REIT評価への使い方とベータ・標準偏差の違い</a></li>
+  </ol>
+
+  <section class="cluster-term" id="capm-koshiki">
+    <h2>CAPMの公式と計算例</h2>
+<p>CAPMでは、資産の期待リターンは「無リスク利子率＋ベータ×（市場全体の期待リターン−無リスク利子率）」で表されます。無リスク利子率とは、国債のようにほぼ確実に得られる利回りのことです。かっこの中は「市場全体が無リスク資産を上回る分」で、市場<a href="/shokenka/haito-waribiki-kaisetsu.html#risk-kaihi-kakujitsusei">リスクプレミアム</a>と呼ばれます。</p><p><a href="/shokenka/index-leverage-kaisetsu.html#leverage-reverse-example">計算例</a>を見ます。無リスク利子率2％、市場全体の期待リターン8％、ベータ1.2なら、期待リターンは2％＋1.2×（8％−2％）＝2％＋7.2％＝9.2％です。ベータが1より大きい分、市場平均8％より高いリターンが要求されます。</p><p>読み方としては、まず土台として無リスク利子率2％が保証され、市場リスクを負う見返り6％分を、感応度1.2倍で受け取る、という構造です。ベータが0なら期待リターンは無リスク利子率と等しくなり、ベータが1なら市場全体と同じになります。</p><p>間違えやすいのは、市場リスクプレミアムを「市場の期待リターンそのもの」と取り違えることです。必ず無リスク利子率を引いた「上回る分」にベータを掛けてください。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の99・100番</p>
+  </section>
+  <section class="cluster-term" id="beta-toha">
+    <h2>ベータ（β）とは：市場への感応度と求め方</h2>
+<p>ベータ（β）とは、市場全体が動いたときに、その資産がどれだけ大きく動くかを示す感応度です。市場全体のベータは1と定義されます。ベータは、分散しても消えないシステマティックリスクの大きさを表します。</p><p>ベータが1より大きい資産は市場より大きく動き、1より小さい資産は市場より穏やかに動く傾向があります。例えばベータ1.5なら、市場が10％上がると15％程度上がる計算です。ベータが負の資産は市場と逆方向に動く傾向があり、金のような資産が例に挙げられることがあります。</p><p>ベータは「その資産と市場リターンの共分散÷市場リターンの分散」で求めます。実務では過去の値動きデータから回帰分析（散らばった点に最も合う直線を引く方法）で推定するのが一般的です。</p><p>注意点は、推定期間や使う指数（TOPIXなど）の選び方でベータの値が変わることです。ベータは物理定数のような不変の値ではなく、過去データからの推定値だという前提で扱ってください。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の101・102・103番</p>
+  </section>
+  <section class="cluster-term" id="sml-cml">
+    <h2>証券市場線（SML）と資本市場線（CML）の違い</h2>
+<p>証券市場線（SML）とは、横軸にベータ、縦軸に期待リターンを取り、CAPMの関係を直線で描いたものです。直線上の点が、ベータに見合う適正な期待リターンを示します。ある資産が直線より上にあれば、リスクに見合う以上に儲かる見込みで割安、下にあれば割高と判断されます。</p><p>資本市場線（CML）は、横軸に標準偏差（全体のリスク）を取り、効率的ポートフォリオだけを対象とします。一方SMLは横軸にベータを取り、個別資産も対象にします。リスクの測り方と対象範囲が違う点が要点です。</p><p>覚え方として、CMLは「効率的な組み合わせ専用の線」、SMLは「個別資産も含めた全資産の物差し」と整理してください。前ページの<a href="/shokenka/portfolio-riron-kaisetsu.html#saiteki-bunri-cal">資本配分線</a>（CAL）のうち、最適なリスク資産ポートフォリオを使ったものがCMLに当たります。</p><p>試験では横軸の取り違えが狙われます。「標準偏差ならCML、ベータならSML」と即答できるようにしておくのが安全です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の104・105番</p>
+  </section>
+  <section class="cluster-term" id="alpha-toha">
+    <h2>アルファ（α）とは：CAPMを超えた成果</h2>
+<p>アルファ（α）とは、CAPMで説明できる期待リターンを上回った（または下回った）超過分のことです。運用者の銘柄選択などの実力による付加価値とみなされることがあります。正のアルファは、ベータに見合う水準を超える成果を意味します。</p><p>計算例では、CAPMによる期待リターンが9.2％で、実際のリターンが11.2％だったとします。アルファは11.2％−9.2％＝＋2.0％です。単にリターンが高いだけでなく、負った市場リスクに見合う分を差し引いて残った分がアルファです。</p><p>ただし短期の結果には偶然の要素も大きく含まれます。1年だけアルファがプラスでも、実力とは限りません。長期で、しかも統計的に意味のある大きさかどうかを見て判断する必要があります。</p><p>間違えやすいのは、アルファと単なる超過リターン（市場平均との差）の混同です。ベータが1でない資産では、市場平均との差とアルファは一致しません。必ずCAPMの期待値を基準にしてください。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の106・107番</p>
+  </section>
+  <section class="cluster-term" id="capm-zentei-genkai">
+    <h2>市場ポートフォリオとCAPMの前提・限界</h2>
+<p>市場ポートフォリオとは、市場に存在する全てのリスク資産を<a href="/shokenka/jreit-shihyo-kaisetsu.html#jika-sogaku-ffo-bairitsu">時価総額</a>の比率で保有するポートフォリオのことです。株式だけでなく債券や不動産なども含む理論上の概念で、CAPMの中心にあります。実務ではTOPIXなどの株価指数で代用されることが多くなります。</p><p>CAPMの主な前提には、<a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">投資家</a>がリスクとリターンだけで判断すること、税金や取引コストがないこと、全員が同じ情報と予測を持つことなどがあります。現実とは異なる単純化が多いため、計算結果は目安として使うのが一般的です。</p><p>限界として、ベータだけでは説明できないリターンの差が現実には存在します。例えば小型株や割安株が平均的に高いリターンを示す傾向などが知られています。またベータ自体も推定方法で変動し、市場ポートフォリオを正確に観測できません。</p><p>そのため実務では、CAPMを複数のモデルや指標と併用します。試験では「前提は現実的でないが、リスクとリターンの関係を整理する物差しとして有用」という位置づけを押さえてください。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の108・109・110番</p>
+  </section>
+  <section class="cluster-term" id="capm-reit-beta-hyojun">
+    <h2>CAPMの不動産・REIT評価への使い方とベータ・標準偏差の違い</h2>
+<p>CAPMは不動産・REITの評価では、投資家の要求収益率（<a href="/shokenka/shueki-kangen-kaisetsu.html#dcf-discount-pv">割引率</a>＝将来の現金を<a href="/shokenka/shueki-kangen-kaisetsu.html#dcf-discount-pv">現在価値</a>に直すときの率）を推定する道具として使われます。例えばREITのベータから<a href="/shokenka/shihon-cost-kaisetsu.html#shihon-cost-toha">株主<a href="/shokenka/index-leverage-kaisetsu.html#capital-cost-tax-capm">資本コスト</a></a>（株主が求める見返り）を求め、WACC（負債と株主資本を混ぜた平均の資金コスト）の計算に組み込みます。</p><p>ただし不動産固有のリスク、例えば特定物件の空室や地域の需給は、市場連動のベータには表れにくい点に注意が必要です。ベータだけで不動産のリスク全体を測ったつもりにならないことが大切です。</p><p>ベータと標準偏差の違いを整理します。標準偏差は資産全体の値動きの大きさ（総リスク）を表し、ベータは市場との連動部分（システマティックリスク）だけを表します。標準偏差が大きくても市場と連動しなければベータは小さくなります。</p><p>例えば値動きは荒いが市場とは無関係に動く資産は、標準偏差は大きくてもベータは0に近くなります。分散投資で消せる部分は標準偏差には含まれますが、ベータには含まれない、という対比が試験の要点です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の111・112番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：日本証券業協会・東京証券取引所の投資教育資料（CAPM、ベータの考え方）。計算例は学習用の仮定数値で、検算済みです。2026年12月8日確認。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

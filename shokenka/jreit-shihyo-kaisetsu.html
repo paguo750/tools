@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J-REITの指標とは｜NAV・FFO・分配金利回り・インプライドキャップレートを解説｜ぱぐおとお勉強</title>
+<meta name="description" content="NAVとNAV倍率、FFO・AFFO、分配金利回り、インプライドキャップレート、1口当たり分配金、含み益、時価総額、FFO倍率の意味と計算例を、身近な数字で初学者向けに整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/jreit-shihyo-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="J-REITの指標とは｜NAV・FFO・分配金利回り・インプライドキャップレートを解説｜ぱぐおとお勉強">
+<meta property="og:description" content="NAVとNAV倍率、FFO・AFFO、分配金利回り、インプライドキャップレート、1口当たり分配金、含み益、時価総額、FFO倍率の意味と計算例を、身近な数字で初学者向けに整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/jreit-shihyo-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜105 ファイナンスの基礎 論点解説</p>
+    <h1>J-REITの指標とは｜NAV・FFO・分配金利回り・インプライドキャップレートを解説</h1>
+    <p class="lead">J-REITの指標は、資産価値・収益力・分配の3つを測る物差しです。NAVは資産、FFOは稼ぐ力、分配金利回りは投資額に対する収入を見ます。計算例つきで順に確認します。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>NAV＝物件時価−負債。NAV倍率＝価格÷1口当たりNAVで、1倍が境目</li>
+    <li>FFO＝純利益＋減価償却費など。AFFOは維持支出まで差し引いた実態に近い値</li>
+    <li>分配金利回り＝年間分配金÷価格。価格が下がれば利回りは上がる</li>
+    <li>インプライドキャップレートは市場価格から逆算した物件利回り</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#nav">NAVとNAV倍率：資産価値の物差し</a></li>
+    <li><a href="#ffo-affo">FFO・AFFOと分配金利回り：稼ぐ力の物差し</a></li>
+    <li><a href="#implied-cap">インプライドキャップレートとNOI利回り</a></li>
+    <li><a href="#dpu-90percent-fukumieki">1口当たり分配金・90％超分配・含み益</a></li>
+    <li><a href="#jika-sogaku-ffo-bairitsu">時価総額・価格乖離の理由・FFO倍率</a></li>
+  </ol>
+
+  <section class="cluster-term" id="nav">
+    <h2>NAVとNAV倍率：資産価値の物差し</h2>
+<p><a href="/shokenka/jreit-seido-kaisetsu.html#nav-shibo-reit-fund">NAV</a>は保有物件を時価評価したうえでの純資産価値です。物件の鑑定評価額などから負債を差し引いて求めます。<a href="/shokenka/shokenka-ruikei-kaisetsu.html#equity-debt">投資口</a>の本来の資産価値を測る物差しとして使われます。</p><p><a href="/shokenka/index-leverage-kaisetsu.html#leverage-reverse-example">計算例</a>で確認します。物件時価1,200億円、負債500億円、発行済投資口数70万口なら、NAVは1,200億円−500億円＝700億円、1口当たりNAVは700億円÷70万口＝10万円です。この10万円と市場価格を比べます。</p><p>NAV倍率（P／NAV）は投資口価格を1口当たりNAVで割った倍率です。価格12万円・1口当たりNAV10万円なら1.2倍で、1倍超は資産価値より高く買われている状態（プレミアム）、1倍未満は割安な状態（ディスカウント）と表現されます。</p><p>間違えやすいのはNAV倍率1倍未満＝必ず買い、ではないことです。将来の収益見通しや金利環境も価格に反映されるため、理由をあわせて見る必要があります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の65・66・67番</p>
+  </section>
+  <section class="cluster-term" id="ffo-affo">
+    <h2>FFO・AFFOと分配金利回り：稼ぐ力の物差し</h2>
+<p>FFOは不動産事業の実質的な収益力を示す指標で、当期純利益に減価償却費などを加え戻して求めます。物件売却損益などの一時的要因を除く調整も行われます。AFFOはFFOから物件維持に必要な資本的支出などを差し引いた、より実態に近い<a href="/shokenka/shokenka-shikumi-kaisetsu.html#waterfall-yusen-retto">キャッシュフロー</a>指標です。定義はREITごとに多少異なるため、比較時は中身の確認が必要です。</p><p>減価償却費を加え戻すのは、現金支出を伴わない費用であり、実際のキャッシュフローより利益を小さく見せてしまうためです。不動産は価値が一方向に減り続けるとは限らない点も理由の一つです。</p><p>分配金利回りの公式は「年間分配金÷投資口価格×100」です。年間分配金4,000円・価格10万円なら4％です。価格が8万円に下がれば、分配金が同じでも利回りは5％に上がります。</p><p>例えば純利益10億円・減価償却費8億円ならFFOはおおむね18億円です。ここから維持修繕などの資本的支出3億円を引いた15億円がAFFOのイメージで、分配の持続可能性を見る材料になります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の68・69・70・71番</p>
+  </section>
+  <section class="cluster-term" id="implied-cap">
+    <h2>インプライドキャップレートとNOI利回り</h2>
+<p>インプライドキャップレートは、投資口価格から逆算される保有物件全体に対する利回りです。時価総額に負債を加えた企業価値に対して、物件のNOI（純営業収益＝家賃収入から運営経費を引いたもの）が何％かを示します。市場がそのREITの物件をどの利回りで評価しているかが分かります。</p><p>計算例です。時価総額700億円、有利子負債500億円、NOI合計48億円なら企業価値は1,200億円、インプライドキャップレートは48億円÷1,200億円×100＝4％です。検算すると1,200億円×4％＝48億円で一致します。</p><p>NOI利回りは物件の取得価格や鑑定評価額に対するNOIの割合で、物件側の評価です。インプライドキャップレートは市場側の評価を表します。両者の差は市場の期待や割安・割高感を示します。</p><p>例えば鑑定評価額1,200億円・NOI48億円ならNOI利回りも4％です。市場価格が下がって企業価値が1,000億円になれば、インプライドは4.8％に上がり、市場がより高い利回りを要求していることが読み取れます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の72・73・74番</p>
+  </section>
+  <section class="cluster-term" id="dpu-90percent-fukumieki">
+    <h2>1口当たり分配金・90％超分配・含み益</h2>
+<p>1口当たり分配金（DPU）は投資口1口に対して支払われる分配金の額で、分配金総額を発行済投資口数で割って求めます。<a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">投資家</a>にとっての実質的な収入であり、増資の評価でも中心になる数値です。</p><p><a href="/shokenka/shokenka-ruikei-kaisetsu.html#jreit-shibo">J-REIT</a>が利益のほとんどを分配するのは、税制上、配当可能利益の90％超を分配するなどの要件を満たすと支払分配金が損金に算入され、法人税負担がほぼなくなるためです。そのため利益の大部分が投資家へ分配され、内部留保が少ない分、成長資金は外部調達に頼ります。</p><p>含み益は保有物件の時価（鑑定評価額）が帳簿価格を上回る差額です。売却しなければ利益として確定しませんが、NAVの押し上げ要因になります。</p><p>例えば帳簿価格800億円の物件の鑑定評価額が1,000億円なら含み益は200億円です。分配金総額28億円・70万口ならDPUは4,000円で、利回り計算の分子になります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の75・76・77番</p>
+  </section>
+  <section class="cluster-term" id="jika-sogaku-ffo-bairitsu">
+    <h2>時価総額・価格乖離の理由・FFO倍率</h2>
+<p>時価総額は市場がそのREITの自己資本全体をいくらと評価しているかを示す金額で、「投資口価格×発行済投資口数」で求めます。価格10万円・70万口なら700億円です。</p><p>投資口価格がNAVから乖離する理由は、将来の成長期待、金利環境、運用会社の評価、流動性、市場全体の需給などが価格に反映されるためです。NAVは現時点の資産価値であり、将来の収益見通しを含みません。そのため価格がNAVを上回ることも下回ることもあります。</p><p>FFO倍率は投資口価格を1口当たりFFOで割った倍率で、株価収益率（PER）に似た指標です。価格10万円・1口当たりFFO5,000円なら20倍です。倍率が低いほど、収益に対して価格が割安と判断されやすくなります。</p><p>例えば同じ価格10万円でも、1口当たりFFOが4,000円なら25倍、5,000円なら20倍です。NAV倍率が資産面、FFO倍率が収益面の物差しとして使い分けられます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の78・79・80番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：日本取引所グループ公表のJ-REIT関連資料、各投資法人の決算説明資料における指標定義の一般的整理（2026年12月8日確認）。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

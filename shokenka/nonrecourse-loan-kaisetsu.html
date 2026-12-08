@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ノンリコースローンとは｜リコースとの違い、SPV・倒産隔離、バルーン返済と融資額の決まり方を解説｜ぱぐおとお勉強</title>
+<meta name="description" content="ノンリコースローンは、返済の原資を担保不動産の賃料収入と売却代金に限る融資です。リコースローンとの違い、SPVと倒産隔離、担保の範囲、バルーン返済と借換えリスク、コベナンツ、LTVとDSCRによる融資額の決まり方を、身近な数字の例で整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/nonrecourse-loan-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="ノンリコースローンとは｜リコースとの違い、SPV・倒産隔離、バルーン返済と融資額の決まり方を解説｜ぱぐおとお勉強">
+<meta property="og:description" content="ノンリコースローンは、返済の原資を担保不動産の賃料収入と売却代金に限る融資です。リコースローンとの違い、SPVと倒産隔離、担保の範囲、バルーン返済と借換えリスク、コベナンツ、LTVとDSCRによる融資額の決まり方を、身近な数字の例で整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/nonrecourse-loan-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜105 ファイナンスの基礎 論点解説</p>
+    <h1>ノンリコースローンとは｜リコースとの違い、SPV・倒産隔離、バルーン返済と融資額の決まり方を解説</h1>
+    <p class="lead">ノンリコースローンは、不動産証券化でよく使われる「物件そのものの稼ぐ力を当てにして貸す」融資です。借りた会社全体の財産ではなく、対象の建物から入る家賃と、その建物を売ったお金だけを返済の元手にします。まず言葉の意味から、仕組みと注意点まで順に追います。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>ノンリコース＝貸し手が請求できる範囲が担保物件まわりに限られる。リコースは借り手の他の財産にも請求できる</li>
+    <li>返済原資は物件の賃料収入と売却代金。だから貸し手は物件の収益力と価値を厳しく審査する</li>
+    <li>SPV（特別目的事業体）で物件を切り離し、スポンサーが倒れても物件が巻き込まれない倒産隔離を図る</li>
+    <li>満期に元本を一括返済するバルーン返済が多く、借換えできないリスク（リファイナンスリスク）が重要</li>
+    <li>融資額はLTV（評価額に対する割合）とDSCR（収入で返済を賄えるか）の両方で決まり、厳しい方に抑えられる</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#nonrecourse-toha">ノンリコースローンとは：返済の元手は物件の家賃と売却代金</a></li>
+    <li><a href="#spv-structured-finance">SPV・ストラクチャードファイナンス・倒産隔離</a></li>
+    <li><a href="#tanpo-balloon-refinance">担保の範囲、バルーン返済、リファイナンスリスク</a></li>
+    <li><a href="#default-kinri-riyuu">デフォルト時の回収、金利が高い理由、借り手のメリット</a></li>
+    <li><a href="#covenants-kigen-rieki">コベナンツと期限の利益喪失</a></li>
+    <li><a href="#yuushi-gaku-ltv">融資額の決まり方：LTVとDSCRの両面、計算例</a></li>
+  </ol>
+
+  <section class="cluster-term" id="nonrecourse-toha">
+    <h2>ノンリコースローンとは：返済の元手は物件の家賃と売却代金</h2>
+<p><a href="/shokenka/shokenka-shikumi-kaisetsu.html#offbalance-nonrecourse">ノンリコース</a>ローンとは、返済の原資（返済に充てるお金の出どころ）を、担保にした不動産の賃料収入と売却代金に限定する融資のことです。「リコース（recourse）」は「請求・遡及」という意味で、ノンリコースは「それ以上は請求しない」という約束を指します。例えば家賃収入のあるビルを買うために10億円借りても、返済できなくなったときに貸し手が請求できるのは原則としてそのビルまわりだけです。</p><p>対になるのがリコースローンで、こちらは返済できなければ借り手の他の財産（預金や他の不動産など）にも請求できます。住宅ローンや通常の企業融資は原則リコース型です。ノンリコースでは借り手の損失の上限が見えやすい一方、貸し手は回収できる範囲が狭い分、リスクを多く負います。この「誰がどこまで損失を負うか」の線引きが試験の核心です。</p><p>「返済原資は物件の<a href="/shokenka/shokenka-shikumi-kaisetsu.html#waterfall-yusen-retto">キャッシュフロー</a>」とは、毎期の返済を、賃料収入から管理費・税金・保険料などを差し引いた現金で賄うという意味です。借り手企業の本業の利益ではなく、物件単体の稼ぐ力が返済能力を決めます。例えば年間賃料1億円、管理費など2,000万円なら、返済に回せる現金はおおむね8,000万円が目安になります。</p><p>間違えやすいのは「借り手が一切責任を負わない」わけではない点です。担保物件や賃料は取られますし、契約違反など一定の場合に責任が広がる条項（いわゆるカーブアウト）が付くこともあります。空室が増えて収入が落ちれば、そのまま返済余力の低下につながるため、貸し手はテナントの質や賃料水準を細かく審査します。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の1・2・3番</p>
+  </section>
+  <section class="cluster-term" id="spv-structured-finance">
+    <h2>SPV・ストラクチャードファイナンス・倒産隔離</h2>
+<p>SPV（Special Purpose Vehicle、特別目的事業体）とは、特定の物件を保有するなど、限られた目的のためだけに作られる会社のことです。不動産<a href="/shokenka/shokenka-shikumi-kaisetsu.html#shokenka-toha">証券化</a>では、物件を通常の事業会社から切り離してSPVに持たせることで、その物件だけの収支で<a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">投資家</a>や貸し手が判断できるようにします。余計な事業をしていないので、リスクの所在がはっきりします。</p><p>ストラクチャード<a href="/shokenka/lease-genson-kaisetsu.html#finance-operating-lease">ファイナンス</a>とは、資産のキャッシュフロー（現金の流れ）を切り分け、優先劣後（損失を負う順番の取り決め）や担保設定などの仕組み（ストラクチャー）でリスクを配分する資金調達の総称です。不動産証券化やノンリコースローンはその代表例で、借り手の信用力だけでなく、仕組み全体の設計が重要になります。</p><p>倒産隔離とは、物件を出した側（<a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">オリジネーター</a>）や<a href="/shokenka/spc-tosan-kakuri-kaisetsu.html#toujou-jinbutsu">スポンサー</a>（事業の推進者）が倒産しても、SPVが保有する物件や現金の流れがその倒産手続きに巻き込まれないようにする仕組みです。資産の譲渡を適正に行う、SPVの目的を限定する、独立した取締役を置く、といった工夫で図られます。</p><p>例えばスポンサー企業が経営破綻しても、SPVのビルは別会社の財産なので、原則としてスポンサーの債権者に差し押さえられません。投資家や貸し手が「物件の価値だけを見て判断できる」前提になるのが倒産隔離です。試験では、SPVの目的限定・<a href="/shokenka/shokenka-shikumi-kaisetsu.html#tosan-kakuri-true-sale">真正譲渡</a>（本当に売ったと認められる譲渡）・独立性の確保とセットで問われます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の4・5・6番</p>
+  </section>
+  <section class="cluster-term" id="tanpo-balloon-refinance">
+    <h2>担保の範囲、バルーン返済、リファイナンスリスク</h2>
+<p>ノンリコースローンでは、担保不動産への<a href="/shokenka/tosan-tanpo-kaisetsu.html#betsujo-teito">抵当権</a>（返済できないときに不動産を売って回収できる権利）に加え、賃料債権（テナントから家賃を受け取る権利）、保険金請求権、預金口座、SPVの持分（会社の持ち分）などにも担保が設定されるのが一般的です。建物そのものだけでなく、建物から生まれる現金の流れ全体を押さえるのが狙いです。</p><p>バルーン返済とは、ローン期間中は利息や一部元本だけを払い、満期に残りの元本を一括返済する方式です。例えば10億円を借りて5年間は利息中心に払い、満期に元本の大半を返す形です。風船（バルーン）のように最後の支払いが大きく膨らむことからこう呼ばれます。期間中の負担は軽くなりますが、満期時の<a href="/shokenka/jreit-shikin-chotatsu-kaisetsu.html#refinance-rating-swap-nav">借換え</a>や売却が前提になりやすい点が特徴です。</p><p>リファイナンスリスクとは、満期に新たなローンへ借り換えられなかったり、より悪い条件でしか借り換えられなかったりするリスクです。金利の上昇、物件価値の下落、金融機関の融資姿勢の変化で現実のものになります。バルーン返済型では満期に大きな元本が残るため、このリスクが特に重要です。</p><p>具体例で見ると、満期に8億円の元本が残り、物件価値が10億円から7億円に下がっていた場合、新しい貸し手は7億円の物件に8億円は貸してくれません。差額を自己資金で埋めるか、物件を売るしかなくなります。試験では「バルーン返済＝借換え前提＝リファイナンスリスク」と結び付けて覚えるのが要点です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の7・8・9番</p>
+  </section>
+  <section class="cluster-term" id="default-kinri-riyuu">
+    <h2>デフォルト時の回収、金利が高い理由、借り手のメリット</h2>
+<p>デフォルト（債務不履行、約束どおり返済できない状態）になった場合、貸し手は原則として担保不動産を売却したり、賃料収入を差し押さえたりして回収します。売却代金がローン残高に足りなくても、原則として借り手の他の財産へ不足分を請求できません。だからこそ、融資時点の担保評価（物件をいくらと見るか）が重要になります。</p><p>ノンリコースローンの金利がリコースローンより高くなりやすいのは、貸し手の回収範囲が担保物件に限られ、物件価値が下がったときの損失を貸し手が負いやすいためです。そのリスクに見合う分だけ、金利や手数料に上乗せされやすくなります。ただし、借入割合（LTV）が低いなど条件が良ければ、上乗せは小さくなります。</p><p>借り手がノンリコースローンを選ぶ主な理由は、物件事業の失敗が自社の他の財産に波及するのを防ぎ、リスクを物件単位で切り分けられるためです。大きな物件を保有しながら、自社のバランスシート（貸借対照表、財産と借金の表）への影響を限定したい場合に使われます。</p><p>例えば本業が製造業の会社が物流施設に投資する場合、施設の賃料が想定を下回っても、損失はその施設まわりに限定され、本業の工場や預金は守られます。その代わり金利はやや高めです。「リスクの切り分け」と「金利の上乗せ」は表裏一体で、試験ではこのトレードオフ（あちらを立てればこちらが立たない関係）が問われます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の10・11・12番</p>
+  </section>
+  <section class="cluster-term" id="covenants-kigen-rieki">
+    <h2>コベナンツと期限の利益喪失</h2>
+<p>コベナンツ（財務制限条項）とは、借り手が守るべき約束事のことです。借入割合（LTV）や返済余力（DSCR）を一定水準に保つこと、追加借入の制限、物件売却の制限などが含まれます。貸し手が融資した後も途中でリスクを監視するための仕掛けで、健康診断の数値目標のようなものだと考えると分かりやすいでしょう。</p><p>コベナンツに違反すると、現金の配分が制限されたり、期限の利益を失ったりします。期限の利益とは「満期まで分割で返せばよい」という借り手の権利のことで、これを失うと、貸し手は直ちに全額の返済を求められる状態になります。支払いの遅延なども、期限の利益喪失のきっかけになります。</p><p>例えば「DSCRを1.2倍以上に保つ」という約束があり、空室増加で1.1倍に下がった場合、まず投資家への分配が止められ、それでも改善しなければ全額返済を求められる、という段階的な設計がよくあります。借り手にとっては資金繰りが一気に厳しくなるため、数値の余裕を持った計画が大切です。</p><p>間違えやすいのは、コベナンツ違反が即デフォルトとは限らない点です。猶予期間や治癒（追加出資などで数値を戻すこと）が認められる契約もあります。試験では「監視の仕掛け＝コベナンツ」「違反の帰結＝配分制限や期限の利益喪失」という流れで整理しておきましょう。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の13・14番</p>
+  </section>
+  <section class="cluster-term" id="yuushi-gaku-ltv">
+    <h2>融資額の決まり方：LTVとDSCRの両面、計算例</h2>
+<p>ノンリコースローンの融資額は、担保物件の評価額に対する借入割合の上限（LTV）と、物件収入で返済を賄えるか（DSCR）の両面から決まります。どちらか厳しい方に融資額が抑えられます。物件価格が高くても収入が弱ければ融資額は伸びず、逆に収入が強くても評価額の上限を超えては貸してもらえません。</p><p>計算例です。評価額10億円の物件にLTV60％で融資する場合、融資額は10億円×60％＝6億円です。残りの4億円は自己資金（エクイティ）などで賄う必要があります。LTVが低いほど、物件価値が下がっても貸し手の回収余地は大きくなります。例えば価値が2割下がって8億円になっても、ローン6億円は売却で回収できる計算です。</p><p>もう一つの物差しであるDSCRは、物件の純収益（NOI）を年間の元利返済額で割った倍率です。NOIが年間6,000万円、元利返済が年間4,000万円なら、6,000÷4,000＝1.5倍で、返済額の1.5倍の収益があることになります。LTVが「価値に対する借金の大きさ」、DSCRが「収入に対する返済の重さ」を見る指標です。</p><p>試験では、LTVとDSCRのどちらか一方だけで融資額が決まるという誤解が狙われます。例えば評価額10億円・LTV上限70％なら上限は7億円でも、収入が弱くDSCR基準では5億円までしか借りられない、ということが起こります。両方の基準を計算し、小さい方を採るのが正しい手順です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の15・16番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：国土交通省「不動産証券化に係る用語集」（ノンリコースローン、LTV、DSCRの定義）。投資法人の有価証券報告書・決算説明資料における借入条件・財務制限条項の開示例。2026年12月8日確認。計算例は学習用の仮定数値です。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

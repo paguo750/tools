@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金利・現在価値・NPV・IRRとは｜単利と複利、年金現価、投資判断の物差しを解説｜ぱぐおとお勉強</title>
+<meta name="description" content="単利と複利、将来価値と現在価値、年金現価係数と永久年金、NPV（正味現在価値）とIRR（内部収益率）、シャープレシオ・情報比・72の法則を、検算済みの身近な数字の例で整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/shokenka/kinri-genzai-kachi-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="金利・現在価値・NPV・IRRとは｜単利と複利、年金現価、投資判断の物差しを解説｜ぱぐおとお勉強">
+<meta property="og:description" content="単利と複利、将来価値と現在価値、年金現価係数と永久年金、NPV（正味現在価値）とIRR（内部収益率）、シャープレシオ・情報比・72の法則を、検算済みの身近な数字の例で整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/shokenka/kinri-genzai-kachi-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/shikaku/">資格一覧・解説</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/english/">英語学習</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
+  <section class="hub-head">
+    <p class="hub-eyebrow">不動産証券化マスター｜105 ファイナンスの基礎 論点解説</p>
+    <h1>金利・現在価値・NPV・IRRとは｜単利と複利、年金現価、投資判断の物差しを解説</h1>
+    <p class="lead">「今日の100万円」と「3年後の100万円」は、同じ金額でも価値が違います。今日のお金は運用して増やせるからです。この時間による価値の違いを計算する道具が金利と現在価値で、不動産投資の判断（NPV・IRR）の土台になります。まず利息の付き方から順に追います。</p>
+  </section>
+
+  <h2>要点</h2>
+  <ul>
+    <li>単利は元本だけに利息が付く。複利は付いた利息にも利息が付き、期間が長いほど差が開く</li>
+    <li>将来価値＝現在の金額×（1＋利率）の年数乗。現在価値はその逆で、将来の金額を（1＋割引率）の年数乗で割る</li>
+    <li>毎期一定額の現在価値は年金現価係数を掛けて求め、永久年金は「毎期の受取額÷割引率」になる</li>
+    <li>NPVは将来の現金の現在価値の合計から初期投資を引いたもの。プラスなら要求収益率を上回る価値を生む</li>
+    <li>IRRはNPVがゼロになる割引率。ハードルレートと比較するが、規模を反映しないためNPVと併用する</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#tanri-fukuri-shorai-kachi">単利と複利、将来価値の計算</a></li>
+    <li><a href="#genzai-kachi-waribiki">現在価値と割引率：将来のお金を今の価値に換算する</a></li>
+    <li><a href="#nenkin-genka-eikyu">年金現価係数と永久年金：毎期一定額の現在価値</a></li>
+    <li><a href="#npv-toha">NPV（正味現在価値）：投資が生む価値を金額で測る</a></li>
+    <li><a href="#irr-toha">IRR（内部収益率）とハードルレート、使う際の注意点</a></li>
+    <li><a href="#sharpe-johoritsu-72">シャープレシオ・情報比・72の法則</a></li>
+  </ol>
+
+  <section class="cluster-term" id="tanri-fukuri-shorai-kachi">
+    <h2>単利と複利、将来価値の計算</h2>
+<p>単利とは、最初に預けた元本（もとのお金）に対してだけ利息が付く計算方法です。例えば100万円を年5％の単利で3年預けると、利息は毎年5万円で、合計15万円になります。付いた利息が次の利息を生むことはありません。計算が簡単なのが単利の特徴です。</p><p>複利とは、付いた利息も元本に組み入れられ、翌期はその合計に対して利息が付く計算方法です。つまり「利息が利息を生む」仕組みで、期間が長いほど単利との差が大きくなります。投資や借入の成長を考える基本は複利であり、試験でも複利を前提にした計算が中心です。</p><p>将来価値（将来いくらになるか）は「現在の金額×（1＋利率）の年数乗」で求めます。100万円を年5％複利で3年運用すると、100万円×1.05の3乗＝約115.8万円です。単利の115万円より少し多く、その差約0.8万円が「利息が生んだ利息」です。年数を乗数（べき乗）にする点が計算の要点です。</p><p>間違えやすいのは、利率×年数をそのまま掛けてしまうことです。5％×3年＝15％として115万円と答えるのは単利の計算です。複利では1.05を3回掛けるため、115.8万円になります。期間が10年、20年と延びるほどこの差は無視できなくなるので、まず「単利か複利か」を確認する習慣をつけましょう。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の131・132・133番</p>
+  </section>
+  <section class="cluster-term" id="genzai-kachi-waribiki">
+    <h2>現在価値と割引率：将来のお金を今の価値に換算する</h2>
+<p><a href="/shokenka/shueki-kangen-kaisetsu.html#dcf-discount-pv">現在価値</a>とは、将来受け取るお金を「今の価値」に換算した金額です。公式は将来価値の逆で、「将来の金額÷（1＋<a href="/shokenka/shueki-kangen-kaisetsu.html#dcf-discount-pv">割引率</a>）の年数乗」です。割引率とは、将来のお金を今の価値に割り引く（小さく見積もる）ときに使う利率のことで、<a href="/shokenka/merit-risk-esg-kaisetsu.html#merit-sansha">投資家</a>が最低限求める収益率を反映します。</p><p>例えば3年後の約115.8万円を割引率5％で割り引くと、115.8万円÷1.05の3乗＝約100万円になります。将来価値の計算をちょうど逆向きにたどる形です。試験では「将来価値は掛ける、現在価値は割る」と方向を間違えないことが大切です。</p><p>割引率が高くなると、現在価値は小さくなります。10年後の100万円は、割引率3％なら約74万円、割引率8％なら約46万円です。割引率が高いということは「将来のお金をそれだけ割り引いて見る」ということなので、今の価値は下がります。遠い将来のお金ほど、割引率の影響を強く受けます。</p><p>具体例で言えば、10年後に100万円もらえる約束は、年3％で運用できる人にとって約74万円の価値ですが、年8％で運用できる人にとっては約46万円しかありません。今46万円あれば年8％で10年後に約100万円になるからです。同じ将来の金額でも、見る人の要求収益率で価値が変わる点がポイントです。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の134・135番</p>
+  </section>
+  <section class="cluster-term" id="nenkin-genka-eikyu">
+    <h2>年金現価係数と永久年金：毎期一定額の現在価値</h2>
+<p>年金現価係数とは、毎期一定額を受け取る年金（ここでは毎年決まった額を受け取る約束の総称）の現在価値を求めるための係数です。毎期の受取額にこの係数を掛けると現在価値が得られます。係数は割引率と期間で決まり、割引率が高いほど、また期間が短いほど小さくなります。</p><p><a href="/shokenka/index-leverage-kaisetsu.html#leverage-reverse-example">計算例</a>です。毎年末に100万円を5年間受け取り、割引率を5％とすると、年金現価係数は約4.3295です。現在価値は100万円×4.3295＝約433万円になります。受取額の単純合計は500万円ですが、将来分が割り引かれるため、現在価値はそれより小さくなります。</p><p>永久年金とは、毎期一定額を永久に受け取り続ける場合のことです。この現在価値は「毎期の受取額÷割引率」という簡単な式で求められます。毎年100万円を永久に受け取り割引率5％なら、100万円÷0.05＝2,000万円です。終わりがないのに価値が有限になるのは、遠い将来分ほど割り引かれて小さくなるためです。</p><p>間違えやすいのは、永久年金の式で割引率をパーセントのまま（5で）割ってしまうことです。100万円÷5＝20万円は誤りで、0.05で割って2,000万円が正解です。この「毎年の収益÷利回り」という形は、不動産の直接還元法（年間の純収益を還元利回りで割って価格を求める方法）の考え方にも通じます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の136・137・138番</p>
+  </section>
+  <section class="cluster-term" id="npv-toha">
+    <h2>NPV（正味現在価値）：投資が生む価値を金額で測る</h2>
+<p>NPV（Net Present Value、正味現在価値）とは、投資から得られる将来<a href="/shokenka/shokenka-shikumi-kaisetsu.html#waterfall-yusen-retto">キャッシュフロー</a>（現金の流れ）の現在価値の合計から、初期投資額を差し引いたものです。お金の時間価値を考慮して、投資がどれだけの価値を生むかを金額で測ります。複数の投資案を比べるときにも使われます。</p><p>計算例です。初期投資1,000万円で、1年後に600万円、2年後に600万円を受け取り、割引率を5％とします。現在価値の合計は600万円÷1.05＋600万円÷1.05の2乗＝約571万円＋約544万円＝約1,116万円です。ここから初期投資1,000万円を引くと、NPVは約116万円になります。</p><p>NPVがプラスであることは、割引率で表される要求収益率（最低限求める収益率）を上回る価値を生む投資であることを意味します。原則としてNPVがプラスの投資は採用に値し、マイナスなら見送る判断になります。ただし、割引率の設定次第で結論が変わる点には注意が必要です。</p><p>間違えやすいのは、割引をせずに単純合計で判断することです。上の例では受取合計1,200万円−投資1,000万円＝200万円のプラスに見えますが、時間価値を考慮したNPVは約116万円です。割引率を上げていくとNPVは小さくなり、ある水準を超えるとマイナスに転じます。その境目が次に扱う<a href="/shokenka/shueki-kangen-kaisetsu.html#irr-leverage-btcf">IRR</a>です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の139・140・141番</p>
+  </section>
+  <section class="cluster-term" id="irr-toha">
+    <h2>IRR（内部収益率）とハードルレート、使う際の注意点</h2>
+<p>IRR（Internal Rate of Return、内部収益率）とは、NPVがちょうどゼロになる割引率のことです。投資から得られる収益率そのものを表します。例えば初期投資1,000万円で1年後に1,100万円を受け取る場合、1,100万円÷1.10＝1,000万円となるので、IRRは10％です。</p><p>投資判断では、IRRとハードルレート（最低限求める収益率）を比較します。IRRがハードルレートを上回れば投資に値し、下回れば見送るのが基本です。例えばIRR12％、ハードルレート8％なら採用候補になります。これは「NPVがプラスかどうか」と原則として同じ結論になります。</p><p>IRRの注意点として、キャッシュフローの符号（プラスとマイナス）が何度も変わると、IRRが複数解になることがあります。また、IRRは割合なので投資規模の大小を反映しません。小さな投資の高いIRRより、大きな投資のやや低いIRRの方が、生む価値（NPV）は大きい場合があります。</p><p>具体例です。100万円投資して20％のIRRなら利益はおおむね20万円規模ですが、1億円投資して10％のIRRなら1,000万円規模です。割合だけ見ると前者が優れて見えても、金額の価値は後者が大きくなります。そのため実務でも試験でも、IRRはNPVと併用するのが一般的です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の142・143・144番</p>
+  </section>
+  <section class="cluster-term" id="sharpe-johoritsu-72">
+    <h2>シャープレシオ・情報比・72の法則</h2>
+<p>シャープレシオとは、リスク（値動きのばらつき）1単位当たりの超過リターンを表す指標で、「（リターン−無リスク利子率）÷標準偏差」で求めます。無リスク利子率とは国債など安全資産の利回り、標準偏差とはばらつきの大きさです。リターン8％、無リスク利子率2％、標準偏差12％なら、（8％−2％）÷12％＝0.5です。</p><p>情報比（インフォメーションレシオ）とは、ベンチマーク（比較の基準となる指数）に対する超過リターンを、その超過リターンのばらつき（トラッキングエラー）で割った指標です。超過リターン2％、トラッキングエラー4％なら情報比は0.5です。ベンチマークに勝とうとするアクティブ運用の効率を測ります。</p><p>両者の違いは基準と分母です。シャープレシオは無リスク資産を基準に、全体のリスク（標準偏差）で割ります。情報比はベンチマークを基準に、超過分のばらつき（トラッキングエラー）で割ります。前者は投資全体の効率、後者はベンチマークに勝つ運用の効率を測る、と整理しましょう。</p><p>72の法則とは、複利でお金が2倍になるまでの年数を概算する方法で、「72÷利率（％）」で求めます。年6％なら72÷6＝12年でおよそ2倍になります（実際に1.06の12乗は約2.01倍です）。利率が低いほど概算の精度は高くなります。暗算で複利の感覚をつかむ道具として覚えておきましょう。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>の145・146・147・148番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
+  <p>出典：国土交通省「不動産鑑定評価基準」（収益還元法における割引率・還元利回りの考え方）、金融庁・金融広報中央委員会の金融リテラシーに関する公表資料で用語と計算の考え方を照合（2026年12月8日確認）。計算例は学習用の仮定数値で、検算済みです。過去問の問題文・選択肢の転載はありません。</p>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="/">トップ</a>
+      <a href="/shokenka/">不動産証券化マスター</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
