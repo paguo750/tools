@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>合格への道｜資格を目指す社会人を育てる育成ゲーム｜ぱぐおとお勉強</title>
-<meta name="description" content="単語カードで貯めたコインで模試を受け、資格を目指す社会人キャラを育てる育成ゲーム「合格への道」。本番試験は1人につき1回だけ。無料・登録不要・課金なしです。">
+<meta name="description" content="単語カードで貯めたコインで模試を受け、資格を目指す社会人キャラを育てる育成ゲーム「合格への道」。目玉キャラは元アイドルの「ゆめ」⭐︎5。本番試験は1人につき1回だけ。無料・登録不要・課金なしです。">
 <link rel="canonical" href="https://tools.pug-o.jp/game/">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ぱぐおとお勉強">
 <meta property="og:title" content="合格への道｜資格を目指す社会人を育てる育成ゲーム｜ぱぐおとお勉強">
-<meta property="og:description" content="単語カードで貯めたコインで模試を受け、資格を目指す社会人キャラを育てる育成ゲーム「合格への道」。本番試験は1人につき1回だけ。無料・登録不要・課金なしです。">
+<meta property="og:description" content="単語カードで貯めたコインで模試を受け、資格を目指す社会人キャラを育てる育成ゲーム「合格への道」。目玉キャラは元アイドルの「ゆめ」⭐︎5。本番試験は1人につき1回だけ。無料・登録不要・課金なしです。">
 <meta property="og:url" content="https://tools.pug-o.jp/game/">
-<meta property="og:image" content="https://tools.pug-o.jp/images/logo.png">
-<meta property="og:image:width" content="440">
-<meta property="og:image:height" content="210">
-<meta property="og:image:alt" content="ぱぐおとお勉強">
+<meta property="og:image" content="https://tools.pug-o.jp/game/chars/yume.webp">
+<meta property="og:image:width" content="384">
+<meta property="og:image:height" content="384">
+<meta property="og:image:alt" content="目玉キャラ ゆめ（元アイドル・⭐︎5）">
 <link rel="stylesheet" href="/style.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
@@ -74,6 +74,12 @@ body{padding-bottom:76px}
 .gk-fold .gk-grid{margin-top:2px}
 @media (prefers-color-scheme:dark){.gk-fold{background:#241f33;color:#f0ead8;border-color:#4a3f66}.gk-fold>summary{color:#e6dcff}.gk-fold>summary::after{color:#c9b8ff}}
 .gk-gacha-result img{width:120px;height:120px;border-radius:12px;background:#f6f3fa}
+.gk-medama{display:flex;gap:14px;align-items:center;background:#fff8e6;color:#26231f;border:2px solid #d9a441;border-radius:16px;padding:12px 16px;margin:14px 0}
+.gk-medama img{width:96px;height:96px;border-radius:12px;background:#fff;flex:0 0 auto}
+.gk-medama p{margin:2px 0;line-height:1.6}
+.gk-medama .gk-medama-title{font-weight:700;color:#8a5a00;font-size:1.08rem}
+.gk-badge{display:inline-block;background:#d9a441;color:#26231f;font-weight:700;font-size:.78rem;border-radius:999px;padding:2px 10px;margin:2px 0}
+.gk-char.medama{border:2px solid #d9a441;background:#fff8e6;color:#26231f}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "合格への道"}]}</script>
 </head>
@@ -99,6 +105,11 @@ body{padding-bottom:76px}
 <p class="breadcrumb"><a href="/">トップ</a> ＞ 合格への道</p>
 <h1>🎮 合格への道</h1>
 <p>模試で育てて、<strong>本番はキャラ1人につき1回だけ</strong>。コインは<a href="/wordbook/">⭐︎自作単語帳</a>で勉強して貯めます。</p>
+<section class="gk-medama" aria-label="目玉キャラ">
+  <img src="chars/yume.webp" alt="目玉キャラ ゆめ（元アイドル・⭐︎5）" width="96" height="96">
+  <div><p class="gk-medama-title">👑 目玉キャラ ⭐︎5「ゆめ」（元アイドル）</p>
+  <p>ステージを降りて、今度は資格の舞台へ。ガチャで迎えたら、模試で育てて本番一発勝負に挑みましょう。</p></div>
+</section>
 <p id="gk-sugoroku-memory" class="gk-note" style="display:none"></p>
 <p id="gk-ticket-msg" class="gk-msg" style="display:none"></p>
 
@@ -153,7 +164,7 @@ body{padding-bottom:76px}
 
 <section aria-label="キャラ一覧">
   <h2>キャラ図鑑（全30人）</h2>
-  <p class="gk-note">初期表示は入手済みのみ。全員はレア度ごとに開けます。目玉は⭐︎5「れいな」と「ぱぐお（伝説）」。</p>
+  <p class="gk-note">初期表示は入手済みのみ。全員はレア度ごとに開けます。目玉キャラは⭐︎5「ゆめ」（元アイドル）。同じ⭐︎5に「れいな」「ぱぐお（伝説）」もいます。</p>
   <div id="gk-roster"></div>
 </section>
 
@@ -213,7 +224,7 @@ body{padding-bottom:76px}
   var KEY = 'paguo-wordbook-v1';
   var MOCK_COST = 30;
   var FINAL_COST = 100;
-  var CHARS = [{"id": "sakura", "name": "さくら", "rarity": 1, "career": "OL（事務職）", "profile": "仕事帰りのカフェが勉強部屋。手帳に付箋を貼るのが好き", "specialty": "事務・総務系", "rate": 1.4}, {"id": "kenji", "name": "けんじ", "rarity": 1, "career": "営業マン", "profile": "移動中の電車が勉強時間。数字には強いが暗記は苦手", "specialty": "営業・マーケ系", "rate": 1.35}, {"id": "paguo", "name": "ぱぐお", "rarity": 1, "career": "努力家ぱぐお", "profile": "強がるけどしっぽは正直。飼い主に応援されながら勉強中", "specialty": "全般（バランス型）", "rate": 1.35}, {"id": "miho", "name": "みほ", "rarity": 1, "career": "主婦・子育て中", "profile": "子どもが寝たあとの30分が勝負。家計簿は完璧", "specialty": "家計・生活系", "rate": 1.3}, {"id": "takuya", "name": "たくや", "rarity": 1, "career": "コンビニ店長", "profile": "夜勤明けに勉強。接客で鍛えた記憶力が武器", "specialty": "接客・販売系", "rate": 1.28}, {"id": "yuko", "name": "ゆうこ", "rarity": 1, "career": "新入社員", "profile": "入社1年目。先輩に追いつきたくて資格に挑戦", "specialty": "基礎全般", "rate": 1.25}, {"id": "aya", "name": "あや", "rarity": 2, "career": "看護師", "profile": "夜勤の合間に勉強。人の役に立つ資格を目指す", "specialty": "医療・福祉系", "rate": 1.2}, {"id": "daisuke", "name": "だいすけ", "rarity": 2, "career": "公務員", "profile": "窓口対応で鍛えた丁寧さ。条文を読むのが得意", "specialty": "法律・行政系", "rate": 1.18}, {"id": "nana", "name": "なな", "rarity": 2, "career": "保育士", "profile": "子どもと遊ぶのが仕事。覚える歌は全部暗記できる", "specialty": "教育・子ども系", "rate": 1.16}, {"id": "shin", "name": "しん", "rarity": 2, "career": "宅配ドライバー", "profile": "地理と道は全部頭の中。地図を見るのが趣味", "specialty": "不動産・地理系", "rate": 1.14}, {"id": "rie", "name": "りえ", "rarity": 2, "career": "美容師", "profile": "お客さんとの会話で情報収集。手先が器用", "specialty": "美容・接客系", "rate": 1.12}, {"id": "koji", "name": "こうじ", "rarity": 2, "career": "工場勤務", "profile": "ものづくりの現場20年。図面と数字に強い", "specialty": "技術・製造系", "rate": 1.1}, {"id": "mai", "name": "まい", "rarity": 3, "career": "フリーランスデザイナー", "profile": "独立して税金と契約に直面。自分で守るために勉強", "specialty": "デザイン・独立系", "rate": 1.05}, {"id": "hiro", "name": "ひろ", "rarity": 3, "career": "元教師", "profile": "教える側から学ぶ側へ。ノートの取り方はプロ級", "specialty": "教育・文章系", "rate": 1.03}, {"id": "sora", "name": "そら", "rarity": 3, "career": "元客室乗務員", "profile": "世界を飛び回ったあと、地に足をつける決意", "specialty": "語学・接客系", "rate": 1.0}, {"id": "go", "name": "ごう", "rarity": 3, "career": "元消防士", "profile": "現場の判断力は一級品。体力もまだまだ現役", "specialty": "防災・安全系", "rate": 0.98}, {"id": "chie", "name": "ちえ", "rarity": 3, "career": "料理人", "profile": "味覚と段取りのプロ。原価計算はお手のもの", "specialty": "飲食・衛生系", "rate": 0.96}, {"id": "ren", "name": "れん", "rarity": 3, "career": "起業家（小さな会社）", "profile": "経営の数字を自分で読めるようになりたい", "specialty": "経営・会計系", "rate": 0.95}, {"id": "kai", "name": "かい", "rarity": 4, "career": "元プロ野球選手（架空）", "profile": "引退後の第二の人生。勝負強さは本物", "specialty": "スポーツ・勝負系", "rate": 0.9}, {"id": "yume", "name": "ゆめ", "rarity": 4, "career": "元アイドル", "profile": "ステージを降りて、今度は資格の舞台へ", "specialty": "表現・暗記系", "rate": 0.88}, {"id": "riku", "name": "りく", "rarity": 4, "career": "元パイロット", "profile": "空の上では冷静沈着。マニュアル暗記は得意分野", "specialty": "技術・法規系", "rate": 0.86}, {"id": "hana", "name": "はな", "rarity": 4, "career": "元バレリーナ", "profile": "毎日の稽古で鍛えた継続力。姿勢がきれい", "specialty": "継続・集中系", "rate": 0.85}, {"id": "jin", "name": "じん", "rarity": 4, "career": "元力士", "profile": "土俵で培った胆力。暗記は「四股を踏むように」毎日", "specialty": "胆力・継続系", "rate": 0.84}, {"id": "mio", "name": "みお", "rarity": 4, "career": "元アナウンサー", "profile": "言葉のプロ。条文の音読が誰より上手い", "specialty": "言葉・法律系", "rate": 0.82}, {"id": "reina", "name": "れいな", "rarity": 5, "career": "モデル引退後に資格挑戦", "profile": "ランウェイから試験会場へ。集中力と美意識は一級品", "specialty": "表現・集中系", "rate": 0.72}, {"id": "ten", "name": "てん", "rarity": 5, "career": "天才肌の元棋士", "profile": "読む力は天下一品。盤面のように論点を整理する", "specialty": "論理・戦略系", "rate": 0.7}, {"id": "akari", "name": "あかり", "rarity": 5, "career": "元宇宙飛行士候補生", "profile": "宇宙には行けなかったが、知識の宇宙は無限", "specialty": "科学・技術系", "rate": 0.69}, {"id": "so", "name": "そう", "rarity": 5, "career": "元マジシャン", "profile": "手品の種明かしのように、条文の仕掛けを見抜く", "specialty": "観察・記憶系", "rate": 0.68}, {"id": "hikari", "name": "ひかり", "rarity": 5, "career": "元オリンピック選手（架空）", "profile": "金メダルの次は合格証。追い込みの強さは別格", "specialty": "勝負・追い込み系", "rate": 0.67}, {"id": "paguo-legend", "name": "ぱぐお（伝説）", "rarity": 5, "career": "伝説のぱぐお", "profile": "耳と顔が金色に光るという噂。会えたら奇跡", "specialty": "全般（最強）", "rate": 0.67}];
+  var CHARS = [{"id": "sakura", "name": "さくら", "rarity": 1, "career": "OL（事務職）", "profile": "仕事帰りのカフェが勉強部屋。手帳に付箋を貼るのが好き", "specialty": "事務・総務系", "rate": 1.4}, {"id": "kenji", "name": "けんじ", "rarity": 1, "career": "営業マン", "profile": "移動中の電車が勉強時間。数字には強いが暗記は苦手", "specialty": "営業・マーケ系", "rate": 1.35}, {"id": "paguo", "name": "ぱぐお", "rarity": 1, "career": "努力家ぱぐお", "profile": "強がるけどしっぽは正直。飼い主に応援されながら勉強中", "specialty": "全般（バランス型）", "rate": 1.35}, {"id": "miho", "name": "みほ", "rarity": 1, "career": "主婦・子育て中", "profile": "子どもが寝たあとの30分が勝負。家計簿は完璧", "specialty": "家計・生活系", "rate": 1.3}, {"id": "takuya", "name": "たくや", "rarity": 1, "career": "コンビニ店長", "profile": "夜勤明けに勉強。接客で鍛えた記憶力が武器", "specialty": "接客・販売系", "rate": 1.28}, {"id": "yuko", "name": "ゆうこ", "rarity": 1, "career": "新入社員", "profile": "入社1年目。先輩に追いつきたくて資格に挑戦", "specialty": "基礎全般", "rate": 1.25}, {"id": "aya", "name": "あや", "rarity": 2, "career": "看護師", "profile": "夜勤の合間に勉強。人の役に立つ資格を目指す", "specialty": "医療・福祉系", "rate": 1.2}, {"id": "daisuke", "name": "だいすけ", "rarity": 2, "career": "公務員", "profile": "窓口対応で鍛えた丁寧さ。条文を読むのが得意", "specialty": "法律・行政系", "rate": 1.18}, {"id": "nana", "name": "なな", "rarity": 2, "career": "保育士", "profile": "子どもと遊ぶのが仕事。覚える歌は全部暗記できる", "specialty": "教育・子ども系", "rate": 1.16}, {"id": "shin", "name": "しん", "rarity": 2, "career": "宅配ドライバー", "profile": "地理と道は全部頭の中。地図を見るのが趣味", "specialty": "不動産・地理系", "rate": 1.14}, {"id": "rie", "name": "りえ", "rarity": 2, "career": "美容師", "profile": "お客さんとの会話で情報収集。手先が器用", "specialty": "美容・接客系", "rate": 1.12}, {"id": "koji", "name": "こうじ", "rarity": 2, "career": "工場勤務", "profile": "ものづくりの現場20年。図面と数字に強い", "specialty": "技術・製造系", "rate": 1.1}, {"id": "mai", "name": "まい", "rarity": 3, "career": "フリーランスデザイナー", "profile": "独立して税金と契約に直面。自分で守るために勉強", "specialty": "デザイン・独立系", "rate": 1.05}, {"id": "hiro", "name": "ひろ", "rarity": 3, "career": "元教師", "profile": "教える側から学ぶ側へ。ノートの取り方はプロ級", "specialty": "教育・文章系", "rate": 1.03}, {"id": "sora", "name": "そら", "rarity": 3, "career": "元客室乗務員", "profile": "世界を飛び回ったあと、地に足をつける決意", "specialty": "語学・接客系", "rate": 1.0}, {"id": "go", "name": "ごう", "rarity": 3, "career": "元消防士", "profile": "現場の判断力は一級品。体力もまだまだ現役", "specialty": "防災・安全系", "rate": 0.98}, {"id": "chie", "name": "ちえ", "rarity": 3, "career": "料理人", "profile": "味覚と段取りのプロ。原価計算はお手のもの", "specialty": "飲食・衛生系", "rate": 0.96}, {"id": "ren", "name": "れん", "rarity": 3, "career": "起業家（小さな会社）", "profile": "経営の数字を自分で読めるようになりたい", "specialty": "経営・会計系", "rate": 0.95}, {"id": "kai", "name": "かい", "rarity": 4, "career": "元プロ野球選手（架空）", "profile": "引退後の第二の人生。勝負強さは本物", "specialty": "スポーツ・勝負系", "rate": 0.9}, {"id": "riku", "name": "りく", "rarity": 4, "career": "元パイロット", "profile": "空の上では冷静沈着。マニュアル暗記は得意分野", "specialty": "技術・法規系", "rate": 0.86}, {"id": "hana", "name": "はな", "rarity": 4, "career": "元バレリーナ", "profile": "毎日の稽古で鍛えた継続力。姿勢がきれい", "specialty": "継続・集中系", "rate": 0.85}, {"id": "jin", "name": "じん", "rarity": 4, "career": "元力士", "profile": "土俵で培った胆力。暗記は「四股を踏むように」毎日", "specialty": "胆力・継続系", "rate": 0.84}, {"id": "mio", "name": "みお", "rarity": 4, "career": "元アナウンサー", "profile": "言葉のプロ。条文の音読が誰より上手い", "specialty": "言葉・法律系", "rate": 0.82}, {"id": "hikari", "name": "ひかり", "rarity": 4, "career": "元オリンピック選手（架空）", "profile": "金メダルの次は合格証。追い込みの強さは別格", "specialty": "勝負・追い込み系", "rate": 0.88}, {"id": "yume", "name": "ゆめ", "rarity": 5, "career": "元アイドル", "profile": "ステージを降りて、今度は資格の舞台へ。このゲームの目玉キャラ", "specialty": "表現・暗記系", "rate": 0.67}, {"id": "reina", "name": "れいな", "rarity": 5, "career": "モデル引退後に資格挑戦", "profile": "ランウェイから試験会場へ。集中力と美意識は一級品", "specialty": "表現・集中系", "rate": 0.72}, {"id": "ten", "name": "てん", "rarity": 5, "career": "天才肌の元棋士", "profile": "読む力は天下一品。盤面のように論点を整理する", "specialty": "論理・戦略系", "rate": 0.7}, {"id": "akari", "name": "あかり", "rarity": 5, "career": "元宇宙飛行士候補生", "profile": "宇宙には行けなかったが、知識の宇宙は無限", "specialty": "科学・技術系", "rate": 0.69}, {"id": "so", "name": "そう", "rarity": 5, "career": "元マジシャン", "profile": "手品の種明かしのように、条文の仕掛けを見抜く", "specialty": "観察・記憶系", "rate": 0.68}, {"id": "paguo-legend", "name": "ぱぐお（伝説）", "rarity": 5, "career": "伝説のぱぐお", "profile": "耳と顔が金色に光るという噂。会えたら奇跡", "specialty": "全般（最強）", "rate": 0.67}];
   var QUALS = [{"id": "takken", "name": "宅建（宅地建物取引士）", "pass": 70}, {"id": "boki", "name": "日商簿記", "pass": 70}, {"id": "fp", "name": "FP技能検定", "pass": 60}, {"id": "gyoseishoshi", "name": "行政書士", "pass": 60}, {"id": "shokenka", "name": "不動産証券化マスター", "pass": 70}, {"id": "kantei", "name": "不動産鑑定士", "pass": 65}];
   var MILESTONES = [
     { at: 10, kind: 'normal', id: 'marks10' },
@@ -348,7 +359,7 @@ body{padding-bottom:76px}
     $('gk-hero-img').alt = c.name;
     $('gk-hero-name').textContent = c.name;
     $('gk-hero-stars').textContent = stars(c.rarity);
-    $('gk-hero-career').textContent = '経歴：' + c.career;
+    $('gk-hero-career').textContent = (c.id === 'yume' ? '👑 目玉キャラ／' : '') + '経歴：' + c.career;
     $('gk-hero-profile').textContent = c.profile;
     $('gk-hero-specialty').textContent = '得意分野：' + c.specialty;
     $('gk-qual').value = G.qual;
@@ -402,10 +413,11 @@ body{padding-bottom:76px}
 
   function charCard(c) {
     var o = G.owned[c.id];
-    var cls = 'gk-char' + (o ? '' : ' unowned') + (G.selected === c.id ? ' selected' : '');
+    var cls = 'gk-char' + (c.id === 'yume' ? ' medama' : '') + (o ? '' : ' unowned') + (G.selected === c.id ? ' selected' : '');
     var html = '<div class="' + cls + '">' +
       '<img src="chars/' + c.id + '.webp" alt="' + c.name + '" loading="lazy" width="76" height="76">' +
       '<span class="gk-char-name">' + c.name + '</span>' +
+      (c.id === 'yume' ? '<span class="gk-badge">👑 目玉キャラ</span>' : '') +
       '<span class="gk-stars">' + stars(c.rarity) + '</span>' +
       '<span class="gk-char-sub">' + c.career + '</span>';
     if (o) {
@@ -601,7 +613,8 @@ body{padding-bottom:76px}
     el.innerHTML = '<div class="gk-gacha-result"><img src="chars/' + c.id + '.webp" alt="' + c.name + '">' +
       '<div><strong>' + stars(c.rarity) + ' ' + c.name + '</strong>（' + c.career + '）<br>' +
       c.profile + '<br>' +
-      (isNew ? '新しい仲間が加わりました！下のキャラ図鑑から「育てる」で切り替えられます。'
+      (c.id === 'yume' && isNew ? '👑 目玉キャラ「ゆめ」が加わりました！下のキャラ図鑑から「育てる」で切り替えられます。'
+             : isNew ? '新しい仲間が加わりました！下のキャラ図鑑から「育てる」で切り替えられます。'
              : 'すでに持っているキャラだったので「学力の種」になりました（種 ' + G.seeds + '個）。') +
       '</div></div>';
     ga('goukaku_gacha_' + kind);
