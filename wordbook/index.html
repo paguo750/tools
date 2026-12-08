@@ -13,7 +13,10 @@
 <meta property="og:title" content="自作単語帳｜自分に必要なカードだけを集める単語帳｜ぱぐおとお勉強">
 <meta property="og:description" content="資格試験の単語カードの中から、自分に必要なカードに★を付けて集める「自作単語帳」。並び替え、しおり（続きから再開）、学習コインつき。全セット・全カードから選べます。無料・登録不要です。">
 <meta property="og:url" content="https://tools.pug-o.jp/wordbook/">
-<meta property="og:image" content="https://tools.pug-o.jp/images/logo.png">
+<meta property="og:image" content="https://tools.pug-o.jp/images/ogp-wordbook.png">
+<meta property="og:image:alt" content="自作単語帳｜自分に必要なカードだけを集める単語帳｜ぱぐおとお勉強">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
 <link rel="stylesheet" href="/style.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
@@ -137,18 +140,37 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 @media (max-width:560px){.wb-board{grid-template-columns:repeat(5,1fr)}}
 .wb-dice{font-size:2.4rem;text-align:center;margin:6px 0;min-height:3rem}
 .wb-msg{border:2px solid var(--navy);border-radius:14px;padding:14px 16px;background:#fff;margin:12px 0;white-space:pre-line;line-height:1.7}
+
+/* 二本柱・切り替えバー（受験サイトと同じ形 2026-12-08） */
+body{padding-bottom:150px}
+.wb-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.wb-duo a{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:16px 10px;font-weight:800;font-size:1.05rem;background:#fff;color:#412a68;border:2px solid #5b3a8e}
+.wb-duo a small{display:block;font-weight:700;font-size:.82rem;color:#6b5a8a;margin-top:4px}
+.wb-duo a.on{background:#5b3a8e;color:#fff}.wb-duo a.on small{color:#e4dcf5}
+.wb-game-cta{display:block;text-align:center;text-decoration:none;background:#412a68;color:#fff;border-radius:14px;padding:18px 12px;font-size:1.2rem;font-weight:800;margin:16px 0 6px}
+.wb-game-cta-note{text-align:center;color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.switchbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#ffffff;color:#26231f;border-top:2px solid #5b3a8e;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(65,42,104,.18)}
+.switchbar-inner{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.switchbar .coin-line{grid-column:1/-1;text-align:center;font-weight:900;color:#412a68}
+.switchbar .coin-line small{font-weight:700;color:#6b5a8a}
+.switchbar a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:12px;padding:13px 8px;font-weight:800;background:#fff;color:#412a68;border:2px solid #5b3a8e}
+.switchbar a[aria-current="page"]{background:#5b3a8e;color:#fff}
+.wb-tabs a{padding:9px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:.95rem;text-decoration:none}
+button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-color:#d9a441!important}
+@media (prefers-color-scheme:dark){.switchbar{background:#1d1826;color:#f0ebe2}.switchbar .coin-line{color:#d9c8ff}.switchbar .coin-line small{color:#b8a8d9}.switchbar a{background:#2a2138;color:#d9c8ff}.switchbar a[aria-current="page"]{background:#5b3a8e;color:#fff}.wb-duo a{background:#2a2138;color:#e4dcf5}.wb-duo a small{color:#b8a8d9}.wb-duo a.on{background:#5b3a8e;color:#fff}}
 </style>
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
-      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
       <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
     </a>
     <nav class="site-nav">
       <a href="/">トップ</a>
-      <a href="/wordbook/about/" style="font-weight:700;color:#5b3a8e">★自作単語帳</a>
+      <a href="/wordbook/about/" style="font-weight:700;color:#5b3a8e">📚 ⭐︎自作単語帳</a>
+      <a href="/game/" style="font-weight:700;color:#5b3a8e">🎮 合格への道</a>
       <a href="/shikaku/">資格一覧・解説</a>
       <a href="/study/">一問一答・単語カード</a>
       <a href="/english/">英語学習</a>
@@ -159,12 +181,13 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 <main>
 <div class="wrap" style="max-width:900px; margin:0 auto; padding:24px 16px 48px;">
 <p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/study/">学習ツール一覧</a> ＞ 自作単語帳</p>
-<h1>自作単語帳</h1>
+<h1>⭐︎自作単語帳</h1>
+<div class="wb-duo" aria-label="メインの二つ"><a class="on" href="/wordbook/" aria-current="page">📚 ⭐︎自作単語帳<small>単語カードで勉強してコインを貯める</small></a><a href="/game/">🎮 合格への道<small>社会人を育てて本番一発勝負に挑む</small></a></div>
 <div class="wb-tabs" role="tablist">
   <button type="button" id="tab-study" class="on">学習する</button>
   <button type="button" id="tab-book">わたしの単語帳</button>
   <button type="button" id="tab-add">カードを追加</button>
-  <button type="button" id="tab-game">すごろく</button>
+  <a id="tab-game" href="/game/">🎮 合格への道</a>
   <button type="button" id="tab-data">データ・あいことば</button>
 </div>
 
@@ -218,6 +241,8 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   </div>
   <p id="wb-study-empty" style="display:none">単語帳にカードがありません。先に「カードを追加」で★を付けてください。<br><button type="button" class="wb-star on" id="wb-empty-add" style="padding:10px 18px;margin-top:10px">カードを追加する</button></p>
 </section>
+<a class="wb-game-cta" href="/game/">🎮 合格への道はこちら →</a>
+<p class="wb-game-cta-note">勉強で貯めたコインで、資格を目指す社会人を育てて模試・本番に挑戦できます（模試30コイン／本番100コイン）</p>
 
 <p>このサイトの単語カード（全63セット・5,791枚）の中から、自分に必要なカードに★を付けて集める、自分専用の単語帳です。並び順は自由に変えられ、フラッシュカード形式で繰り返し学習できます。使い方は<a href="/wordbook/about/">自作単語帳について</a>にもまとめています。</p>
 <div class="wb-status" id="wb-status">読み込み中…</div>
@@ -239,15 +264,11 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 </section>
 
 
-<section id="view-game" style="display:none">
-  <h2>世界一周すごろく</h2>
-  <p>勉強で貯めたコインの使い道です。サイコロ1回＝10コインで、日本をスタートに世界各地の名所（全30マス）を巡ります。止まったマスでは、その土地にちなんだ、ぱぐおからの応援メッセージが表示されます。飛行機マスに止まると数マス先へワープ、ボーナスマスではコインが少し戻ります。1周すると称号とボーナスコイン（+30）がもらえます。</p>
-  <p id="wb-game-status" style="font-weight:700;color:var(--navy-dark)"></p>
-  <div class="wb-board" id="wb-board"></div>
-  <div class="wb-dice" id="wb-dice">🎲</div>
-  <p style="text-align:center"><button type="button" class="wb-star on" id="wb-roll" style="padding:12px 22px;font-size:1.05rem">サイコロを振る（10コイン）</button></p>
-  <p class="wb-msg" id="wb-game-msg"></p>
-  <p class="wb-note">すごろくはコインの消費先です。1周にかかるサイコロ代（平均で約86コイン）よりボーナスは小さく作ってあるので、遊ぶほどコインは少しずつ減ります。勉強して貯めて、たまに旅に出る、くらいの使い方がおすすめです。くわしくは<a href="/wordbook/about/">自作単語帳について</a>を見てください。</p>
+<section id="view-game">
+  <h2>コインとゲーム「合格への道」</h2>
+  <p>勉強で貯まるコインは、育成ゲーム「合格への道」の模試・本番に使えます。資格を目指す社会人を育てて、模試を繰り返して学力を上げ、本番は1人1回だけ挑戦します。キャラガチャはコインでは引けず、自作単語帳へのカード追加の節目（10枚・50枚・100枚）でもらえる特別なガチャチケットで引きます。</p>
+  <a class="wb-game-cta" href="/game/">🎮 合格への道はこちら →</a>
+  <p class="wb-game-cta-note">コイン残高は下の切り替えバーにも常時表示されます。くわしくは<a href="/wordbook/about/">自作単語帳について</a>を見てください。</p>
 </section>
 
 <section id="view-data" style="display:none">
@@ -268,6 +289,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 <p style="margin-top:28px"><a href="/wordbook/about/">自作単語帳について（使い方・注意）</a>／<a href="/study/record.html">学習記録（全資格共通）</a>／<a href="/study/">学習ツール一覧へ</a></p>
 </div>
 </main>
+<nav class="switchbar" aria-label="自作単語帳と合格への道の切り替え"><div class="switchbar-inner"><div class="coin-line">🪙 コイン残高 <span id="wb-switch-coins">0</span> <small>（模試30コイン／本番100コイン）</small></div><a href="/wordbook/" aria-current="page">📚 ⭐︎自作単語帳</a><a href="/game/">🎮 合格への道</a></div></nav>
 <footer class="site-footer">
   <div class="footer-inner">
     <nav class="footer-nav">
@@ -304,7 +326,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   function defaultState() {
     return { v: 1, marks: [], known: [], rewarded: [], coins: 0, flipDaily: null, bookmark: { pos: 0 },
       studyDays: [], streakPaid: {}, mission: null, dayStats: null, conquered: [],
-      sugoroku: { pos: 0, laps: 0, visited: [] } };
+      sugoroku: { pos: 0, laps: 0, visited: [] }, goukaku: null };
   }
   function load() {
     try {
@@ -319,7 +341,14 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   }
   var state = load();
   function save() {
+    /* 合格への道: カード追加の到達最大を保持（ガチャチケット節目用、外しても減らない） */
+    if (!state.goukaku || typeof state.goukaku !== 'object') {
+      state.goukaku = { v: 1, owned: { paguo: { mu: 0, mocks: 0, finals: 0, best: null, finalScore: null, finalQual: '', finalDate: '' } },
+        selected: 'paguo', qual: 'takken', tickets: { normal: 0, rare: 0 }, claimed: [], marksMax: 0, seeds: 0, autoMock: false, reserveFinal: true };
+    }
+    if (Array.isArray(state.marks) && state.marks.length > (state.goukaku.marksMax || 0)) state.goukaku.marksMax = state.marks.length;
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+    var sc = $('wb-switch-coins'); if (sc) sc.textContent = state.coins;
   }
 
   /* ---------- data ---------- */
@@ -504,7 +533,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   }
 
   /* ---------- tabs ---------- */
-  var views = { add: 'view-add', book: 'view-book', study: 'view-study', game: 'view-game', data: 'view-data' };
+  var views = { add: 'view-add', book: 'view-book', study: 'view-study', data: 'view-data' };
   function showView(name) {
     Object.keys(views).forEach(function (k) {
       $(views[k]).style.display = (k === name) ? 'block' : 'none';
@@ -513,7 +542,6 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     if (name === 'add') DATA.sets.forEach(updateSetMeta);
     if (name === 'book') renderBook();
     if (name === 'study') prepareStudy();
-    if (name === 'game') renderSugoroku();
     renderStatus();
   }
   Object.keys(views).forEach(function (k) {
@@ -626,6 +654,24 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     bulkRm.className = 'wb-bulk-remove';
     var msg = document.createElement('span');
     msg.className = 'wb-bulk-msg';
+    var armAdd = 0, armRm = 0, armTimer = null;
+    function disarm() { armAdd = 0; armRm = 0; if (armTimer) clearTimeout(armTimer); bulk.classList.remove('wb-armed'); bulkRm.classList.remove('wb-armed'); }
+    function arm(which, n) {
+      disarm();
+      if (which === 'add') { armAdd = n; bulk.classList.add('wb-armed'); bulk.textContent = 'もう一度押すと' + n + '枚を追加'; }
+      else { armRm = n; bulkRm.classList.add('wb-armed'); bulkRm.textContent = 'もう一度押すと' + n + '枚を外す'; }
+      msg.textContent = 'よければ同じボタンをもう一度押してください（15秒で自動で戻ります）';
+      armTimer = setTimeout(function () { disarm(); paintBulk(); msg.textContent = ''; }, 15000);
+    }
+    var armAdd = 0, armRm = 0, armTimer = null;
+    function disarm() { armAdd = 0; armRm = 0; if (armTimer) clearTimeout(armTimer); bulk.classList.remove('wb-armed'); bulkRm.classList.remove('wb-armed'); }
+    function arm(which, n) {
+      disarm();
+      if (which === 'add') { armAdd = n; bulk.classList.add('wb-armed'); bulk.textContent = 'もう一度押すと' + n + '枚を追加'; }
+      else { armRm = n; bulkRm.classList.add('wb-armed'); bulkRm.textContent = 'もう一度押すと' + n + '枚を外す'; }
+      msg.textContent = 'よければ同じボタンをもう一度押してください（15秒で自動で戻ります）';
+      armTimer = setTimeout(function () { disarm(); paintBulk(); msg.textContent = ''; }, 15000);
+    }
     function paintBulk() {
       var have = markCountOf(set);
       bulk.textContent = 'このセットを全部単語帳に追加（全' + set.cards.length + '枚／追加済み' + have + '枚）';
@@ -634,6 +680,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       bulkRm.disabled = (have === 0);
     }
     function afterBulk(text, undoFn) {
+      disarm();
       save();
       paintBulk();
       updateSetMeta(set);
@@ -659,7 +706,8 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
         .map(function (c) { return set.id + ':' + c.n; })
         .filter(function (r) { return state.marks.indexOf(r) < 0; });
       if (!missing.length) { paintBulk(); return; }
-      if (!window.confirm('「' + set.title + '」のカード' + missing.length + '枚を自作単語帳に追加しますか？')) return;
+      if (armAdd !== missing.length) { arm('add', missing.length); return; }
+      disarm();
       missing.forEach(function (r) { state.marks.push(r); });
       ga('wordbook_bulk_add');
       afterBulk(missing.length + '枚追加しました（単語帳は合計' + bookRefs().length + '枚）', function () {
@@ -671,7 +719,8 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
         .map(function (c) { return set.id + ':' + c.n; })
         .filter(function (r) { return state.marks.indexOf(r) >= 0; });
       if (!present.length) { paintBulk(); return; }
-      if (!window.confirm('「' + set.title + '」のカード' + present.length + '枚を自作単語帳から外しますか？（コインは減りません）')) return;
+      if (armRm !== present.length) { arm('rm', present.length); return; }
+      disarm();
       state.marks = state.marks.filter(function (r) { return present.indexOf(r) < 0; });
       ga('wordbook_bulk_remove');
       afterBulk(present.length + '枚外しました（単語帳は合計' + bookRefs().length + '枚）', function () {
@@ -747,9 +796,16 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 
   /* ---------- book view ---------- */
   var openBookGroups = {};
-  function bulkRemoveBook(refsToRemove, label) {
+  function bulkRemoveBook(refsToRemove, label, btn) {
     if (!refsToRemove.length) return;
-    if (!window.confirm(label + 'のカード' + refsToRemove.length + '枚を単語帳からまとめて外しますか？（コインは減りません）')) return;
+    if (btn && btn.getAttribute('data-armed') !== String(refsToRemove.length)) {
+      btn.setAttribute('data-armed', String(refsToRemove.length));
+      btn.classList.add('wb-armed');
+      btn.textContent = 'もう一度押すと' + refsToRemove.length + '枚を外す（コインは減りません）';
+      $('wb-book-msg').textContent = label + 'のカード' + refsToRemove.length + '枚を外します。よければ同じボタンをもう一度押してください（15秒で自動で戻ります）';
+      setTimeout(function () { renderBook(); }, 15000);
+      return;
+    }
     var snapshot = state.marks.slice();
     state.marks = state.marks.filter(function (r) { return refsToRemove.indexOf(r) < 0; });
     save();
@@ -789,7 +845,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       allRm.type = 'button';
       allRm.className = 'wb-bulk-remove';
       allRm.textContent = '単語帳のカードを全部まとめて外す（全' + refs.length + '枚）';
-      allRm.addEventListener('click', function () { bulkRemoveBook(refs.slice(), '単語帳の全部'); });
+      allRm.addEventListener('click', function () { bulkRemoveBook(refs.slice(), '単語帳の全部', allRm); });
       tools.appendChild(allRm);
       wrap.appendChild(tools);
     }
@@ -837,7 +893,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       gRm.className = 'wb-bulk-remove';
       gRm.textContent = 'この分類をまとめて外す（' + items.length + '枚）';
       gRm.addEventListener('click', function () {
-        bulkRemoveBook(items.map(function (it) { return it.ref; }), '「' + gname + '」');
+        bulkRemoveBook(items.map(function (it) { return it.ref; }), '「' + gname + '」', this);
       });
       gtools.appendChild(gRm);
       body.appendChild(gtools);
@@ -1193,158 +1249,6 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   $('wb-again').addEventListener('click', function () { startStudy(0); });
   $('wb-tobook').addEventListener('click', function () { showView('book'); });
 
-  /* ---------- sugoroku (coin sink) ---------- */
-  var DICE_COST = 10, BONUS_BACK = 5, PLANE_JUMP = 4, LAP_BONUS = 30;
-  var SQUARES = [
-    { name: '東京', msg: 'スタート＆ゴールは東京。ここから世界一周の旅がはじまるよ。まずは単語帳にカードを集めよう！' },
-    { name: 'ソウル', msg: 'キムチで元気チャージ！ 勉強も少しずつ、毎日続けるのがコツだよ。' },
-    { name: '北京', msg: '万里の長城は一日にしてならず。単語も一歩ずつ積み上げていこう。' },
-    { name: '上海', msg: '高層ビルみたいに、知識も高く積み上げていこう！' },
-    { name: '台北', msg: '小籠包でひと休み。休むのも勉強のうちだよ。' },
-    { name: '香港', msg: '夜景がきれいな街。今日覚えた単語も、きらっと光るはず。' },
-    { name: 'バンコク', msg: 'トゥクトゥクで風を切ろう。「まだ」のカードも風で飛ばしてしまおう！' },
-    { name: 'シンガポール', type: 'bonus', msg: 'マーライオンがコインをくれた！ ボーナスマスだよ。' },
-    { name: 'デリー', msg: 'カレーの香りで目が覚める！ 眠いときは顔を洗って再開だ。' },
-    { name: 'ドバイ', type: 'plane', msg: '飛行機に乗ってひとっとび！ 数マス先へワープするよ。' },
-    { name: 'イスタンブール', msg: 'アジアとヨーロッパの境目の街。苦手分野との境目も越えていこう。' },
-    { name: 'カイロ', msg: 'ピラミッドは石の積み重ね。毎日の5分が大きな山になるよ。' },
-    { name: 'アテネ', msg: 'オリンピックのふるさと。本番で力を出すには日々の練習だね。' },
-    { name: 'ローマ', msg: 'すべての道はローマに通ず。復習の道も合格に通じているよ。' },
-    { name: 'バルセロナ', msg: 'サグラダ・ファミリアはいまも建築中。あなたの知識もまだまだ建築中！' },
-    { name: 'パリ', type: 'bonus', msg: 'エッフェル塔の近くでコインを拾った！ ボーナスマスだよ。' },
-    { name: 'ロンドン', msg: 'ビッグ・ベンの鐘が鳴るよ。学習のリズムも刻んでいこう。' },
-    { name: 'ベルリン', msg: '壁を乗り越えた街。苦手な問題の壁も、きっと越えられる。' },
-    { name: 'ストックホルム', msg: 'ノーベル賞の街。いつか君の努力も表彰ものだよ。' },
-    { name: 'レイキャビク', msg: 'オーロラが見えるかも。暗い夜の勉強も、光る成果につながるよ。' },
-    { name: 'ニューヨーク', msg: '自由の女神が応援している！ 自分のペースで進んでいこう。' },
-    { name: 'シカゴ', msg: '風の街シカゴ。追い風のときは一気に進もう！' },
-    { name: 'ロサンゼルス', msg: 'ハリウッドの星みたいに、君の努力も輝く日が来るよ。' },
-    { name: 'ホノルル', type: 'plane', msg: '南国の飛行機でひとっとび！ 数マス先へワープするよ。' },
-    { name: 'シドニー', type: 'bonus', msg: 'オペラハウスの前でコインを拾った！ ボーナスマスだよ。' },
-    { name: 'オークランド', msg: '羊がいっぱいの国。数を数える前に眠くならないようにね。' },
-    { name: 'ジャカルタ', msg: '赤道直下は暑い！ 勉強の熱も負けてないよ。' },
-    { name: 'マニラ', msg: '海がきれいな街。ゴールはもうすぐ、ラストスパート！' },
-    { name: 'ウランバートル', msg: '大草原を馬で駆けよう。最後まで駆け抜けるよ！' },
-    { name: '大阪', msg: 'ただいま日本！ たこ焼きを食べて、ゴールまであと少し。' }
-  ];
-  var LAP_TITLES = ['世界一周旅行者', '世界を巡る旅人', '世界旅行マスター', '世界一周レジェンド'];
-  function lapTitle(laps) {
-    if (laps < 1) return '';
-    return LAP_TITLES[Math.min(laps, LAP_TITLES.length) - 1];
-  }
-  function ensureSugoroku() {
-    if (!state.sugoroku || typeof state.sugoroku.pos !== 'number' ||
-        state.sugoroku.pos < 0 || state.sugoroku.pos >= SQUARES.length) {
-      state.sugoroku = { pos: 0, laps: 0, visited: [] };
-    }
-    if (typeof state.sugoroku.laps !== 'number' || state.sugoroku.laps < 0) state.sugoroku.laps = 0;
-    if (!Array.isArray(state.sugoroku.visited)) state.sugoroku.visited = [];
-  }
-  function pushVisited(i) {
-    state.sugoroku.visited.push(i);
-    if (state.sugoroku.visited.length > 300) {
-      state.sugoroku.visited = state.sugoroku.visited.slice(-300);
-    }
-  }
-  var rolling = false;
-  function renderSugoroku(msg) {
-    ensureSugoroku();
-    var sg = state.sugoroku;
-    var seen = {};
-    sg.visited.forEach(function (i) { seen[i] = 1; });
-    var board = $('wb-board');
-    board.innerHTML = '';
-    SQUARES.forEach(function (sq, i) {
-      var cell = document.createElement('div');
-      cell.className = 'wb-cell' + (seen[i] ? ' seen' : '') + (i === sg.pos ? ' here' : '');
-      var mark = (i === sg.pos) ? '🐾' : (sq.type === 'plane' ? '✈️' : (sq.type === 'bonus' ? '🎁' : ''));
-      var num = document.createElement('span');
-      num.textContent = (i + 1);
-      var nm = document.createElement('span');
-      nm.className = 'wb-cell-name';
-      nm.textContent = sq.name;
-      var mk = document.createElement('span');
-      mk.textContent = mark;
-      cell.appendChild(num);
-      cell.appendChild(nm);
-      cell.appendChild(mk);
-      board.appendChild(cell);
-    });
-    var st = 'いま ' + (sg.laps + 1) + '周目／現在地：' + SQUARES[sg.pos].name +
-      '（' + (sg.pos + 1) + ' / ' + SQUARES.length + 'マス）／コイン ' + state.coins;
-    if (sg.laps > 0) st += '／これまで ' + sg.laps + '周完了・称号「' + lapTitle(sg.laps) + '」';
-    $('wb-game-status').textContent = st;
-    var btn = $('wb-roll');
-    btn.disabled = rolling || state.coins < DICE_COST;
-    btn.textContent = state.coins >= DICE_COST
-      ? 'サイコロを振る（10コイン）'
-      : 'コインが足りません（勉強して貯めよう）';
-    if (typeof msg === 'string' && msg) {
-      $('wb-game-msg').textContent = msg;
-    } else if (!$('wb-game-msg').textContent) {
-      $('wb-game-msg').textContent = '🐶 ぱぐお「' + SQUARES[sg.pos].msg + '」';
-    }
-  }
-  function settleRoll(step) {
-    ensureSugoroku();
-    var sg = state.sugoroku;
-    var lines = [];
-    var lapped = false;
-    var np = sg.pos + step;
-    if (np >= SQUARES.length) { np -= SQUARES.length; lapped = true; }
-    sg.pos = np;
-    pushVisited(np);
-    var sq = SQUARES[np];
-    lines.push('🎲 ' + step + 'が出た！ ' + sq.name + 'に到着。');
-    lines.push('🐶 ぱぐお「' + sq.msg + '」');
-    if (sq.type === 'bonus') {
-      state.coins += BONUS_BACK;
-      lines.push('🎁 ボーナス！ ' + BONUS_BACK + 'コイン戻ってきた。');
-    }
-    if (sq.type === 'plane') {
-      var wp = np + PLANE_JUMP;
-      if (wp >= SQUARES.length) { wp -= SQUARES.length; lapped = true; }
-      sg.pos = wp;
-      pushVisited(wp);
-      lines.push('✈️ 飛行機でひとっとび！ ' + SQUARES[wp].name + 'に到着。');
-      lines.push('🐶 ぱぐお「' + SQUARES[wp].msg + '」');
-    }
-    if (lapped) {
-      sg.laps++;
-      state.coins += LAP_BONUS;
-      lines.push('🎉 世界一周達成！（' + sg.laps + '周目クリア）称号「' + lapTitle(sg.laps) +
-        '」とボーナス ' + LAP_BONUS + 'コインをゲット！');
-      ga('wordbook_sugoroku_lap');
-    }
-    save();
-    renderStatus();
-    renderSugoroku(lines.join('\n'));
-  }
-  $('wb-roll').addEventListener('click', function () {
-    if (rolling) return;
-    ensureSugoroku();
-    if (state.coins < DICE_COST) { renderSugoroku(); return; }
-    rolling = true;
-    state.coins -= DICE_COST;
-    save();
-    renderStatus();
-    renderSugoroku();
-    ga('wordbook_sugoroku_roll');
-    var faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
-    var ticks = 0;
-    var iv = setInterval(function () {
-      $('wb-dice').textContent = faces[Math.floor(Math.random() * 6)];
-      ticks++;
-      if (ticks >= 8) {
-        clearInterval(iv);
-        var step = 1 + Math.floor(Math.random() * 6);
-        $('wb-dice').textContent = faces[step - 1];
-        rolling = false;
-        settleRoll(step);
-      }
-    }, 80);
-  });
-
   /* ---------- data / aikotoba ---------- */
   function encodeState() {
     var json = JSON.stringify(state);
@@ -1381,7 +1285,16 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     $('wb-import-msg').textContent = '復元しました（単語帳 ' + bookRefs().length + '枚）。';
   });
   $('wb-reset').addEventListener('click', function () {
-    if (!confirm('単語帳のデータ（マーク・覚えた記録・コイン・しおり・連続学習やすごろくの進み具合）をすべて消します。よろしいですか？')) return;
+    var btn = $('wb-reset');
+    if (btn.getAttribute('data-armed') !== '1') {
+      btn.setAttribute('data-armed', '1');
+      btn.classList.add('wb-armed');
+      btn.textContent = 'もう一度押すとすべて消します（取り消せません）';
+      $('wb-import-msg').textContent = '単語帳のデータ（マーク・覚えた記録・コイン・しおり・連続学習・合格への道の進み具合）をすべて消します。よければ同じボタンをもう一度押してください（15秒で自動で戻ります）';
+      setTimeout(function () { btn.removeAttribute('data-armed'); btn.classList.remove('wb-armed'); btn.textContent = '単語帳のデータをすべて消す'; }, 15000);
+      return;
+    }
+    btn.removeAttribute('data-armed'); btn.classList.remove('wb-armed'); btn.textContent = '単語帳のデータをすべて消す';
     state = defaultState();
     save();
     studyReady = false;
@@ -1396,7 +1309,6 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   ensureDaily();
   ensureDayStats();
   ensureMission();
-  ensureSugoroku();
   save();
   renderSets();
   renderStatus();
