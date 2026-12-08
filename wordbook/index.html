@@ -54,6 +54,7 @@
 .wb-corner-bookmark{top:10px;right:10px}
 .wb-corner-bookmark.on{background:var(--navy);color:#fff}
 .wb-progress{height:8px;background:#e8e2f2;border-radius:999px;margin:10px 0 4px;overflow:hidden}
+.wb-seek{width:100%;margin:12px 0 4px;accent-color:var(--navy);height:28px;cursor:pointer}
 .wb-progress i{display:block;height:100%;background:var(--navy);border-radius:999px;transition:width .25s}
 #wb-study-count{text-align:center}
 .wb-flash .wb-flash-set{color:var(--muted);font-size:.82rem;margin:0 0 8px}
@@ -184,7 +185,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       <button type="button" class="wb-corner wb-corner-bookmark" id="wb-bookmark" aria-label="自作単語帳に入れる">☆（自作単語帳に入れる）</button>
       <p class="wb-flash-hint" id="wb-flash-hint">カードを押すと答えが出ます。もう一度押すと表に戻ります（何度でも行き来できます）</p>
     </div>
-    <div class="wb-progress"><i id="wb-progress-bar"></i></div>
+    <input type="range" id="wb-seek" class="wb-seek" min="1" max="1" value="1" step="1" aria-label="カードの位置を移動">
     <div class="wb-study-nav">
       <div class="wb-nav-row wb-nav-row1">
         <button type="button" id="wb-explain">解説はこちら</button>
@@ -1110,8 +1111,8 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       bm.setAttribute('aria-label', on ? '自作単語帳に入っています。タップで外す' : '自作単語帳に入れる');
       bm.title = on ? '自作単語帳に入っています（タップで外す）' : '自作単語帳に入れる';
     }
-    var bar = $('wb-progress-bar');
-    if (bar && deck.length) bar.style.width = ((studyPos + 1) / deck.length * 100) + '%';
+    var seek = $('wb-seek');
+    if (seek && deck.length) { seek.max = deck.length; seek.value = studyPos + 1; }
   }
   var bmBtn = $('wb-bookmark');
   if (bmBtn) bmBtn.addEventListener('click', function (e) {
