@@ -33,6 +33,33 @@
     return setId + ':' + c.no;
   }
 
+
+  /* 本人の勉強を「合格への道」の実力に反映する分として貯める（ゲーム画面で反映）。 */
+  function studyGrow(kind) {
+    var ref = currentKey();
+    if (!ref) return;
+    var s = load();
+    if (!s.goukaku || typeof s.goukaku !== 'object') s.goukaku = {};
+    var g = s.goukaku;
+    var d0 = new Date();
+    var t = d0.getFullYear() + '-' + ('0' + (d0.getMonth() + 1)).slice(-2) + '-' + ('0' + d0.getDate()).slice(-2);
+    if (!g.studyDaily || g.studyDaily.date !== t) {
+      g.studyDaily = { date: t, points: 0, flipKeys: [], knownKeys: [], explainKeys: [] };
+    }
+    var d = g.studyDaily;
+    ['flipKeys', 'knownKeys', 'explainKeys'].forEach(function (k) {
+      if (!Array.isArray(d[k])) d[k] = [];
+    });
+    var keys = kind === 'explain' ? d.explainKeys : (kind === 'known' ? d.knownKeys : d.flipKeys);
+    if (keys.indexOf(ref) >= 0) return;
+    keys.push(ref);
+    var pts = kind === 'explain' ? 3 : (kind === 'known' ? 2 : 1);
+    var add = Math.min(pts, Math.max(0, 90 - (d.points || 0)));
+    d.points = (d.points || 0) + add;
+    g.studyPending = (typeof g.studyPending === 'number' ? g.studyPending : 0) + add;
+    save(s);
+  }
+
   var style = document.createElement('style');
   style.textContent =
     '.wbk-toggle{margin-left:6px;padding:6px 12px;border-radius:8px;border:1px solid #5b3a8e;' +
@@ -342,7 +369,14 @@
     explainP.className = 'fc-explain';
     var explainA = document.createElement('a');
     explainA.textContent = '解説はこちら →'; explainA.target = '_blank'; explainA.rel = 'noopener';
+    explainA.addEventListener('click', function () { studyGrow('explain'); });
     explainP.appendChild(explainA);
+    var fcFlip = document.getElementById('fc-flip');
+    if (fcFlip) fcFlip.addEventListener('click', function () {
+      setTimeout(function () { if (fcCard && fcCard.classList.contains('flipped')) studyGrow('flip'); }, 0);
+    });
+    var fcKnown = document.getElementById('fc-known');
+    if (fcKnown) fcKnown.addEventListener('click', function () { studyGrow('known'); });
 
     /* コマンドボタンを3段に組み替える（通常表示・全画面とも同じ配置） */
     if (nav) {
