@@ -145,7 +145,7 @@ body{padding-bottom:76px}
     <button type="button" class="gk-btn final" id="gk-final">本番試験を受ける（100コイン・1回だけ）</button>
   </div>
   <div id="gk-final-warn" class="gk-warn" style="display:none"></div>
-  <div id="gk-msg" class="gk-msg">模試を受けると学力が少しずつ上がります。コインが足りないときは、下のバーから⭐︎自作単語帳へ行って勉強して貯めてください。</div>
+  <div id="gk-msg" class="gk-msg">単語カードで勉強したり解説を読んだりすると、育てているキャラの実力が少しずつ上がります。模試でも上がります。コインが足りないときは、下のバーから⭐︎自作単語帳へ行って勉強して貯めてください。</div>
   <details class="gk-fold"><summary>本番の点数・判定について</summary><p class="gk-note">本番は1回だけ受けて、その点数で全10資格を判定します。点数が各資格の合格ライン以上なら合格で、合格した資格の数が結果です。10個全部合格は満点級で、非常に非常に非常に難しい挑戦です。本番の点数は、今の学力を中心に運の要素も入ります。模試をたくさん受けるほど、本番の点数は安定しやすくなります（くわしい仕組みは秘密です）。判定は合格した数でS・A・B・C・D・Eに分かれます。点数とラインは100点満点換算のゲーム内の目安で、実際の合格基準は試験ごとに異なります。公式情報を確認してください。合格を保証するものではありません。</p></details>
 </section>
 
@@ -187,6 +187,7 @@ body{padding-bottom:76px}
   <details class="gk-fold"><summary>遊び方・注意</summary>
   <ul>
     <li><strong>コインの貯め方：</strong><a href="/wordbook/">⭐︎自作単語帳</a>で勉強するとコインが貯まります（答えを開く・「覚えた」・今日のミッション・連続学習・セット制覇など）。世界一周すごろくで貯めたコイン残高も、そのまま引き継がれます。</li>
+    <li><strong>実力の上げ方：</strong>本人が単語カードを使えば使うほど、解説を読めば読むほど、育てているキャラの実力が少しずつ上がります（同じカードは1日1回まで、1日に上がる分には上限があります）。勉強の成果は、この画面を開いたときにまとめて反映されます。</li>
     <li><strong>模試（30コイン）：</strong>何度でも受けられ、受けるたびに学力が少し上がります。自動模試をオンにすると、コインがある間は自動で模試を受け続けます。「本番分の100コインを残す」をオンにすると、自動模試は本番代を残して止まります。</li>
     <li><strong>本番（100コイン）：</strong>キャラ1人につき1回だけ、手動で受けます。その1回の点数で全10資格を判定し、何個に合格したかが結果です。確認ダイアログの代わりに2回押し確認です（1回目で警告、もう一度押すと実行）。受けたあとはそのキャラの育成は終了し、記録が本番記録図鑑に残ります。</li>
     <li><strong>ガチャ：</strong>コインでは引けません。チケットは単語帳カード追加の節目3枚のみで、確率は上のとおり明示しています。課金はありません。</li>
@@ -227,6 +228,7 @@ body{padding-bottom:76px}
   var CHARS = [{"id": "sakura", "name": "さくら", "rarity": 1, "career": "OL（事務職）", "profile": "仕事帰りのカフェが勉強部屋。手帳に付箋を貼るのが好き", "specialty": "事務・総務系", "rate": 1.4}, {"id": "kenji", "name": "けんじ", "rarity": 1, "career": "営業マン", "profile": "移動中の電車が勉強時間。数字には強いが暗記は苦手", "specialty": "営業・マーケ系", "rate": 1.35}, {"id": "paguo", "name": "ぱぐお", "rarity": 1, "career": "努力家ぱぐお", "profile": "強がるけどしっぽは正直。飼い主に応援されながら勉強中", "specialty": "全般（バランス型）", "rate": 1.35}, {"id": "miho", "name": "みほ", "rarity": 1, "career": "主婦・子育て中", "profile": "子どもが寝たあとの30分が勝負。家計簿は完璧", "specialty": "家計・生活系", "rate": 1.3}, {"id": "takuya", "name": "たくや", "rarity": 1, "career": "コンビニ店長", "profile": "夜勤明けに勉強。接客で鍛えた記憶力が武器", "specialty": "接客・販売系", "rate": 1.28}, {"id": "yuko", "name": "ゆうこ", "rarity": 1, "career": "新入社員", "profile": "入社1年目。先輩に追いつきたくて資格に挑戦", "specialty": "基礎全般", "rate": 1.25}, {"id": "aya", "name": "あや", "rarity": 2, "career": "看護師", "profile": "夜勤の合間に勉強。人の役に立つ資格を目指す", "specialty": "医療・福祉系", "rate": 1.2}, {"id": "daisuke", "name": "だいすけ", "rarity": 2, "career": "公務員", "profile": "窓口対応で鍛えた丁寧さ。条文を読むのが得意", "specialty": "法律・行政系", "rate": 1.18}, {"id": "nana", "name": "なな", "rarity": 2, "career": "保育士", "profile": "子どもと遊ぶのが仕事。覚える歌は全部暗記できる", "specialty": "教育・子ども系", "rate": 1.16}, {"id": "shin", "name": "しん", "rarity": 2, "career": "宅配ドライバー", "profile": "地理と道は全部頭の中。地図を見るのが趣味", "specialty": "不動産・地理系", "rate": 1.14}, {"id": "rie", "name": "りえ", "rarity": 2, "career": "美容師", "profile": "お客さんとの会話で情報収集。手先が器用", "specialty": "美容・接客系", "rate": 1.12}, {"id": "koji", "name": "こうじ", "rarity": 2, "career": "工場勤務", "profile": "ものづくりの現場20年。図面と数字に強い", "specialty": "技術・製造系", "rate": 1.1}, {"id": "mai", "name": "まい", "rarity": 3, "career": "フリーランスデザイナー", "profile": "独立して税金と契約に直面。自分で守るために勉強", "specialty": "デザイン・独立系", "rate": 1.05}, {"id": "hiro", "name": "ひろ", "rarity": 3, "career": "元教師", "profile": "教える側から学ぶ側へ。ノートの取り方はプロ級", "specialty": "教育・文章系", "rate": 1.03}, {"id": "sora", "name": "そら", "rarity": 3, "career": "元客室乗務員", "profile": "世界を飛び回ったあと、地に足をつける決意", "specialty": "語学・接客系", "rate": 1.0}, {"id": "go", "name": "ごう", "rarity": 3, "career": "元消防士", "profile": "現場の判断力は一級品。体力もまだまだ現役", "specialty": "防災・安全系", "rate": 0.98}, {"id": "chie", "name": "ちえ", "rarity": 3, "career": "料理人", "profile": "味覚と段取りのプロ。原価計算はお手のもの", "specialty": "飲食・衛生系", "rate": 0.96}, {"id": "ren", "name": "れん", "rarity": 3, "career": "起業家（小さな会社）", "profile": "経営の数字を自分で読めるようになりたい", "specialty": "経営・会計系", "rate": 0.95}, {"id": "kai", "name": "かい", "rarity": 4, "career": "元プロ野球選手（架空）", "profile": "引退後の第二の人生。勝負強さは本物", "specialty": "スポーツ・勝負系", "rate": 0.9}, {"id": "riku", "name": "りく", "rarity": 4, "career": "元パイロット", "profile": "空の上では冷静沈着。マニュアル暗記は得意分野", "specialty": "技術・法規系", "rate": 0.86}, {"id": "hana", "name": "はな", "rarity": 4, "career": "元バレリーナ", "profile": "毎日の稽古で鍛えた継続力。姿勢がきれい", "specialty": "継続・集中系", "rate": 0.85}, {"id": "jin", "name": "じん", "rarity": 4, "career": "元力士", "profile": "土俵で培った胆力。暗記は「四股を踏むように」毎日", "specialty": "胆力・継続系", "rate": 0.84}, {"id": "mio", "name": "みお", "rarity": 4, "career": "元アナウンサー", "profile": "言葉のプロ。条文の音読が誰より上手い", "specialty": "言葉・法律系", "rate": 0.82}, {"id": "hikari", "name": "ひかり", "rarity": 4, "career": "元オリンピック選手（架空）", "profile": "金メダルの次は合格証。追い込みの強さは別格", "specialty": "勝負・追い込み系", "rate": 0.88}, {"id": "yume", "name": "ゆめ", "rarity": 5, "career": "元アイドル", "profile": "ステージを降りて、今度は資格の舞台へ。このゲームの目玉キャラ", "specialty": "表現・暗記系", "rate": 0.67}, {"id": "reina", "name": "れいな", "rarity": 5, "career": "モデル引退後に資格挑戦", "profile": "ランウェイから試験会場へ。集中力と美意識は一級品", "specialty": "表現・集中系", "rate": 0.72}, {"id": "ten", "name": "てん", "rarity": 5, "career": "天才肌の元棋士", "profile": "読む力は天下一品。盤面のように論点を整理する", "specialty": "論理・戦略系", "rate": 0.7}, {"id": "akari", "name": "あかり", "rarity": 5, "career": "元宇宙飛行士候補生", "profile": "宇宙には行けなかったが、知識の宇宙は無限", "specialty": "科学・技術系", "rate": 0.69}, {"id": "so", "name": "そう", "rarity": 5, "career": "元マジシャン", "profile": "手品の種明かしのように、条文の仕掛けを見抜く", "specialty": "観察・記憶系", "rate": 0.68}, {"id": "paguo-legend", "name": "ぱぐお（伝説）", "rarity": 5, "career": "伝説のぱぐお", "profile": "耳と顔が金色に光るという噂。会えたら奇跡", "specialty": "全般（最強）", "rate": 0.67}];
   var QUALS = [{"id": "kikenbutsu", "name": "危険物取扱者", "short": "危険物", "pass": 40}, {"id": "denkikojishi", "name": "電気工事士", "short": "電気工事士", "pass": 48}, {"id": "fp", "name": "FP技能検定", "short": "FP", "pass": 55}, {"id": "boki", "name": "日商簿記", "short": "簿記", "pass": 62}, {"id": "takken", "name": "宅建（宅地建物取引士）", "short": "宅建", "pass": 68}, {"id": "shokenka", "name": "不動産証券化マスター", "short": "証券化", "pass": 74}, {"id": "gyoseishoshi", "name": "行政書士", "short": "行政書士", "pass": 80}, {"id": "sharoushi", "name": "社会保険労務士（社労士）", "short": "社労士", "pass": 86}, {"id": "kantei", "name": "不動産鑑定士", "short": "鑑定士", "pass": 93}, {"id": "shihoshoshi", "name": "司法書士", "short": "司法書士", "pass": 100}];
   var LEGACY_PASS = {"takken": 70, "boki": 70, "fp": 60, "gyoseishoshi": 60, "shokenka": 70, "kantei": 65};
+  var BONUS_SETS = [["boki/words/1kyu-ch1", 87], ["boki/words/1kyu-ch10", 82], ["boki/words/1kyu-ch2", 84], ["boki/words/1kyu-ch3", 81], ["boki/words/1kyu-ch4", 83], ["boki/words/1kyu-ch5", 83], ["boki/words/1kyu-ch6", 80], ["boki/words/1kyu-ch7", 80], ["boki/words/1kyu-ch8", 83], ["boki/words/1kyu-ch9", 82], ["boki/words/2kyu-ch1", 104], ["boki/words/2kyu-ch2", 100], ["boki/words/2kyu-ch3", 110], ["boki/words/2kyu-ch4", 103], ["boki/words/2kyu-ch5", 100], ["boki/words/3kyu-ch1", 70], ["boki/words/3kyu-ch2a", 77], ["boki/words/3kyu-ch2b", 77], ["boki/words/3kyu-ch3", 68], ["boki/words/3kyu-ch4", 48]];
   var MILESTONES = [
     { at: 10, kind: 'normal', id: 'marks10' },
     { at: 50, kind: 'normal', id: 'marks50' },
@@ -254,7 +256,8 @@ body{padding-bottom:76px}
   function defaultGoukaku() {
     return { v: 1, owned: { paguo: defaultOwned() }, selected: 'paguo', qual: 'takken',
       tickets: { normal: 0, rare: 0 }, claimed: [], marksMax: 0, seeds: 0,
-      autoMock: false, reserveFinal: true };
+      autoMock: false, reserveFinal: true, studyPending: 0, studyDaily: null, studyTotal: 0,
+      bonusArmed: false, bonusUsed: false };
   }
 
   /* ---------- state（単語帳と共有・既存フィールドは壊さない） ---------- */
@@ -292,6 +295,10 @@ body{padding-bottom:76px}
     if (!Array.isArray(g.claimed)) g.claimed = [];
     if (typeof g.marksMax !== 'number' || g.marksMax < 0) g.marksMax = 0;
     if (typeof g.seeds !== 'number' || g.seeds < 0) g.seeds = 0;
+    if (typeof g.studyPending !== 'number' || g.studyPending < 0) g.studyPending = 0;
+    if (typeof g.studyTotal !== 'number' || g.studyTotal < 0) g.studyTotal = 0;
+    g.bonusArmed = !!g.bonusArmed;
+    g.bonusUsed = !!g.bonusUsed;
     g.autoMock = !!g.autoMock;
     g.reserveFinal = g.reserveFinal !== false;
     return s;
@@ -315,13 +322,39 @@ body{padding-bottom:76px}
     });
   }
   checkMilestones();
-  save();
+  function checkBonus() {
+    if (G.bonusUsed || G.bonusArmed) return;
+    var have = {};
+    state.marks.forEach(function (r) { have[r] = 1; });
+    for (var i = 0; i < BONUS_SETS.length; i++) {
+      for (var n = 1; n <= BONUS_SETS[i][1]; n++) {
+        if (!have[BONUS_SETS[i][0] + ':' + n]) return;
+      }
+    }
+    G.bonusArmed = true;
+  }
+  checkBonus();
 
   /* ---------- 学力・点数 ---------- */
   function expected(o) { return Math.round(o.mu * 100); }
   function grow(o, c) {
     o.mu += 0.03 * c.rate * Math.pow(1 - o.mu, 2) * (0.45 + 0.55 * o.mu);
     if (o.mu > 0.9999) o.mu = 0.9999;
+  }
+  /* 本人の勉強（単語カード・解説）で貯まった分を、育てているキャラの実力に反映する。
+     勉強分は単語帳・カードページ側が studyPending に貯め、ここでまとめて反映する。 */
+  var studyApplied = 0;
+  function applyStudyPending() {
+    if (!G.studyPending) return;
+    var o = G.owned[G.selected];
+    if (!o || o.finals > 0) return; /* 本番済みのキャラには反映せず、次のキャラのために残す */
+    var c = charById[G.selected];
+    var pts = G.studyPending;
+    o.mu += 0.001 * pts * c.rate * Math.pow(1 - o.mu, 2) * (0.45 + 0.55 * o.mu);
+    if (o.mu > 0.9999) o.mu = 0.9999;
+    G.studyTotal += pts;
+    studyApplied = pts;
+    G.studyPending = 0;
   }
   function gauss() {
     var u = 0, v = 0;
@@ -525,6 +558,7 @@ body{padding-bottom:76px}
   function selectChar(id) {
     if (!G.owned[id]) return;
     G.selected = id;
+    applyStudyPending();
     finalArmed = false;
     $('gk-final-warn').style.display = 'none';
     save();
@@ -621,6 +655,27 @@ body{padding-bottom:76px}
   function drawGacha(kind) {
     if (G.tickets[kind] <= 0) return;
     G.tickets[kind] -= 1;
+    checkBonus();
+    if (G.bonusArmed && !G.bonusUsed) {
+      G.bonusArmed = false;
+      G.bonusUsed = true;
+      var bc = charById.yume;
+      var bNew = !G.owned[bc.id];
+      if (bNew) G.owned[bc.id] = defaultOwned();
+      else G.seeds += 1;
+      save();
+      renderAll();
+      var bel = $('gk-gacha-result');
+      bel.style.display = 'block';
+      bel.innerHTML = '<div class="gk-gacha-result"><img src="chars/' + bc.id + '.webp" alt="' + bc.name + '">' +
+        '<div><strong>' + stars(bc.rarity) + ' ' + bc.name + '</strong>（' + bc.career + '）<br>' +
+        bc.profile + '<br>' +
+        (bNew ? '👑 目玉キャラ「ゆめ」が加わりました！下のキャラ図鑑から「育てる」で切り替えられます。'
+              : 'すでに持っているキャラだったので「学力の種」になりました（種 ' + G.seeds + '個）。') +
+        '</div></div>';
+      ga('goukaku_gacha_' + kind);
+      return;
+    }
     var table = kind === 'rare'
       ? [[3, 85], [4, 10], [5, 5]]
       : [[1, 45], [2, 30], [3, 15], [4, 9], [5, 1]];
@@ -758,6 +813,12 @@ body{padding-bottom:76px}
   });
 
   /* ---------- 初期化 ---------- */
+  applyStudyPending();
+  save();
+  if (studyApplied > 0) {
+    setMsg('📚 勉強の成果が反映されました。単語カードや解説で勉強した分だけ、' +
+      cur().name + 'の実力が上がっています（今の学力は期待点' + expected(curOwned()) + '点くらい）。');
+  }
   $('gk-qual-list').innerHTML = QUALS.map(function (q) {
     return '<li><a href="/' + q.id + '/">' + q.name + '</a>：ライン' + q.pass + '点</li>';
   }).join('');
