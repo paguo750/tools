@@ -32,6 +32,13 @@ table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-siz
 table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
 table.word-table th{background:#f4f6f8}
 table.word-table .tq{font-weight:700}
+.wb-return-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#5b3a8e;color:#fff;border-radius:0 0 12px 12px;padding:10px 14px;margin:0 0 14px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.wb-return-btn{background:#fff;color:#5b3a8e;border:2px solid #fff;border-radius:999px;padding:10px 22px;font-size:1rem;font-weight:700;cursor:pointer}
+.wb-return-btn:active{background:#fdf6e3}
+.wb-return-bar span{font-size:.85rem;color:#fff}
+.wb-return-bottom{margin:28px 0 8px;text-align:center}
+.wb-return-bottom .wb-return-btn{background:#5b3a8e;color:#fff;border-color:#5b3a8e;padding:14px 34px;font-size:1.05rem}
+@media (prefers-color-scheme:dark){.wb-return-bar{background:#3d2766}.wb-return-btn{background:#f5eedd;color:#3d2766;border-color:#f5eedd}.wb-return-bottom .wb-return-btn{background:#5b3a8e;color:#fff;border-color:#8a6fc0}}
 @media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
 </style>
 </head>
@@ -54,6 +61,7 @@ table.word-table .tq{font-weight:700}
   </div>
 </header>
 <div class="wrap">
+  <div class="wb-return-bar"><button type="button" class="wb-return-btn" data-wb-return>← 単語帳に戻る</button><span>別タブで開いた場合は、このタブを閉じて学習中のカードに戻ります</span></div>
   <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/shokenka/">不動産証券化マスター</a> ＞ 論点解説</p>
   <section class="hub-head">
     <p class="hub-eyebrow">不動産証券化マスター｜104 法務 論点解説</p>
@@ -125,6 +133,7 @@ table.word-table .tq{font-weight:700}
   <h2>次にやること</h2>
   <p>解説を読んだら、<a href="/shokenka/words/104-houmu.html">104 法務 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
   <p>出典：借地借家法（22条・23条・31条・32条・38条等）、建物の区分所有等に関する法律、都市計画法・建築基準法、土壌汚染対策法、大気汚染防止法・労働安全衛生法関係法令、ポリ塩化ビフェニル廃棄物の適正な処理の推進に関する特別措置法（いずれもe-Gov法令検索で照合、2026年12月8日確認）。過去問の問題文・選択肢の転載はありません。</p>
+  <div class="wb-return-bottom"><button type="button" class="wb-return-btn" data-wb-return>← 単語帳に戻る</button></div>
 </div>
 <footer class="site-footer">
   <div class="wrap">
@@ -136,5 +145,11 @@ table.word-table .tq{font-weight:700}
     </nav>
   </div>
 </footer>
+<script>
+document.querySelectorAll('[data-wb-return]').forEach(function(b){b.addEventListener('click',function(){
+  try{window.close();}catch(e){}
+  setTimeout(function(){location.href='/wordbook/';},350);
+});});
+</script>
 </body>
 </html>
