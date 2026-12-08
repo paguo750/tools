@@ -229,7 +229,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
     <button type="button" id="wb-exit" class="wb-exit">← 元の画面に戻す</button>
     <div style="display:none">
     </div>
-    <p class="wb-note">答えを開くとコインが貯まります（同じカードは1日1回まで）。「覚えた」を押すと進み具合に記録されます。連続学習・今日のミッション・セット制覇でもコインが貯まります（1日の上限は50コイン）。くわしくは<a href="/wordbook/about/">自作単語帳について</a>を見てください。</p>
+    <p class="wb-note">答えを開くとコインが貯まり、育成ゲーム「合格への道」のキャラの実力も少し上がります。解説を読むと、さらに上がります（同じカードは1日1回まで）。「覚えた」を押すと進み具合に記録されます。連続学習・今日のミッション・セット制覇でもコインが貯まります（1日の上限は50コイン）。くわしくは<a href="/wordbook/about/">自作単語帳について</a>を見てください。</p>
   </div>
   <div id="wb-study-done" style="display:none">
     <h3>1周しました</h3>
@@ -266,7 +266,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
 
 <section id="view-game">
   <h2>コインとゲーム「合格への道」</h2>
-  <p>勉強で貯まるコインは、育成ゲーム「合格への道」の模試・本番に使えます。資格を目指す社会人を育てて、模試を繰り返して学力を上げ、本番は1人1回だけ挑戦します。キャラガチャはコインでは引けず、自作単語帳へのカード追加の節目（10枚・50枚・100枚）でもらえる特別なガチャチケットで引きます。</p>
+  <p>勉強で貯まるコインは、育成ゲーム「合格への道」の模試・本番に使えます。単語カードを使ったり解説を読んだりするほど、育てているキャラの実力も少しずつ上がります。資格を目指す社会人を育てて、本番は1人1回だけ挑戦します。本番の点数には運の要素も入ります。キャラガチャはコインでは引けず、自作単語帳へのカード追加の節目（10枚・50枚・100枚）でもらえる特別なガチャチケットで引きます。</p>
   <a class="wb-game-cta" href="/game/">🎮 合格への道はこちら →</a>
   <p class="wb-game-cta-note">コイン残高は下の切り替えバーにも常時表示されます。くわしくは<a href="/wordbook/about/">自作単語帳について</a>を見てください。</p>
 </section>
@@ -393,6 +393,28 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
     state.coins += amt;
     state.flipDaily.earned += amt;
     return amt;
+  }
+
+  /* 本人の勉強を「合格への道」の実力に反映する分として貯める（ゲーム画面で反映）。
+     同じカードは種類ごとに1日1回まで。1日の上限あり（詳細な数値は公開面に出さない）。 */
+  function studyGrow(kind, ref) {
+    if (!ref) return;
+    if (!state.goukaku || typeof state.goukaku !== 'object') state.goukaku = {};
+    var g = state.goukaku, t = today();
+    if (!g.studyDaily || g.studyDaily.date !== t) {
+      g.studyDaily = { date: t, points: 0, flipKeys: [], knownKeys: [], explainKeys: [] };
+    }
+    var d = g.studyDaily;
+    ['flipKeys', 'knownKeys', 'explainKeys'].forEach(function (k) {
+      if (!Array.isArray(d[k])) d[k] = [];
+    });
+    var keys = kind === 'explain' ? d.explainKeys : (kind === 'known' ? d.knownKeys : d.flipKeys);
+    if (keys.indexOf(ref) >= 0) return;
+    keys.push(ref);
+    var pts = kind === 'explain' ? 3 : (kind === 'known' ? 2 : 1);
+    var add = Math.min(pts, Math.max(0, 90 - (d.points || 0)));
+    d.points = (d.points || 0) + add;
+    g.studyPending = (typeof g.studyPending === 'number' ? g.studyPending : 0) + add;
   }
   function rankOf(coins) {
     var cur = RANKS[0], next = null;
@@ -1056,6 +1078,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
       state.flipDaily.keys.push(ref);
       state.dayStats.flips++;
       earn(1);
+      studyGrow('flip', ref);
     }
     recordStudy();
     checkMission();
@@ -1166,7 +1189,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
     exBtn.style.display = anchor ? '' : 'none';
     exBtn.classList.toggle('wb-explain-off', !anchor);
     exBtn.textContent = '解説はこちら →';
-    exBtn.onclick = anchor ? function () { window.open(anchor.charAt(0) === '/' ? anchor : base + '#' + anchor, '_blank', 'noopener'); } : null;
+    exBtn.onclick = anchor ? function () { studyGrow('explain', ref); save(); window.open(anchor.charAt(0) === '/' ? anchor : base + '#' + anchor, '_blank', 'noopener'); } : null;
     var bm = $('wb-bookmark');
     if (bm) {
       bm.textContent = on ? '★（自作単語帳から外す）' : '☆（自作単語帳に入れる）';
@@ -1229,6 +1252,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
       state.rewarded.push(ref);
       earn(2);
     }
+    studyGrow('known', ref);
     recordStudy();
     checkMission();
     checkConquests();
