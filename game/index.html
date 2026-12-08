@@ -145,7 +145,7 @@ body{padding-bottom:76px}
     <button type="button" class="gk-btn final" id="gk-final">本番試験を受ける（100コイン・1回だけ）</button>
   </div>
   <div id="gk-final-warn" class="gk-warn" style="display:none"></div>
-  <div id="gk-msg" class="gk-msg">単語カードで勉強したり解説を読んだりすると、育てているキャラの実力が少しずつ上がります。模試でも上がります。コインが足りないときは、下のバーから⭐︎自作単語帳へ行って勉強して貯めてください。</div>
+  <div id="gk-msg" class="gk-msg">単語カードを使ったり解説を読んだりするとコインが貯まります。そのコインで模試を受けると、育てているキャラの実力が上がります。コインが足りないときは、下のバーから⭐︎自作単語帳へ行って勉強して貯めてください。</div>
   <details class="gk-fold"><summary>本番の点数・判定について</summary><p class="gk-note">本番は1回だけ受けて、その点数で全10資格を判定します。点数が各資格の合格ライン以上なら合格で、合格した資格の数が結果です。10個全部合格は満点級で、非常に非常に非常に難しい挑戦です。本番の点数は、今の学力を中心に運の要素も入ります。模試をたくさん受けるほど、本番の点数は安定しやすくなります（くわしい仕組みは秘密です）。判定は合格した数でS・A・B・C・D・Eに分かれます。点数とラインは100点満点換算のゲーム内の目安で、実際の合格基準は試験ごとに異なります。公式情報を確認してください。合格を保証するものではありません。</p></details>
 </section>
 
@@ -186,8 +186,8 @@ body{padding-bottom:76px}
 <section aria-label="遊び方と注意">
   <details class="gk-fold"><summary>遊び方・注意</summary>
   <ul>
-    <li><strong>コインの貯め方：</strong><a href="/wordbook/">⭐︎自作単語帳</a>で勉強するとコインが貯まります（答えを開く・「覚えた」・今日のミッション・連続学習・セット制覇など）。世界一周すごろくで貯めたコイン残高も、そのまま引き継がれます。</li>
-    <li><strong>実力の上げ方：</strong>本人が単語カードを使えば使うほど、解説を読めば読むほど、育てているキャラの実力が少しずつ上がります（同じカードは1日1回まで、1日に上がる分には上限があります）。勉強の成果は、この画面を開いたときにまとめて反映されます。</li>
+    <li><strong>コインの貯め方：</strong><a href="/wordbook/">⭐︎自作単語帳</a>で単語カードを使ったり解説を読んだりするとコインが貯まります（答えを開く・「覚えた」・解説を開く・今日のミッション・連続学習・セット制覇など）。世界一周すごろくで貯めたコイン残高も、そのまま引き継がれます。</li>
+    <li><strong>実力の上げ方：</strong>単語カード・解説で貯めたコインで模試を受けることで、育てているキャラの実力が上がります。</li>
     <li><strong>模試（30コイン）：</strong>何度でも受けられ、受けるたびに学力が少し上がります。自動模試をオンにすると、コインがある間は自動で模試を受け続けます。「本番分の100コインを残す」をオンにすると、自動模試は本番代を残して止まります。</li>
     <li><strong>本番（100コイン）：</strong>キャラ1人につき1回だけ、手動で受けます。その1回の点数で全10資格を判定し、何個に合格したかが結果です。確認ダイアログの代わりに2回押し確認です（1回目で警告、もう一度押すと実行）。受けたあとはそのキャラの育成は終了し、記録が本番記録図鑑に残ります。</li>
     <li><strong>ガチャ：</strong>コインでは引けません。チケットは単語帳カード追加の節目3枚のみで、確率は上のとおり明示しています。課金はありません。</li>
@@ -256,7 +256,7 @@ body{padding-bottom:76px}
   function defaultGoukaku() {
     return { v: 1, owned: { paguo: defaultOwned() }, selected: 'paguo', qual: 'takken',
       tickets: { normal: 0, rare: 0 }, claimed: [], marksMax: 0, seeds: 0,
-      autoMock: false, reserveFinal: true, studyPending: 0, studyDaily: null, studyTotal: 0,
+      autoMock: false, reserveFinal: true,
       bonusArmed: false, bonusUsed: false };
   }
 
@@ -295,8 +295,6 @@ body{padding-bottom:76px}
     if (!Array.isArray(g.claimed)) g.claimed = [];
     if (typeof g.marksMax !== 'number' || g.marksMax < 0) g.marksMax = 0;
     if (typeof g.seeds !== 'number' || g.seeds < 0) g.seeds = 0;
-    if (typeof g.studyPending !== 'number' || g.studyPending < 0) g.studyPending = 0;
-    if (typeof g.studyTotal !== 'number' || g.studyTotal < 0) g.studyTotal = 0;
     g.bonusArmed = !!g.bonusArmed;
     g.bonusUsed = !!g.bonusUsed;
     g.autoMock = !!g.autoMock;
@@ -340,21 +338,6 @@ body{padding-bottom:76px}
   function grow(o, c) {
     o.mu += 0.03 * c.rate * Math.pow(1 - o.mu, 2) * (0.45 + 0.55 * o.mu);
     if (o.mu > 0.9999) o.mu = 0.9999;
-  }
-  /* 本人の勉強（単語カード・解説）で貯まった分を、育てているキャラの実力に反映する。
-     勉強分は単語帳・カードページ側が studyPending に貯め、ここでまとめて反映する。 */
-  var studyApplied = 0;
-  function applyStudyPending() {
-    if (!G.studyPending) return;
-    var o = G.owned[G.selected];
-    if (!o || o.finals > 0) return; /* 本番済みのキャラには反映せず、次のキャラのために残す */
-    var c = charById[G.selected];
-    var pts = G.studyPending;
-    o.mu += 0.001 * pts * c.rate * Math.pow(1 - o.mu, 2) * (0.45 + 0.55 * o.mu);
-    if (o.mu > 0.9999) o.mu = 0.9999;
-    G.studyTotal += pts;
-    studyApplied = pts;
-    G.studyPending = 0;
   }
   function gauss() {
     var u = 0, v = 0;
@@ -558,7 +541,6 @@ body{padding-bottom:76px}
   function selectChar(id) {
     if (!G.owned[id]) return;
     G.selected = id;
-    applyStudyPending();
     finalArmed = false;
     $('gk-final-warn').style.display = 'none';
     save();
@@ -813,12 +795,7 @@ body{padding-bottom:76px}
   });
 
   /* ---------- 初期化 ---------- */
-  applyStudyPending();
   save();
-  if (studyApplied > 0) {
-    setMsg('📚 勉強の成果が反映されました。単語カードや解説で勉強した分だけ、' +
-      cur().name + 'の実力が上がっています（今の学力は期待点' + expected(curOwned()) + '点くらい）。');
-  }
   $('gk-qual-list').innerHTML = QUALS.map(function (q) {
     return '<li><a href="/' + q.id + '/">' + q.name + '</a>：ライン' + q.pass + '点</li>';
   }).join('');
