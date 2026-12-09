@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#412a68">
 <title>自作単語帳について｜使い方・しおりとコイン・セーブのやり方｜ぱぐおとお勉強</title>
 <meta name="description" content="自作単語帳の使い方まとめ。カードへの★の付け方、並び替え、しおり（続きから再開）、学習コインとランク、セーブとあいことばのやり方、注意書きを説明します。">
 <link rel="canonical" href="https://tools.pug-o.jp/wordbook/about/">
@@ -162,13 +163,14 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
       <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" style="font-weight:700;color:#5b3a8e">📚 ⭐︎自作単語帳</a>
       <a href="/game/" style="font-weight:700;color:#5b3a8e">🎮 合格への道</a>
@@ -179,9 +181,9 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap" style="max-width:900px; margin:0 auto; padding:24px 16px 48px;">
-<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/study/">学習ツール一覧</a> ＞ <a href="/wordbook/">自作単語帳</a> ＞ 自作単語帳について</p>
+<nav class="breadcrumb" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/study/">学習ツール一覧</a> ＞ <a href="/wordbook/">自作単語帳</a> ＞ <span aria-current="page">自作単語帳について</span></nav>
 <h1>自作単語帳について</h1>
 <a class="wb-bigbtn" href="/wordbook/">⭐︎自作単語帳&amp;合格への道を開く →</a>
 <div class="wb-duo" aria-label="メインの二つ"><a href="/wordbook/">📚 ⭐︎自作単語帳<small>単語カードで勉強してコインを貯める</small></a><a href="/game/">🎮 合格への道<small>社会人を育てて本番一発勝負に挑む</small></a></div>
@@ -244,13 +246,13 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">このサイトについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>
       <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
     </nav>
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="姉妹サイト">
       姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ（ぱぐお）</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>
     </nav>
     <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>

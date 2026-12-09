@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#412a68">
 <title>お問い合わせ｜ぱぐおとお勉強</title>
 <meta name="description" content="ぱぐおとお勉強（tools.pug-o.jp）へのお問い合わせ方法のご案内です。問題・解説の誤りのご指摘などは、運営元「ぱぐのしっぽ」の窓口からお願いします。">
 <link rel="canonical" href="https://tools.pug-o.jp/contact/">
@@ -12,6 +13,9 @@
 <meta property="og:description" content="ぱぐおとお勉強へのお問い合わせ方法のご案内。">
 <meta property="og:url" content="https://tools.pug-o.jp/contact/">
 <meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="ぱぐおとお勉強">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/images/favicon.png">
@@ -27,13 +31,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "お問い合わせ", "item": "https://tools.pug-o.jp/contact/"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
-      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
       <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/shikaku/">資格一覧・解説</a>
       <a href="/study/">一問一答・単語カード</a>
@@ -42,9 +47,9 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
-  <p class="crumbs"><a href="/">トップ</a> ＞ お問い合わせ</p>
+  <nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <span aria-current="page">お問い合わせ</span></nav>
 
 <section class="hub-head">
   <h1>お問い合わせ</h1>
@@ -68,18 +73,27 @@
   <p style="margin-top:24px; font-size:0.9rem">運営：ぱぐおとお勉強（ぱぐのしっぽ）</p>
 </section>
 
+<section>
+  <h2>ご連絡の際に書いていただきたいこと</h2>
+  <ul>
+    <li>対象ページのURL（アドレスバーに表示されているもの）</li>
+    <li>気になった箇所の引用と、正しいと考える内容</li>
+    <li>根拠となる公的資料があれば、その名前（法令名・試験実施機関の公表資料など）</li>
+  </ul>
+  <p>資格試験の制度・日程・出題範囲は、試験実施機関の公式発表が正本です。当サイトの解説は学習用の一般的な整理であり、受験手続きや資格の要否についての個別判断は、各実施機関の案内でご確認ください。サイトの成り立ちや学習機能の使い方は「<a href="/about/">このサイトについて</a>」と「<a href="/study/">一問一答・単語カード</a>」にまとめています。</p>
+</section>
 </div>
 </main>
-<aside class="source-note"><p>最終更新：2026年12月8日</p></aside>
+<aside class="source-note"><p>最終更新：2026年12月9日</p></aside>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">このサイトについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>
       <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
     </nav>
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="姉妹サイト">
       姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ（ぱぐお）</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>
     </nav>
     <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>

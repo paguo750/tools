@@ -592,3 +592,4 @@ input[type="checkbox"]{width:20px;height:20px}
 .skip-link{background:#412a68}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #5b3a8e;outline-offset:2px}
 input[type="checkbox"]{accent-color:#5b3a8e}
+nav.breadcrumb{margin:1em 0} /* angleA2-20261209: p->nav化で余白維持 */

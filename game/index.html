@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#412a68">
 <title>合格への道｜資格を目指す社会人を育てる育成ゲーム｜ぱぐおとお勉強</title>
 <meta name="description" content="単語カードで貯めたコインで模試を受け、資格を目指す社会人キャラを育てる育成ゲーム「合格への道」。育てて育てて、本番1回で何個の資格に合格できるか（全部で10個）。本番試験は1人につき1回だけ。無料・登録不要・課金なしです。">
 <link rel="canonical" href="https://tools.pug-o.jp/game/">
@@ -78,13 +79,14 @@ body{padding-bottom:76px}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "合格への道"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
       <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" style="font-weight:700;color:#5b3a8e">★自作単語帳</a>
       <a href="/shikaku/">資格一覧・解説</a>
@@ -94,9 +96,9 @@ body{padding-bottom:76px}
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap" style="max-width:900px; margin:0 auto; padding:24px 16px 48px;">
-<p class="breadcrumb"><a href="/">トップ</a> ＞ 合格への道</p>
+<nav class="breadcrumb" aria-label="パンくず"><a href="/">トップ</a> ＞ <span aria-current="page">合格への道</span></nav>
 <h1>🎮 合格への道</h1>
 <p>育てて育てて、<strong>本番1回で何個の資格に合格できるか</strong>（全部で10個）。<strong>本番はキャラ1人につき1回だけ</strong>。コインは<a href="/wordbook/">⭐︎自作単語帳</a>で勉強して貯めます。</p>
 <p id="gk-sugoroku-memory" class="gk-note" style="display:none"></p>
@@ -180,6 +182,7 @@ body{padding-bottom:76px}
     <li><strong>模試（30コイン）：</strong>何度でも受けられ、受けるたびに学力が少し上がります。自動模試をオンにすると、コインが貯まるたびに自動で模試を受けます（このページを開いたとき・単語帳から戻ったときにもまとめて受けます）。「本番分の100コインを残す」をオンにすると、本番代を残すためコイン130以上で自動模試が始まります。</li>
     <li><strong>本番（100コイン）：</strong>キャラ1人につき1回だけ、手動で受けます。その1回の点数で全10資格を判定し、何個に合格したかが結果です。確認ダイアログの代わりに2回押し確認です（1回目で警告、もう一度押すと実行）。受けたあとはそのキャラの育成は終了し、記録が本番記録図鑑に残ります。</li>
     <li><strong>ガチャ：</strong>コインでは引けません。チケットは単語帳カード追加の節目でもらえます。チケットはイベント等でもらえることもあります。確率は上のとおり明示しています。課金はありません。</li>
+    <li><strong>コイン・チケットについて：</strong>コインとチケットはゲーム内だけのもので、換金はできません。現金や、換金可能な報酬・景品との交換もありません。</li>
     <li><strong>点数と判定：</strong>100点満点換算のゲーム内の目安です。10資格の合格ラインもゲーム内の目安で、実際の合格基準・難易度は試験ごとに異なります。公式情報を確認してください。合格を保証するものではありません。</li>
     <li><strong>セーブ：</strong>データはこの端末のブラウザの中にだけ保存されます（サーバーには送信されません）。ブラウザのデータを消したり、シークレットモードで開いたりすると消えます。別の端末へ移すときは、単語帳の「データ・あいことば」タブのあいことば（W2ではじまるもの。旧WBK1-のあいことばも使えます）を使ってください。あいことばには単語帳と一緒に、このゲームの状態（キャラ・学力・チケット・本番記録）も含まれて一緒に移ります。あいことばはセーブデータそのものなので、公開したり知らない人に送ったりしないでください。</li>
     <li><strong>音：</strong>このゲームでは音は出ません。</li>
@@ -191,13 +194,13 @@ body{padding-bottom:76px}
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">このサイトについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>
       <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
     </nav>
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="姉妹サイト">
       姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ（ぱぐお）</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>
     </nav>
     <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>

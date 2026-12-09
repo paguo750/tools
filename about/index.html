@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#412a68">
 <title>このサイトについて｜ぱぐおとお勉強</title>
 <meta name="description" content="ぱぐおとお勉強は、資格全般の学習を支援する無料サイトです。資格ごとの解説ガイド、単語カード5,791枚（63セット）、一問一答の実践ドリル、自分で選んで作る自作単語帳を公開しています。運営方針・編集方針・出典と訂正の方針を説明します。">
 <link rel="canonical" href="https://tools.pug-o.jp/about/">
@@ -12,6 +13,9 @@
 <meta property="og:description" content="ぱぐおとお勉強は、資格全般の学習を支援する無料サイトです。資格ごとの解説ガイド、単語カード5,791枚（63セット）、一問一答の実践ドリル、自分で選んで作る自作単語帳を公開しています。運営方針・編集方針・出典と訂正の方針を説明します。">
 <meta property="og:url" content="https://tools.pug-o.jp/about/">
 <meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="ぱぐおとお勉強">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/images/favicon.png">
@@ -28,13 +32,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "このサイトについて", "item": "https://tools.pug-o.jp/about/"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
-      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110">
+      <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
       <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/shikaku/">資格一覧・解説</a>
       <a href="/study/">一問一答・単語カード</a>
@@ -43,9 +48,9 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
-  <p class="crumbs"><a href="/">トップ</a> ＞ このサイトについて</p>
+  <nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <span aria-current="page">このサイトについて</span></nav>
 
 <section class="hub-head">
   <h1>このサイトについて</h1>
@@ -82,12 +87,13 @@
 <section>
   <h2>教材の作り方・編集方針</h2>
   <ul>
-    <li><strong>一次情報を正とします。</strong>解説・単語カード・ドリルは、法令（e-Gov法令検索）、試験実施団体の公表資料、官公庁の公開情報などの一次情報に基づいて作成し、出典を確認できた内容だけを掲載します。各ページには出典と最終更新日を明記します。</li>
+    <li><strong>一次情報を正とします。</strong>解説・単語カード・ドリルは、法令（e-Gov法令検索）、試験実施団体の公表資料、官公庁の公開情報などの一次情報に基づいて作成し、出典を確認できた内容だけを掲載します。解説記事・ガイドなどの読み物ページには出典と最終更新日を明記します。単語帳・ドリルなどの学習ツールページは操作画面が中心のため、出典・更新日の表示を省略する場合があります。</li>
     <li><strong>過去問題の転載はしません。</strong>単語カードとドリルは、試験範囲の論点をもとに自分の言葉で作成しています。試験の過去問題そのものの転載は行いません。</li>
     <li><strong>数字には出典と留保を添えます。</strong>合格に必要な勉強時間は「一般的な目安」として範囲で示し、公式統計ではないことを明記します。合格率などの数字は、出典を示せる場合にのみ掲載します。</li>
     <li><strong>誇大な表現はしません。</strong>「必ず合格できる」といった断定や、根拠のない効果のうたい文句は使いません。</li>
     <li><strong>体験談の形では書きません。</strong>運営者個人の体験談として読める記事は掲載せず、公表情報に基づく一般的な解説として書きます。</li>
     <li><strong>法令は現行のものを前提とします。</strong>試験対策の性質上、各資格の試験で適用される法令の時点とずれる場合があります。学習の際は、各試験実施団体の公式情報もあわせてご確認ください。</li>
+    <li><strong>専門家による監修は受けていません。</strong>当サイトの解説・単語カード・ドリルは、外部の専門家による監修を受けたものではありません。一次情報に基づいて運営者が作成・確認していますが、受験にあたっては各試験実施団体の公式情報を必ずご確認ください。</li>
     <li><strong>広告と記事を区別します。</strong>広告を掲載する場合は広告であることが分かる形にし、記事の内容は広告主の影響を受けません。</li>
   </ul>
 </section>
@@ -106,16 +112,16 @@
 
 </div>
 </main>
-<aside class="source-note"><p>最終更新：2026年12月8日</p></aside>
+<aside class="source-note"><p>最終更新：2026年12月9日</p></aside>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">このサイトについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>
       <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
     </nav>
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="姉妹サイト">
       姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ（ぱぐお）</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>
     </nav>
     <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>

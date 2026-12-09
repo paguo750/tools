@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#412a68">
 <title>自作単語帳｜自分に必要なカードだけを集める単語帳｜ぱぐおとお勉強</title>
 <meta name="description" content="資格試験の単語カードの中から、自分に必要なカードに★を付けて集める「自作単語帳」。並び替え、しおり（続きから再開）、学習コインつき。全セット・全カードから選べます。無料・登録不要です。">
 <link rel="canonical" href="https://tools.pug-o.jp/wordbook/">
@@ -162,13 +163,14 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
       <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" style="font-weight:700;color:#5b3a8e">📚 ⭐︎自作単語帳</a>
       <a href="/game/" style="font-weight:700;color:#5b3a8e">🎮 合格への道</a>
@@ -179,9 +181,9 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap" style="max-width:900px; margin:0 auto; padding:24px 16px 48px;">
-<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/study/">学習ツール一覧</a> ＞ 自作単語帳</p>
+<nav class="breadcrumb" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/study/">学習ツール一覧</a> ＞ <span aria-current="page">自作単語帳</span></nav>
 <h1>⭐︎自作単語帳</h1>
 <div class="wb-duo" aria-label="メインの二つ"><a class="on" href="/wordbook/" aria-current="page">📚 ⭐︎自作単語帳<small>単語カードで勉強してコインを貯める</small></a><a href="/game/">🎮 合格への道<small>社会人を育てて本番一発勝負に挑む</small></a></div>
 <div class="wb-tabs" role="tablist">
@@ -277,10 +279,10 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
   <p>単語帳のデータは、この端末のブラウザの中にだけ保存されます（サーバーには送信されません）。別の端末やブラウザへ移したいときは、あいことばを使ってください。</p>
   <h3>あいことばを発行する</h3>
   <p><button type="button" class="wb-move" id="wb-export">あいことばを表示する</button></p>
-  <p><textarea class="wb-code" id="wb-code-out" readonly placeholder="ここにあいことばが表示されます"></textarea></p>
+  <p><textarea class="wb-code" id="wb-code-out" readonly aria-label="あいことば（表示用）" placeholder="ここにあいことばが表示されます"></textarea></p>
   <h3>あいことばで復元する</h3>
   <p class="wb-note">復元すると、いまの単語帳データはあいことばの内容で置き換わります。</p>
-  <p><textarea class="wb-code" id="wb-code-in" placeholder="W2ではじまるあいことばを貼り付けてください（旧WBK1-も使えます）"></textarea></p>
+  <p><textarea class="wb-code" id="wb-code-in" aria-label="あいことば（貼り付け用）" placeholder="W2ではじまるあいことばを貼り付けてください（旧WBK1-も使えます）"></textarea></p>
   <p><button type="button" class="wb-move" id="wb-import">このあいことばで復元する</button> <span id="wb-import-msg"></span></p>
   <h3>データの消去</h3>
   <p><button type="button" class="wb-move" id="wb-reset" style="border-color:#b03a3a;color:#b03a3a">単語帳のデータをすべて消す</button></p>
@@ -293,13 +295,13 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
 <nav class="switchbar" aria-label="自作単語帳と合格への道の切り替え"><div class="switchbar-inner"><div class="coin-line">🪙 コイン残高 <span id="wb-switch-coins">0</span> <small>（模試30コイン／本番100コイン）</small></div><a href="/wordbook/" aria-current="page">📚 ⭐︎自作単語帳</a><a href="/game/">🎮 合格への道</a></div></nav>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">このサイトについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>
       <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
     </nav>
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="姉妹サイト">
       姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ（ぱぐお）</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>
     </nav>
     <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
