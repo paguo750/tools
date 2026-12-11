@@ -12,14 +12,13 @@
 <meta property="og:title" content="配当割引モデル・効用・正規分布とは｜株価の求め方、リスク回避、68・95・99.7の法則を解説｜ぱぐおとお勉強">
 <meta property="og:description" content="定率成長配当割引モデルの公式と計算例、効用関数と限界効用逓減、リスク回避者・確実性等価・リスクプレミアム、正規分布と標準偏差の関係（68・95・99.7）を、検算済みの数字の例で整理します。">
 <meta property="og:url" content="https://tools.pug-o.jp/shokenka/haito-waribiki-kaisetsu.html">
-<meta property="og:image" content="https://tools.pug-o.jp/images/ogp-shokenka.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="配当割引モデル・効用・正規分布とは｜株価の求め方、リスク回避、68・95・99.7の法則を解説｜ぱぐおとお勉強">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="ぱぐおとお勉強">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://tools.pug-o.jp/images/ogp-shokenka.png">
-<meta name="twitter:image:alt" content="配当割引モデル・効用・正規分布とは｜株価の求め方、リスク回避、68・95・99.7の法則を解説｜ぱぐおとお勉強">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "不動産証券化マスター", "item": "https://tools.pug-o.jp/shokenka/"}, {"@type": "ListItem", "position": 3, "name": "配当割引モデル・効用・正規分布とは｜株価の求め方、リスク回避、68・95・99.7の法則を解説", "item": "https://tools.pug-o.jp/shokenka/haito-waribiki-kaisetsu.html"}]}, {"@type": "Article", "headline": "配当割引モデル・効用・正規分布とは｜株価の求め方、リスク回避、68・95・99.7の法則を解説", "description": "定率成長配当割引モデルの公式と計算例、効用関数と限界効用逓減、リスク回避者・確実性等価・リスクプレミアム、正規分布と標準偏差の関係（68・95・99.7）を、検算済みの数字の例で整理します。", "mainEntityOfPage": "https://tools.pug-o.jp/shokenka/haito-waribiki-kaisetsu.html", "image": "https://tools.pug-o.jp/images/icon-1024.png", "author": {"@type": "Organization", "name": "ぱぐおとお勉強", "url": "https://tools.pug-o.jp/"}, "publisher": {"@type": "Organization", "name": "ぱぐおとお勉強", "url": "https://tools.pug-o.jp/"}, "dateModified": "2026-12-09"}]}</script>
+<meta name="twitter:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "不動産証券化マスター", "item": "https://tools.pug-o.jp/shokenka/"}, {"@type": "ListItem", "position": 3, "name": "配当割引モデル・効用・正規分布とは｜株価の求め方、リスク回避、68・95・99.7の法則を解説", "item": "https://tools.pug-o.jp/shokenka/haito-waribiki-kaisetsu.html"}]}, {"@type": "Article", "headline": "配当割引モデル・効用・正規分布とは｜株価の求め方、リスク回避、68・95・99.7の法則を解説", "description": "定率成長配当割引モデルの公式と計算例、効用関数と限界効用逓減、リスク回避者・確実性等価・リスクプレミアム、正規分布と標準偏差の関係（68・95・99.7）を、検算済みの数字の例で整理します。", "mainEntityOfPage": "https://tools.pug-o.jp/shokenka/haito-waribiki-kaisetsu.html", "image": "https://tools.pug-o.jp/images/icon-1024.png", "author": {"@type": "Organization", "name": "ぱぐおとお勉強", "url": "https://tools.pug-o.jp/"}, "publisher": {"@type": "Organization", "name": "ぱぐおとお勉強", "url": "https://tools.pug-o.jp/"}, "dateModified": "2026-12-08"}]}</script>
 <link rel="icon" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=20261211a">
@@ -73,8 +72,6 @@ table.word-table .tq{font-weight:700}
 </div>
 <!-- /pug-adsense-slot-top -->
 
-
-
 <main id="main">
 <div class="wrap">
   <div class="wb-return-bar"><button type="button" class="wb-return-btn" data-wb-return>← 単語帳に戻る</button><span>別タブで開いた場合は、このタブを閉じて学習中のカードに戻ります</span></div>
@@ -84,7 +81,7 @@ table.word-table .tq{font-weight:700}
     <h1>配当割引モデル・効用・正規分布とは｜株価の求め方、リスク回避、68・95・99.7の法則を解説</h1>
     <p class="lead">株の価値は、将来もらえる配当を今の価値に割り引いた合計だと考えることができます。これが配当割引モデルです。あわせて、投資家がリスクをどう感じるか（効用）と、リターンのばらつきをどう表すか（正規分布）を扱います。まず株価の求め方から見ていきます。</p>
   </section>
-
+<aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは育成ゲーム「合格への道」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a> <a href="/shokenka/words/105.html" style="display:inline-block;background:#fff;color:#5b3a8e;border:2px solid #5b3a8e;border-radius:999px;padding:8px 20px;font-weight:700;text-decoration:none">105 ファイナンスの基礎 単語カードで覚える</a></p></aside>
 
   <h2>要点</h2>
   <ul>
@@ -141,7 +138,6 @@ table.word-table .tq{font-weight:700}
 </div>
 <!-- /pug-adsense-slot-mid-trial -->
 
-
   <section class="cluster-term" id="tail-risk-kitai-koyo">
     <h2>正規分布近似の限界と期待効用最大化</h2>
 <p>リターンを正規分布で近似することには限界があります。現実の市場では、正規分布が想定するより極端な下落（テールリスク、分布の裾＝テールで起こる極端な事象）が起こりやすいとされます。大きな損失の確率を過小評価する危険があるため、ストレスシナリオ（厳しい前提での試算）の検討も併せて行われます。</p><p>例えば標準偏差10％の資産では、正規分布なら30％を超える下落は標準偏差3つ分を超えるため、確率は約0.1％程度と見積もられます。しかし実際の市場では、金融危機のような局面でそれ以上の下落が現実に起こっています。モデルの前提を疑う視点が重要です。</p><p>期待効用最大化とは、各シナリオ（起こりうる結果）の効用に発生確率を掛けて合計した期待効用が、最も大きくなる選択肢を選ぶという意思決定の考え方です。単なる期待値（金額の平均）ではなく、リスクへの態度を織り込んで判断できます。</p><p>具体例です。期待値が同じ100万円の「確実な100万円」と「50％で200万円・50％で0円」では、金額の期待値は同じでも、限界効用逓減のもとでは後者の期待効用が小さくなります。だからリスク回避者は前者を選びます。期待効用最大化はポートフォリオ選択の理論的基礎になっています。</p>
@@ -149,8 +145,8 @@ table.word-table .tq{font-weight:700}
   </section>
 
   <h2>次にやること</h2>
-  <p>解説を読んだら、<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。</p>
-  <p>出典：国土交通省「不動産鑑定評価基準」（収益還元法・割引率の考え方）、総務省統計局の統計学習に関する公表資料（正規分布・標準偏差の説明）、金融庁・金融広報中央委員会の金融リテラシーに関する公表資料で照合（2026年12月8日確認）。計算例は学習用の仮定数値で、検算済みです。過去問の問題文・選択肢の転載はありません。 公式情報の確認先：<a href="https://laws.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov法令検索</a>・<a href="https://www.fsa.go.jp/" target="_blank" rel="noopener">金融庁</a>・<a href="https://www.ares-campus.ares.or.jp/overview/" target="_blank" rel="noopener">不動産証券化協会（ARES）</a>。</p>
+  <p>解説を読んだら、<a href="/shokenka/words/105.html">105 ファイナンスの基礎 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。集めたカードは<a href="/wordbook/">⭐︎自作単語帳</a>で、今日のミッションとあわせて毎日少しずつ復習できます（無料・登録不要）。</p>
+  <p>出典：国土交通省「不動産鑑定評価基準」（収益還元法・割引率の考え方）、総務省統計局の統計学習に関する公表資料（正規分布・標準偏差の説明）、金融庁・金融広報中央委員会の金融リテラシーに関する公表資料で照合（2026年12月8日確認）。計算例は学習用の仮定数値で、検算済みです。過去問の問題文・選択肢の転載はありません。 公式情報の確認先：<a href="https://laws.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov法令検索</a>・<a href="https://www.fsa.go.jp/" target="_blank" rel="noopener">金融庁</a>・<a href="https://www.ares.or.jp/" target="_blank" rel="noopener">不動産証券化協会（ARES）</a>。</p>
   <div class="wb-return-bottom"><button type="button" class="wb-return-btn" data-wb-return>← 単語帳に戻る</button></div>
 </div>
 <!-- pug-adsense-slot -->

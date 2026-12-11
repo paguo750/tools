@@ -226,10 +226,32 @@ body{padding-bottom:76px}
   QUALS.forEach(function (q) { qualById[q.id] = q; });
 
   function $(id) { return document.getElementById(id); }
-  function ga(name) {
+  function ga(name, params) {
     if (typeof window.gtag === 'function') {
-      try { window.gtag('event', name, {}); } catch (e) { /* ignore */ }
+      try { var o = { game_id: 'goukaku' }; if (params) for (var k in params) o[k] = params[k];
+        window.gtag('event', name, o); } catch (e) { /* ignore */ }
     }
+  }
+  /* GA4 common funnel (2026-12-11): this game previously sent no game_start /
+     play_5min / save_done / return_visit at all. Meta uses its own key; the shared
+     wordbook save (paguo-wordbook-v1) is not touched. */
+  var GA_META_KEY = 'paguo-goukaku-meta-v1';
+  function gaOnceSession(key) {
+    try { if (sessionStorage.getItem(key)) return false; sessionStorage.setItem(key, '1'); } catch (e) {}
+    return true;
+  }
+  function gaSaveDoneAuto() { if (gaOnceSession('goukakuSaveDone')) ga('save_done', { method: 'auto' }); }
+  function gaFunnelInit() {
+    var meta = {};
+    try { meta = JSON.parse(localStorage.getItem(GA_META_KEY) || '{}') || {}; } catch (e) { meta = {}; }
+    var td = today();
+    if (meta.last && meta.last < td) {
+      var days = Math.round((Date.parse(td) - Date.parse(meta.last)) / 86400000);
+      if (days >= 1) ga('return_visit', { days_since: Math.min(days, 365) });
+    }
+    if (meta.last !== td) { meta.last = td; try { localStorage.setItem(GA_META_KEY, JSON.stringify(meta)); } catch (e) {} }
+    if (gaOnceSession('goukakuStart')) ga('game_start', { trigger: 'session' });
+    setTimeout(function () { if (gaOnceSession('goukakuPlay5')) ga('play_5min', {}); }, 5 * 60 * 1000);
   }
   function today() {
     var d = new Date();
@@ -568,7 +590,7 @@ body{padding-bottom:76px}
       '個の資格に合格できるペース' + (nxt2 ? '／次は' + nxt2.short + '・ライン' + nxt2.pass + '点' : '／10個全部！') + '）\n' +
       c.name + 'の学力は期待点' + expected(o) +
       '点くらいまで上がりました。模試' + o.mocks + '回／コイン残高' + state.coins);
-    ga('goukaku_mock');
+      ga('goukaku_mock'); gaSaveDoneAuto();
     return score;
   }
   /* 自動模試: オンにした瞬間・ページを開いた瞬間・別画面から戻った瞬間にまとめて受ける */
@@ -595,7 +617,7 @@ body{padding-bottom:76px}
         c.name + 'の学力は期待点' + expected(o) + '点くらい／模試' + o.mocks +
         '回／コイン残高' + state.coins +
         (G.reserveFinal ? '（本番分の100コインは残しています）' : ''));
-      ga('goukaku_mock');
+      ga('goukaku_mock'); gaSaveDoneAuto();
       return n;
     }
     if (showReason) {
@@ -684,7 +706,7 @@ body{padding-bottom:76px}
       (passed.length ? '合格：' + passed.map(function (x) { return x.short; }).join('・') + '\n' : '') +
       '模試' + o.mocks + '回の積み重ね、おつかれさまでした。' +
       '記録は本番記録図鑑に残りました。記録カード画像も作れます。');
-    ga('goukaku_final');
+    ga('goukaku_final'); gaSaveDoneAuto();
     makeCard(c.id);
   });
 
@@ -710,7 +732,7 @@ body{padding-bottom:76px}
         (bNew ? '新しい仲間が加わりました！下のキャラ図鑑から「育てる」で切り替えられます。'
               : 'すでに持っているキャラだったので「学力の種」になりました（種 ' + G.seeds + '個）。') +
         '</div></div>';
-      ga('goukaku_gacha_' + kind);
+      ga('goukaku_gacha_' + kind); gaSaveDoneAuto();
       return;
     }
     var table = kind === 'rare'
@@ -736,7 +758,7 @@ body{padding-bottom:76px}
       (isNew ? '新しい仲間が加わりました！下のキャラ図鑑から「育てる」で切り替えられます。'
              : 'すでに持っているキャラだったので「学力の種」になりました（種 ' + G.seeds + '個）。') +
       '</div></div>';
-    ga('goukaku_gacha_' + kind);
+    ga('goukaku_gacha_' + kind); gaSaveDoneAuto();
   }
   $('gk-gacha-normal').addEventListener('click', function () { drawGacha('normal'); });
   $('gk-gacha-rare').addEventListener('click', function () { drawGacha('rare'); });
@@ -861,6 +883,7 @@ body{padding-bottom:76px}
     $('gk-ticket-msg').textContent = '🎟️ 単語帳カードの節目達成！' + names + 'を受け取りました。下のガチャで使えます。';
   }
   renderAll();
+  gaFunnelInit();
   autoMockRun(true);
 })();
 </script>
