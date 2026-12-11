@@ -93,7 +93,7 @@
     var k = currentKey();
     var s = load();
     var on = k !== null && s.marks.indexOf(k) >= 0;
-    btn.textContent = on ? '★ 単語帳に入っています' : '☆ 自作単語帳に入れる';
+    btn.textContent = on ? '★ 入っています' : '☆ 単語帳に入れる';
     btn.classList.toggle('on', on);
     btn.disabled = (k === null);
   }
@@ -498,7 +498,7 @@
     stage.insertBefore(topbar, stage.firstChild);
     var bm = document.createElement('button');
     bm.type='button'; bm.className='fc-corner fc-corner-bookmark'; bm.id='fc-bookmark';
-    bm.textContent = '☆（自作単語帳に入れる）';
+    bm.textContent = '☆ 単語帳に入れる';
     bm.setAttribute('aria-label','自作単語帳に入れる');
     bm.title = '自作単語帳に入れる';
     bm.setAttribute('aria-pressed','false');
@@ -511,7 +511,7 @@
     function paintCorner(){
       var k = currentKey(); var st = load();
       var on = k !== null && st.marks.indexOf(k) >= 0;
-      bm.textContent = on ? '★（自作単語帳から外す）' : '☆（自作単語帳に入れる）';
+      bm.textContent = on ? '★ 入っています（外す）' : '☆ 単語帳に入れる';
       bm.classList.toggle('on', on);
       bm.setAttribute('aria-pressed', on ? 'true' : 'false');
       bm.setAttribute('aria-label', on ? '自作単語帳に入っています。タップで外す' : '自作単語帳に入れる');
