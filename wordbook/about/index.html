@@ -193,6 +193,48 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
   .wb-duo a small{font-size:.72rem}
   h1{margin:8px 0}
 }
+
+/* 受験サイト横展開 2026-12-12: ダッシュボード・カード状態・復習 */
+.wb-statusrow{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0 2px;align-items:center}
+.wb-statusrow .lab{font-size:.85rem;font-weight:800;color:#5a6b78}
+.wb-statusbtn{background:#fff;color:#412a68;border:2px solid #cfc2e4;border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:800;cursor:pointer}
+.wb-statusbtn[aria-pressed="true"]{background:#5b3a8e;color:#fff;border-color:#5b3a8e}
+.wb-statusbtn.weak[aria-pressed="true"]{background:#b03a3a;border-color:#b03a3a}
+.wb-statusbtn.mastered[aria-pressed="true"]{background:#1e7a46;border-color:#1e7a46}
+#wb-srs-info{text-align:center;color:#5a6b78;font-size:.86rem;margin:4px 0 0}
+.wb-dash{border:2px solid #5b3a8e;border-radius:16px;padding:16px;margin:18px 0;background:#fbf9ff;color:#26231f}
+.wb-dash h2{margin:0 0 10px;color:#412a68}
+.wb-dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.wb-dash-cell{background:#fff;border:1px solid #ddd2ef;border-radius:12px;padding:10px 6px;text-align:center;color:#26231f}
+.wb-dash-cell b{display:block;font-size:1.25rem;color:#412a68}
+.wb-dash-cell span{font-size:.78rem;font-weight:700;color:#6b5a8a}
+.wb-dash-bar{height:12px;background:#e8e2f2;border-radius:999px;overflow:hidden;margin:6px 0 10px}
+.wb-dash-bar i{display:block;height:100%;background:#5b3a8e;border-radius:999px}
+.wb-dash-week{display:flex;gap:6px;align-items:flex-end;height:92px;margin:8px 0 2px}
+.wb-dash-week .col{flex:1;text-align:center;font-size:.72rem;color:#6b5a8a}
+.wb-dash-week .bar{background:#8a6fc0;border-radius:6px 6px 0 0;margin:0 auto 4px;width:70%;min-height:3px}
+.wb-dash select{font-size:.95rem;padding:4px 8px;border-radius:8px;border:1px solid #cfc2e4;background:#fff;color:#26231f}
+.wb-dash-subject{margin:6px 0;padding:0;list-style:none}
+.wb-dash-subject li{margin:0 0 6px}
+.wb-dash-subject button{display:block;width:100%;box-sizing:border-box;text-align:left;background:#fff;color:#26231f;border:1px solid #ddd2ef;border-radius:10px;padding:8px 12px;cursor:pointer}
+.wb-dash-subject .pct{color:#6b5a8a;font-size:.85rem;font-weight:700}
+.wb-review-banner{background:#fdf6e3;border:1px solid #e3cf8a;color:#3a3220;border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700}
+.wb-bookswitch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.wb-bookswitch select,.wb-bookswitch input{font-size:.95rem;padding:8px;border-radius:8px;border:1px solid #cfc2e4;background:#fff;color:#26231f}
+@media(max-width:560px){.wb-dash-grid{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-color-scheme:dark){
+ .wb-dash{background:#1d1826;color:#f0ebe2;border-color:#8a6fc0}.wb-dash h2{color:#d9c8ff}
+ .wb-dash-cell{background:#2a2138;border-color:#4a3a66;color:#f0ebe2}.wb-dash-cell b{color:#d9c8ff}.wb-dash-cell span{color:#b8a8d9}
+ .wb-dash select,.wb-bookswitch select,.wb-bookswitch input{background:#2a2138;color:#f0ebe2;border-color:#4a3a66}
+ .wb-dash-subject button{background:#2a2138;color:#f0ebe2;border-color:#4a3a66}.wb-dash-subject .pct{color:#b8a8d9}
+ .wb-statusbtn{background:#2a2138;color:#d9c8ff;border-color:#4a3a66}
+ .wb-statusbtn[aria-pressed="true"]{background:#5b3a8e;color:#fff}
+ #wb-srs-info,.wb-statusrow .lab{color:#b8a8d9}
+ .wb-guide{background:#1d2a36;color:#e8f1f7}.wb-guide b{color:#bfe0f2}
+ .wb-mission{background:#2a2138;color:#e4dcf5}
+ .wb-resume{background:#332a14;color:#f0e6c8}
+ .wb-dash a{color:#c9a8ff}
+}
 </style>
 </head>
 <body>
@@ -231,17 +273,22 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
 <li>連続学習ボーナス：3日連続で+5／7日連続で+15</li>
 <li>今日のミッション達成：+5</li>
 <li>セット制覇：+20（各セット1回だけ）</li>
+<li>今日の目標達成：+10／週間目標達成：+50（各期間1回だけ）</li>
 </ul>
 <p>累計コインで学習ランクが表示されます。見習い（0）→ 初級（30）→ 中級（100）→ 上級（250）→ 熟練（500）→ 達人（1,000）。コインは画面の上に静かに表示されるだけで、学習の流れを止めることはありません。貯めたコインは、育成ゲーム「合格への道」で使えます。</p>
 <h3>連続学習日数（ストリーク）</h3>
 <p>学習した日が続くと、画面の上に「○日連続で勉強中」と表示されます。3日連続で+5コイン、7日連続で+15コインのボーナスがあります（1日の上限50コインの枠内です）。連続が途切れてもペナルティはありません。また気持ちを新たに始められます。</p>
 <h3>今日のミッション</h3>
 <p>毎日、日替わりの軽い目標が1つ、画面の上に表示されます（例：カードを10枚めくろう／新しいカードを3枚単語帳に入れよう／「覚えた」を5枚つけよう）。達成すると+5コインです。達成できなくてもペナルティはありません。</p>
+<h3>学習ダッシュボード・カードの状態・復習モード</h3>
+<p>単語帳の学習画面の下に「学習ダッシュボード」があります。今日の枚数・学習時間・コイン、今日／週間の目標、累計、過去7日間、資格・分野別の習得率、苦手カード上位、経験値とバッジを確認できます。</p>
+<p>カードごとに「未学習／学習中／苦手／習得済み」の状態を設定できます。「覚えた」カードは翌日→3日後→7日後→14日後→30日後に復習が出る間隔反復で、「まだ」のカードは翌日に戻ります。苦手カードと復習期限が来たカードは「復習モード」でまとめて回せます。「習得済み」は、7日以上の間隔を空けた復習でも正解したときになります（以前に「覚えた」カードはそのまま残ります）。</p>
+<p>単語帳は何種類も作って名前を付けられます（例：資格別・苦手だけ・直前期用）。「わたしの単語帳」で切り替えてください。カードの集め方は、覚えたいカードの「☆ 単語帳に入れる」を押すだけです（★に変われば追加完了）。</p>
 <h3>セット制覇バッジ</h3>
 <p>1つのセットのカードを全部単語帳に入れて、全部「覚えた」にすると、そのセットは「制覇」になり、セット一覧に👑マークが付きます。制覇したセット数（○/66セット）は画面の上に表示され、制覇のときに+20コイン（各セット1回だけ）もらえます。</p>
 <h3>コインの使い道：育成ゲーム「合格への道」</h3>
 <p>「合格への道」は、資格を目指す社会人を育てるゲームです。単語カードを使ったり解説を読んだりするとコインが貯まり、そのコインで模試（30コイン）を繰り返すことでキャラの実力が上がります。本番（100コイン）はキャラ1人につき1回だけ挑戦し、点数には運の要素も入ります（模試をたくさん受けるほど安定しやすくなります）。本番の記録は図鑑に収まり、記録カード画像を保存・シェアできます。育てて育てて、本番1回の点数で全10資格（危険物・電気工事士・FP・簿記・宅建・証券化・行政書士・社労士・鑑定士・司法書士）のうち何個に合格できるかが結果です。10個全部合格は満点級の難しさです。合格ラインの表示はゲーム内の目安で、実際の合格基準は試験ごとに異なります。</p>
-<p>新しいキャラはコインでは引けず、自作単語帳へのカード追加の節目（10枚・50枚で通常チケット、100枚でレアチケット、各1回限り）でもらえるガチャチケットで引きます。確率は通常がレア度1〜5で45／30／15／9／1％、レアはレア度3以上で85／10／5％です。課金要素はありません。以前の世界一周すごろくのコイン残高はそのまま引き継がれ、周回記録はゲーム画面に「思い出」として表示されます。</p>
+<p>新しいキャラはコインでは引けず、自作単語帳へのカード追加の節目（10枚・50枚で通常チケット、100枚でレアチケット、各1回限り）でもらえるガチャチケットで引きます。あわせて連続ログイン特典として、自作単語帳か「合格への道」を毎日開くと連続日数が進み、5日連続・10日連続…の節目ごとに通常チケットを1枚もらえます（受け取りは「合格への道」を開いたとき。1日空いたら次は1日目から数え直しで、コインやチケットが減ることはありません）。進み具合は単語帳画面の下部バーと「学習の記録」に表示されます。確率は通常がレア度1〜5で45／30／15／9／1％、レアはレア度3以上で85／10／5％です。課金要素はありません。以前の世界一周すごろくのコイン残高はそのまま引き継がれ、周回記録はゲーム画面に「思い出」として表示されます。</p>
 <p><a class="wb-game-cta" href="/game/">🎮 合格への道はこちら →</a></p>
 <h2>セーブのやり方</h2>
 <p>データは自動でこの端末のブラウザに保存されます（会員登録は不要で、サーバーには送信されません）。別の端末やブラウザへ移したいときは、単語帳の「データ・あいことば」であいことばを発行し、移し先で貼り付けてください。</p>
@@ -264,8 +311,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
 <li><a href="/takken/">宅建（宅地建物取引士）のハブ</a>／<a href="/kantei/">不動産鑑定士のハブ</a>／<a href="/boki/">日商簿記検定のハブ</a>／<a href="/gyoseishoshi/">行政書士のハブ</a>／<a href="/fp/">FP技能検定のハブ</a>／<a href="/shihoshoshi/">司法書士のハブ</a>／<a href="/shokenka/">不動産証券化マスターのハブ</a></li>
 </ul>
 </div>
-</main>
-<footer class="site-footer">
+</main><footer class="site-footer">
   <div class="footer-inner">
     <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">このサイトについて</a>
