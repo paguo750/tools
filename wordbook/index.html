@@ -193,6 +193,48 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
   .wb-duo a small{font-size:.72rem}
   h1{margin:8px 0}
 }
+
+/* 受験サイト横展開 2026-12-12: ダッシュボード・カード状態・復習 */
+.wb-statusrow{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0 2px;align-items:center}
+.wb-statusrow .lab{font-size:.85rem;font-weight:800;color:#5a6b78}
+.wb-statusbtn{background:#fff;color:#412a68;border:2px solid #cfc2e4;border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:800;cursor:pointer}
+.wb-statusbtn[aria-pressed="true"]{background:#5b3a8e;color:#fff;border-color:#5b3a8e}
+.wb-statusbtn.weak[aria-pressed="true"]{background:#b03a3a;border-color:#b03a3a}
+.wb-statusbtn.mastered[aria-pressed="true"]{background:#1e7a46;border-color:#1e7a46}
+#wb-srs-info{text-align:center;color:#5a6b78;font-size:.86rem;margin:4px 0 0}
+.wb-dash{border:2px solid #5b3a8e;border-radius:16px;padding:16px;margin:18px 0;background:#fbf9ff;color:#26231f}
+.wb-dash h2{margin:0 0 10px;color:#412a68}
+.wb-dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.wb-dash-cell{background:#fff;border:1px solid #ddd2ef;border-radius:12px;padding:10px 6px;text-align:center;color:#26231f}
+.wb-dash-cell b{display:block;font-size:1.25rem;color:#412a68}
+.wb-dash-cell span{font-size:.78rem;font-weight:700;color:#6b5a8a}
+.wb-dash-bar{height:12px;background:#e8e2f2;border-radius:999px;overflow:hidden;margin:6px 0 10px}
+.wb-dash-bar i{display:block;height:100%;background:#5b3a8e;border-radius:999px}
+.wb-dash-week{display:flex;gap:6px;align-items:flex-end;height:92px;margin:8px 0 2px}
+.wb-dash-week .col{flex:1;text-align:center;font-size:.72rem;color:#6b5a8a}
+.wb-dash-week .bar{background:#8a6fc0;border-radius:6px 6px 0 0;margin:0 auto 4px;width:70%;min-height:3px}
+.wb-dash select{font-size:.95rem;padding:4px 8px;border-radius:8px;border:1px solid #cfc2e4;background:#fff;color:#26231f}
+.wb-dash-subject{margin:6px 0;padding:0;list-style:none}
+.wb-dash-subject li{margin:0 0 6px}
+.wb-dash-subject button{display:block;width:100%;box-sizing:border-box;text-align:left;background:#fff;color:#26231f;border:1px solid #ddd2ef;border-radius:10px;padding:8px 12px;cursor:pointer}
+.wb-dash-subject .pct{color:#6b5a8a;font-size:.85rem;font-weight:700}
+.wb-review-banner{background:#fdf6e3;border:1px solid #e3cf8a;color:#3a3220;border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700}
+.wb-bookswitch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.wb-bookswitch select,.wb-bookswitch input{font-size:.95rem;padding:8px;border-radius:8px;border:1px solid #cfc2e4;background:#fff;color:#26231f}
+@media(max-width:560px){.wb-dash-grid{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-color-scheme:dark){
+ .wb-dash{background:#1d1826;color:#f0ebe2;border-color:#8a6fc0}.wb-dash h2{color:#d9c8ff}
+ .wb-dash-cell{background:#2a2138;border-color:#4a3a66;color:#f0ebe2}.wb-dash-cell b{color:#d9c8ff}.wb-dash-cell span{color:#b8a8d9}
+ .wb-dash select,.wb-bookswitch select,.wb-bookswitch input{background:#2a2138;color:#f0ebe2;border-color:#4a3a66}
+ .wb-dash-subject button{background:#2a2138;color:#f0ebe2;border-color:#4a3a66}.wb-dash-subject .pct{color:#b8a8d9}
+ .wb-statusbtn{background:#2a2138;color:#d9c8ff;border-color:#4a3a66}
+ .wb-statusbtn[aria-pressed="true"]{background:#5b3a8e;color:#fff}
+ #wb-srs-info,.wb-statusrow .lab{color:#b8a8d9}
+ .wb-guide{background:#1d2a36;color:#e8f1f7}.wb-guide b{color:#bfe0f2}
+ .wb-mission{background:#2a2138;color:#e4dcf5}
+ .wb-resume{background:#332a14;color:#f0e6c8}
+ .wb-dash a{color:#c9a8ff}
+}
 </style>
 </head>
 <body>
@@ -222,6 +264,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
     <button type="button" class="wb-move" id="wb-resume-yes">前回の続きから</button>
     <button type="button" class="wb-move" id="wb-resume-no">最初から</button>
   </div>
+  <div class="wb-review-banner" id="wb-review-banner" style="display:none">🔁 復習モード中（苦手＋復習期限のカード）<span id="wb-review-progress"></span> <button type="button" class="wb-move" id="wb-review-exit">復習を終える</button></div>
   <div id="wb-study-main">
     <button type="button" id="wb-fullscreen" class="wb-fs-cta"><b>⛶ 全画面表示に切り替える</b><span>全画面表示がおすすめです。集中して勉強できます</span></button>
     <p id="wb-study-count" style="color:var(--muted);margin:8px 0"></p>
@@ -242,6 +285,14 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
         <button type="button" id="wb-flip" class="primary">答えを見る</button>
         <button type="button" id="wb-known" class="known-btn">覚えた</button>
       </div>
+      <div class="wb-statusrow" role="group" aria-label="このカードの状態">
+        <span class="lab">状態</span>
+        <button type="button" class="wb-statusbtn" data-status="new" aria-pressed="false">未学習</button>
+        <button type="button" class="wb-statusbtn" data-status="learning" aria-pressed="false">学習中</button>
+        <button type="button" class="wb-statusbtn weak" data-status="weak" aria-pressed="false">苦手</button>
+        <button type="button" class="wb-statusbtn mastered" data-status="mastered" aria-pressed="false">習得済み</button>
+      </div>
+      <p id="wb-srs-info" aria-live="polite"></p>
       <div class="wb-nav-row wb-nav-row3">
         <label><input type="checkbox" id="wb-unlearned"> 未習得のみ</label>
         <label><input type="checkbox" id="wb-weak"> 苦手のみ</label>
@@ -266,25 +317,64 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
   </div>
   <p id="wb-study-empty" style="display:none">単語帳にカードがありません。先に「カードを追加」で★を付けてください。<br><button type="button" class="wb-star on" id="wb-empty-add" style="padding:10px 18px;margin-top:10px">カードを追加する</button></p>
 </section>
+<section class="wb-dash" id="wb-dashboard" aria-label="学習ダッシュボード">
+  <h2>📊 学習ダッシュボード</h2>
+  <div class="wb-mission" id="wb-mission" style="display:none"></div>
+<div class="wb-mission" id="wb-login" style="display:none" aria-live="polite"></div>
+  <p class="wb-note" style="color:inherit;margin:4px 0"><a href="/study/record.html">学習記録（全資格共通）</a>／<a href="/study/">実践ドリル（一問一答）で試す</a></p>
+  <div class="wb-dash-grid">
+    <div class="wb-dash-cell"><b id="dash-today-cards">0枚</b><span>今日の枚数</span></div>
+    <div class="wb-dash-cell"><b id="dash-today-time">0分</b><span>今日の学習時間</span></div>
+    <div class="wb-dash-cell"><b id="dash-today-coins">0</b><span>今日のコイン</span></div>
+    <div class="wb-dash-cell"><b id="dash-streak">0日</b><span>連続学習</span></div>
+    <div class="wb-dash-cell"><b id="dash-total-cards">0枚</b><span>累計の枚数</span></div>
+    <div class="wb-dash-cell"><b id="dash-total-learned">0枚</b><span>累計「覚えた」</span></div>
+    <div class="wb-dash-cell"><b id="dash-study-days">0日</b><span>勉強した日</span></div>
+    <div class="wb-dash-cell"><b id="dash-exp">Lv.1</b><span id="dash-exp-title">経験値</span></div>
+  </div>
+  <p style="margin:8px 0 2px;font-weight:700">今日の目標 <span id="dash-goal-text"></span>
+    <select id="dash-goal-sel" aria-label="今日の目標枚数を変える"><option value="10">10枚</option><option value="20">20枚</option><option value="30">30枚</option><option value="50">50枚</option><option value="100">100枚</option></select></p>
+  <div class="wb-dash-bar"><i id="dash-goal-bar" style="width:0%"></i></div>
+  <p style="margin:8px 0 2px;font-weight:700">週間目標 <span id="dash-weekgoal-text"></span>
+    <select id="dash-weekgoal-sel" aria-label="週間目標枚数を変える"><option value="70">70枚</option><option value="140">140枚</option><option value="210">210枚</option><option value="350">350枚</option></select></p>
+  <div class="wb-dash-bar"><i id="dash-weekgoal-bar" style="width:0%;background:#e08a1e"></i></div>
+  <p style="font-weight:700"><span id="dash-review-text">今日の復習 0枚</span>
+    <button type="button" class="wb-star on" id="dash-review-btn" style="margin-left:8px">🔁 復習モードを始める</button></p>
+  <p class="wb-note" style="color:inherit">間隔反復：覚えたカードは翌日→3日後→7日後→14日後→30日後に復習が出ます。「まだ」のカードは翌日に戻ります。<b>「習得済み」は、7日以上の間隔を空けた復習でも正解したとき</b>になります（以前に「覚えた」カードはそのまま残ります）。目標達成で今日+10／週間+50コイン（各期間1回）。</p>
+  <h3>過去7日間</h3>
+  <div class="wb-dash-week" id="dash-week"></div>
+  <h3>資格・分野別の習得率</h3>
+  <div id="dash-subjects"></div>
+  <details><summary style="cursor:pointer;font-weight:800">苦手カード上位・復習の先行き</summary>
+    <p id="dash-outlook"></p><div id="dash-weak"></div>
+  </details>
+  <details><summary style="cursor:pointer;font-weight:800">バッジ</summary><p id="dash-badges"></p></details>
+</section>
 <a class="wb-game-cta" href="/game/">🎮 合格への道はこちら →</a>
 <p class="wb-game-cta-note">勉強で貯めたコインで、資格を目指す社会人を育てて模試・本番に挑戦できます（模試30コイン／本番100コイン）</p>
 
 <!-- wb-tidy-20261212 -->
-<details class="wb-fold"><summary>📊 学習の記録・今日のミッション</summary>
+<details class="wb-fold"><summary>📊 学習の記録・コインの貯まり方</summary>
 <p>このサイトの単語カードの中から、自分に必要なカードに★を付けて集める、自分専用の単語帳です。並び順は自由に変えられ、フラッシュカード形式で繰り返し学習できます。使い方は<a href="/wordbook/about/">自作単語帳について</a>にもまとめています。</p>
 <div class="wb-status" id="wb-status">読み込み中…</div>
-<div class="wb-mission" id="wb-mission" style="display:none"></div>
 <div class="wb-error" id="wb-error" style="display:none">単語カードのデータを読み込めませんでした。通信環境を確認して、このページを再読み込みしてください。</div>
 </details>
 
 <section id="view-add" style="display:none">
   <h2>カードを追加する</h2>
+  <div class="wb-guide"><b>カードの集め方：</b>覚えたいカードの「<b>☆ 単語帳に入れる</b>」を押すだけ（<b>★ 入っています</b>に変われば追加完了）。セットごと入れるなら「＋ このセットを全部単語帳に追加」——押す前に、追加される枚数（差分）が表示され、もう一度押すと確定します。外すときも同じ形で、取り消しもできます。</div>
   <p>資格のボタンを押して開き、セットを選んで必要なカードに★を付けてください。「このセットを全部単語帳に追加」でセットごと一括追加、「このセットを全部単語帳から外す」で一括解除もできます。★は各カードのページでも付け外しできます。付けたカードは「わたしの単語帳」に集まります。</p>
   <div id="wb-sets"></div>
 </section>
 
 <section id="view-book" style="display:none">
   <h2>わたしの単語帳</h2>
+  <div class="wb-bookswitch" aria-label="単語帳の切り替え">
+    <label>使用中の単語帳 <select id="wb-book-sel" aria-label="使用中の単語帳"></select></label>
+    <input type="text" id="wb-book-name" maxlength="24" placeholder="新しい単語帳の名前（例：直前期用）" aria-label="新しい単語帳の名前">
+    <button type="button" class="wb-move" id="wb-book-create">＋ 単語帳を作る</button>
+    <span class="wb-note">単語帳は何種類も作れます（例：資格別・苦手だけ・直前期用）。「カードを追加」で付けた★は、使用中の単語帳に入ります。</span>
+  </div>
   <p id="wb-book-summary"></p>
   <p id="wb-book-msg" class="wb-bulk-msg"></p>
   <div id="wb-book-list"></div>
@@ -294,7 +384,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
 
 <section id="view-game">
   <h2>コインとゲーム「合格への道」</h2>
-  <p>単語カードを使ったり解説を読んだりするとコインが貯まります。貯めたコインで模試を受けることで、育てているキャラの実力が上がります。資格を目指す社会人を育てて、本番は1人1回だけ挑戦します。本番の点数には運の要素も入ります。キャラガチャはコインでは引けず、自作単語帳へのカード追加の節目（10枚・50枚・100枚）でもらえる特別なガチャチケットで引きます。</p>
+  <p>単語カードを使ったり解説を読んだりするとコインが貯まります。貯めたコインで模試を受けることで、育てているキャラの実力が上がります。資格を目指す社会人を育てて、本番は1人1回だけ挑戦します。本番の点数には運の要素も入ります。キャラガチャはコインでは引けず、自作単語帳へのカード追加の節目（10枚・50枚・100枚）でもらえる特別なガチャチケットで引きます。あわせて、単語帳か合格への道を毎日開く連続ログイン特典でも、5日連続ごとに通常チケットを1枚もらえます（1日空いたら1日目から数え直しで、減るものはありません）。</p>
   <a class="wb-game-cta" href="/game/">🎮 合格への道はこちら →</a>
   <p class="wb-game-cta-note">コイン残高は下の切り替えバーにも常時表示されます。くわしくは<a href="/wordbook/about/">自作単語帳について</a>を見てください。</p>
 </section>
@@ -317,8 +407,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
 <p style="margin-top:28px"><a href="/wordbook/about/">自作単語帳について（使い方・注意）</a>／<a href="/study/record.html">学習記録（全資格共通）</a>／<a href="/study/">学習ツール一覧へ</a></p>
 </div>
 </main>
-<nav class="switchbar" aria-label="自作単語帳と合格への道の切り替え"><div class="switchbar-inner"><div class="coin-line">🪙 コイン残高 <span id="wb-switch-coins">0</span> <small>（模試30コイン／本番100コイン）</small></div><a href="/wordbook/" aria-current="page">📚 ⭐︎自作単語帳</a><a href="/game/">🎮 合格への道</a></div></nav>
-<footer class="site-footer">
+<nav class="switchbar" aria-label="自作単語帳と合格への道の切り替え"><div class="switchbar-inner"><div class="coin-line">🪙 コイン残高 <span id="wb-switch-coins">0</span> <small>（模試30コイン／本番100コイン）</small><span id="wb-switch-login"></span></div><a href="/wordbook/" aria-current="page">📚 ⭐︎自作単語帳</a><a href="/game/">🎮 合格への道</a></div></nav><footer class="site-footer">
   <div class="footer-inner">
     <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">このサイトについて</a>
@@ -354,6 +443,9 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
   function defaultState() {
     return { v: 1, marks: [], known: [], weak: [], rewarded: [], coins: 0, flipDaily: null, bookmark: { pos: 0 },
       studyDays: [], streakPaid: {}, mission: null, dayStats: null, conquered: [],
+      loginStreak: 0, loginLastDay: '', loginPendingTickets: 0, loginTotalDays: 0,
+      status: {}, srs: {}, daily: {}, goalCards: 20, goalWeekly: 140, rewardsClaimed: {},
+      cardsTotal: 0, learnedTotal: 0, completeTotal: 0, kaisetsuTotal: 0, books: null, activeBookId: 'main',
       sugoroku: { pos: 0, laps: 0, visited: [] }, goukaku: null };
   }
   function load() {
@@ -375,8 +467,69 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
         selected: 'paguo', qual: 'takken', tickets: { normal: 0, rare: 0 }, claimed: [], marksMax: 0, seeds: 0, autoMock: false, reserveFinal: true };
     }
     if (Array.isArray(state.marks) && state.marks.length > (state.goukaku.marksMax || 0)) state.goukaku.marksMax = state.marks.length;
+    if (typeof syncActiveBook === 'function') syncActiveBook();
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
     var sc = $('wb-switch-coins'); if (sc) sc.textContent = state.coins;
+  }
+
+  /* ---- 連続ログイン特典（2026-12-12 横展開・受験サイトと同仕様）----
+     JST暦日で1日1回だけ数える（単語帳・合格への道のどちらを開いてもよい）。
+     昨日も来ていれば+1、1日でも空けば1日目から数え直す（減るものはない）。
+     5日目・10日目…に通常ガチャチケット1枚を loginPendingTickets に積み、
+     合格への道を開いたときに受け取る（同日再訪・再読み込みで二重に増えない）。
+     追加フィールドのみ（旧セーブ・旧あいことばは既定0で読める。あいことばでは
+     未知フィールドとして extra に含まれて一緒に移る）。 */
+  function jstDayStr(now) {
+    var d = new Date((now ? now.getTime() : Date.now()) + 9 * 60 * 60 * 1000);
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2)
+      + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
+  function loginNextState(prev, today) {
+    var streak = prev.streak || 0, last = prev.lastDay || '';
+    if (last === today) return { streak: streak, lastDay: last, granted: 0, counted: false };
+    var diff = last ? Math.round((Date.parse(today) - Date.parse(last)) / 86400000) : null;
+    if (diff !== null && diff < 0) // 端末時計が巻き戻っている場合は数えない
+      return { streak: streak, lastDay: last, granted: 0, counted: false };
+    streak = (diff === 1) ? streak + 1 : 1;
+    return { streak: streak, lastDay: today,
+             granted: (streak % 5 === 0) ? 1 : 0, counted: true };
+  }
+  function touchLogin() {
+    var r = loginNextState(
+      { streak: state.loginStreak || 0, lastDay: state.loginLastDay || '' }, jstDayStr());
+    if (!r.counted) return 0;
+    state.loginStreak = r.streak;
+    state.loginLastDay = r.lastDay;
+    state.loginTotalDays = (state.loginTotalDays || 0) + 1;
+    if (r.granted) state.loginPendingTickets = (state.loginPendingTickets || 0) + r.granted;
+    return r.granted;
+  }
+  function loginInfo() {
+    var streak = state.loginStreak || 0;
+    return { streak: streak, lastDay: state.loginLastDay || '',
+             pending: state.loginPendingTickets || 0,
+             totalDays: state.loginTotalDays || 0,
+             cycleDay: streak ? ((streak - 1) % 5) + 1 : 0,
+             daysToNext: streak ? (5 - (streak % 5)) : 5 };
+  }
+  function loginDots(info) {
+    var c = info.cycleDay || 1, s = '';
+    for (var i = 0; i < 5; i++) s += (i < c ? '●' : '○');
+    return s;
+  }
+  function renderLogin() {
+    var info = loginInfo();
+    var txt = '🎫 連続ログイン ' + Math.max(1, info.streak) + '日目 ' + loginDots(info)
+      + '　次の通常チケットまであと' + info.daysToNext + '日（5日連続・10日連続…ごとに'
+      + '「合格への道」の通常チケット1枚。単語帳か合格への道を毎日開くと進みます。'
+      + '1日空いたら1日目から数え直しで、コインやチケットが減ることはありません）';
+    if (info.pending > 0) {
+      txt += '　🎉 通常チケット' + info.pending + '枚を受け取れます。「合格への道」を開くと受け取れます。';
+    }
+    var el = $('wb-login');
+    if (el) { el.style.display = 'block'; el.textContent = txt; }
+    var sw = $('wb-switch-login');
+    if (sw) sw.textContent = '　🎫 連続' + Math.max(1, info.streak) + '日目';
   }
 
   /* ---------- data ---------- */
@@ -420,6 +573,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
     var amt = Math.min(n, DAILY_CAP - state.flipDaily.earned);
     state.coins += amt;
     state.flipDaily.earned += amt;
+    if (typeof dailyEntry === 'function' && amt > 0) dailyEntry().coins += amt;
     return amt;
   }
 
@@ -434,6 +588,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
     if (state.explainDaily.keys.indexOf(ref) >= 0) return;
     state.explainDaily.keys.push(ref);
     earn(1);
+    if (typeof dailyEntry === 'function') { dailyEntry().kaisetsu += 1; state.kaisetsuTotal = (state.kaisetsuTotal || 0) + 1; }
     recordStudy();
   }
   function rankOf(coins) {
@@ -571,8 +726,320 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
     else if (si.len === 1) txt += '　🔥 勉強1日目';
     txt += '　👑 セット制覇 ' + conqueredCount() + ' / ' + DATA.sets.length + 'セット';
     $('wb-status').textContent = txt;
+    if (typeof renderDashboard === 'function') renderDashboard();
     renderMission();
+    renderLogin();
   }
+
+
+  /* ---------- 受験サイト横展開: 状態・間隔反復・ダッシュボード・複数単語帳 (2026-12-12) ----------
+     追加フィールドのみ（status/srs/daily/goalCards/goalWeekly/rewardsClaimed/
+     cardsTotal/learnedTotal/completeTotal/kaisetsuTotal/books/activeBookId）。
+     旧セーブ・旧あいことばは既定値で読め、新フィールドはあいことばの extra に
+     含まれて一緒に移る。marks は常に「使用中の単語帳」の鏡。 */
+  function ensureBooks() {
+    if (!Array.isArray(state.books) || !state.books.length) {
+      state.books = [{ id: 'main', name: 'メイン', marks: (state.marks || []).slice() }];
+      state.activeBookId = 'main';
+    }
+    var found = false;
+    state.books.forEach(function (b) { if (b.id === state.activeBookId) found = true; if (!Array.isArray(b.marks)) b.marks = []; });
+    if (!found) state.activeBookId = state.books[0].id;
+  }
+  function activeBook() { ensureBooks(); for (var i = 0; i < state.books.length; i++) if (state.books[i].id === state.activeBookId) return state.books[i]; return state.books[0]; }
+  function syncActiveBook() { var b = activeBook(); if (b) b.marks = (state.marks || []).slice(); }
+  function renderBookSwitch() {
+    var sel = $('wb-book-sel'); if (!sel) return;
+    ensureBooks(); sel.innerHTML = '';
+    state.books.forEach(function (b) {
+      var o = document.createElement('option'); o.value = b.id;
+      o.textContent = b.name + '（' + (b.id === state.activeBookId ? state.marks.length : b.marks.length) + '枚）';
+      if (b.id === state.activeBookId) o.selected = true;
+      sel.appendChild(o);
+    });
+  }
+  function switchBook(id) {
+    syncActiveBook(); state.activeBookId = id;
+    state.marks = activeBook().marks.slice();
+    state.bookmark = { pos: 0 }; studyReady = false; studyReview = false;
+    save(); renderBookSwitch(); renderBook(); renderSets(); renderStatus(); showView('book');
+    wbToast('単語帳「' + activeBook().name + '」に切り替えました（' + state.marks.length + '枚）');
+  }
+  document.addEventListener('DOMContentLoaded', function () {});
+  function bindBookSwitch() {
+    var sel = $('wb-book-sel'), btn = $('wb-book-create');
+    if (sel && !sel.getAttribute('data-bound')) { sel.setAttribute('data-bound', '1'); sel.addEventListener('change', function () { switchBook(sel.value); }); }
+    if (btn && !btn.getAttribute('data-bound')) { btn.setAttribute('data-bound', '1'); btn.addEventListener('click', function () {
+      var name = (($('wb-book-name') || {}).value || '').trim() || ('単語帳' + (state.books.length + 1));
+      syncActiveBook();
+      var id = 'book' + Date.now().toString(36);
+      state.books.push({ id: id, name: name.slice(0, 24), marks: [] });
+      if ($('wb-book-name')) $('wb-book-name').value = '';
+      switchBook(id);
+    }); }
+  }
+
+  function dailyEntry() {
+    if (!state.daily || typeof state.daily !== 'object') state.daily = {};
+    var t = today();
+    if (!state.daily[t]) state.daily[t] = { cards: 0, learned: 0, kaisetsu: 0, complete: 0, coins: 0, seconds: 0 };
+    var keys = Object.keys(state.daily);
+    if (keys.length > 60) { keys.sort(); for (var i = 0; i < keys.length - 60; i++) delete state.daily[keys[i]]; }
+    return state.daily[t];
+  }
+  function dayKeyOf(d) { var m = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2); return d.getFullYear() + '-' + m + '-' + dd; }
+  function addDaysStr(n) { var d = new Date(); d.setDate(d.getDate() + n); return dayKeyOf(d); }
+  function weekCards() {
+    var now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+    var cards = 0;
+    for (var i = 0; i < 7; i++) { var d = new Date(mon); d.setDate(d.getDate() + i); var e = (state.daily || {})[dayKeyOf(d)] || {}; cards += e.cards || 0; }
+    return { monday: dayKeyOf(mon), cards: cards };
+  }
+  function checkGoalRewards() {
+    if (!state.rewardsClaimed || typeof state.rewardsClaimed !== 'object') state.rewardsClaimed = {};
+    var todayCards = dailyEntry().cards || 0, dk = 'goal-day-' + today();
+    if (todayCards >= (state.goalCards || 20) && !state.rewardsClaimed[dk]) {
+      state.rewardsClaimed[dk] = 10; state.coins += 10; dailyEntry().coins += 10;
+      wbToast('🎉 今日の目標達成！ +10コイン');
+    }
+    var wk = weekCards(), wkKey = 'goal-week-' + wk.monday;
+    if (wk.cards >= (state.goalWeekly || 140) && !state.rewardsClaimed[wkKey]) {
+      state.rewardsClaimed[wkKey] = 50; state.coins += 50; dailyEntry().coins += 50;
+      wbToast('🗓️ 週間目標達成！ +50コイン');
+    }
+  }
+
+  var SRS_INTERVALS = [1, 3, 7, 14, 30];
+  function cardStatus(ref) {
+    if (state.status && state.status[ref]) return state.status[ref];
+    if (state.known.indexOf(ref) >= 0) return 'mastered';
+    if (Array.isArray(state.weak) && state.weak.indexOf(ref) >= 0) return 'weak';
+    var e = state.srs && state.srs[ref];
+    if (e && (e.ok || e.ng)) return e.lastResult === 'ng' ? 'weak' : 'learning';
+    return 'new';
+  }
+  function syncKnownWeak(ref) {
+    var st = cardStatus(ref);
+    if (st === 'mastered' && state.known.indexOf(ref) < 0) state.known.push(ref);
+    if (st !== 'mastered') state.known = state.known.filter(function (r) { return r !== ref; });
+    if (!Array.isArray(state.weak)) state.weak = [];
+    if (st === 'weak' && state.weak.indexOf(ref) < 0) state.weak.push(ref);
+    if (st !== 'weak') state.weak = state.weak.filter(function (r) { return r !== ref; });
+  }
+  function setCardStatus(ref, st) {
+    if (!state.status || typeof state.status !== 'object') state.status = {};
+    state.status[ref] = st; syncKnownWeak(ref);
+    if (!state.srs || typeof state.srs !== 'object') state.srs = {};
+    var e = state.srs[ref] || { step: 0, ok: 0, ng: 0 };
+    if (st === 'weak') { e.step = 0; e.due = addDaysStr(1); e.lastResult = 'ng'; }
+    if (st === 'mastered') { e.due = addDaysStr(30); e.lastResult = 'ok'; }
+    if (st === 'new') { e.due = ''; }
+    state.srs[ref] = e;
+    save(); renderStatus();
+    if (typeof paintStudyTools === 'function') paintStudyTools();
+  }
+  function srsJudge(ref, known) {
+    if (!state.srs || typeof state.srs !== 'object') state.srs = {};
+    if (!state.status || typeof state.status !== 'object') state.status = {};
+    var e = state.srs[ref] || { step: 0, ok: 0, ng: 0, due: '', lastResult: '' };
+    if (known) {
+      var wasMastered = cardStatus(ref) === 'mastered';
+      e.ok = (e.ok || 0) + 1; e.lastResult = 'ok';
+      if (e.step >= 2 || wasMastered) { state.status[ref] = 'mastered'; }
+      else { state.status[ref] = 'learning'; state.known = state.known.filter(function (r) { return r !== ref; }); }
+      e.due = addDaysStr(SRS_INTERVALS[Math.min(e.step, 4)]);
+      e.step = Math.min((e.step || 0) + 1, 5);
+    } else {
+      e.ng = (e.ng || 0) + 1; e.lastResult = 'ng'; e.step = 0; e.due = addDaysStr(1);
+      state.status[ref] = 'weak';
+    }
+    state.srs[ref] = e; syncKnownWeak(ref);
+  }
+  function reviewRefs() {
+    var seen = {}, out = [], t = today();
+    function add(ref) { if (!seen[ref] && resolve(ref)) { seen[ref] = 1; out.push(ref); } }
+    (Array.isArray(state.weak) ? state.weak : []).forEach(add);
+    Object.keys(state.srs || {}).forEach(function (ref) { var e = state.srs[ref]; if (e && e.due && e.due <= t) add(ref); });
+    Object.keys(state.status || {}).forEach(function (ref) { if (state.status[ref] === 'weak') add(ref); });
+    return out;
+  }
+  function paintStatusButtons(ref) {
+    var btns = document.querySelectorAll('.wb-statusbtn');
+    Array.prototype.forEach.call(btns, function (b) {
+      b.setAttribute('aria-pressed', ref && cardStatus(ref) === b.getAttribute('data-status') ? 'true' : 'false');
+    });
+    var info = $('wb-srs-info');
+    if (info) {
+      var e = ref && state.srs && state.srs[ref];
+      info.textContent = e && e.due ? ('次回復習：' + e.due + '（正解' + (e.ok || 0) + '回／まだ' + (e.ng || 0) + '回）') : '';
+    }
+    var banner = $('wb-review-banner');
+    if (banner) banner.style.display = studyReview ? 'block' : 'none';
+    var prog = $('wb-review-progress');
+    if (prog && studyReview && typeof deck !== 'undefined') prog.textContent = '　' + Math.min(studyPos + 1, deck.length) + ' / ' + deck.length + '枚';
+  }
+  function startReview() {
+    var refs = reviewRefs();
+    if (!refs.length) { wbToast('今日の復習はありません。新しいカードを進めましょう'); return; }
+    studyReview = true; reviewSession = { results: {} }; studyReady = false;
+    showView('study'); deck = buildDeckRefs(); startStudy(0);
+    ga('wordbook_review_start');
+  }
+  function exitReview() {
+    studyReview = false; reviewSession = null; studyReady = false;
+    $('wb-study-done').style.display = 'none';
+    showView('study');
+  }
+  function finishReview(got) {
+    var results = reviewSession ? reviewSession.results : {};
+    var judged = Object.keys(results).length, ok = 0, ngRefs = [];
+    Object.keys(results).forEach(function (r) { if (results[r]) ok++; else ngRefs.push(r); });
+    var still = reviewRefs().length;
+    state.bookmark = { pos: 0 }; save(); studyReady = false;
+    $('wb-study-main').style.display = 'none';
+    $('wb-study-done').style.display = 'block';
+    $('wb-done-msg').textContent = '🔁 復習おつかれさまでした。復習 ' + judged + '枚中 ' + ok + '枚「覚えた」'
+      + (judged ? '（正答率 ' + Math.round(ok / judged * 100) + '%）' : '')
+      + (ngRefs.length ? '。間違えた' + ngRefs.length + '枚は明日また復習に出ます。' : '')
+      + '現在、復習が必要なカードは' + still + '枚です。'
+      + (got > 0 ? '完走ボーナスで ' + got + ' コイン貯まりました。' : '');
+    studyReview = false; reviewSession = null;
+    ga('wordbook_review_complete'); renderStatus();
+  }
+  function fmtMinutes(sec) { sec = sec || 0; if (sec < 60) return sec + '秒'; return Math.floor(sec / 60) + '分'; }
+  function expInfo() {
+    var exp = (state.cardsTotal || 0) + (state.learnedTotal || 0) * 2 + (state.completeTotal || 0) * 5 + (state.kaisetsuTotal || 0);
+    var level = Math.floor(Math.sqrt(exp / 50)) + 1;
+    var titles = [[1, '駆け出し'], [3, 'コツコツ勉強家'], [5, '復習の達人'], [8, '継続マスター'], [12, '知識の探検家'], [16, '合格への挑戦者'], [20, '合格への道標']];
+    var title = titles[0][1];
+    titles.forEach(function (x) { if (level >= x[0]) title = x[1]; });
+    return { exp: exp, level: level, title: title };
+  }
+  function renderDashboard() {
+    if (!$('wb-dashboard')) return;
+    bindBookSwitch();
+    var d = dailyEntry(), daily = state.daily || {};
+    var totalCards = 0, studyDays = 0;
+    Object.keys(daily).forEach(function (k) { totalCards += daily[k].cards || 0; if ((daily[k].cards || 0) > 0 || (daily[k].learned || 0) > 0) studyDays++; });
+    $('dash-today-cards').textContent = (d.cards || 0) + '枚';
+    $('dash-today-time').textContent = fmtMinutes(d.seconds);
+    $('dash-today-coins').textContent = (d.coins || 0) + '🪙';
+    $('dash-streak').textContent = streakInfo().len + '日';
+    $('dash-total-cards').textContent = Math.max(totalCards, state.cardsTotal || 0) + '枚';
+    $('dash-total-learned').textContent = (state.learnedTotal || state.known.length) + '枚';
+    $('dash-study-days').textContent = Math.max(studyDays, (state.studyDays || []).length) + '日';
+    var ex = expInfo();
+    $('dash-exp').textContent = 'Lv.' + ex.level;
+    $('dash-exp-title').textContent = ex.title + '（経験値' + ex.exp + '）';
+    var goal = state.goalCards || 20, pct = Math.min(100, Math.round((d.cards || 0) / goal * 100));
+    $('dash-goal-text').textContent = (d.cards || 0) + ' / ' + goal + '枚（' + pct + '%）' + ((d.cards || 0) >= goal ? ' 🎉 達成！' : '');
+    $('dash-goal-bar').style.width = pct + '%';
+    if ($('dash-goal-sel').value !== String(goal)) $('dash-goal-sel').value = String(goal);
+    var wk = weekCards(), wgoal = state.goalWeekly || 140, wpct = Math.min(100, Math.round(wk.cards / wgoal * 100));
+    $('dash-weekgoal-text').textContent = wk.cards + ' / ' + wgoal + '枚（' + wpct + '%）' + (wk.cards >= wgoal ? ' 🎉 達成！' : '');
+    $('dash-weekgoal-bar').style.width = wpct + '%';
+    if ($('dash-weekgoal-sel').value !== String(wgoal)) $('dash-weekgoal-sel').value = String(wgoal);
+    var refs = reviewRefs();
+    var weakCount = refs.filter(function (r) { return cardStatus(r) === 'weak'; }).length;
+    $('dash-review-text').textContent = '今日の復習 ' + refs.length + '枚（苦手 ' + weakCount + '枚を含む）';
+    // 過去7日
+    var weekEl = $('dash-week'); weekEl.innerHTML = '';
+    var last7 = [], max = 1;
+    for (var i = 6; i >= 0; i--) { var dt = new Date(); dt.setDate(dt.getDate() - i); var e = daily[dayKeyOf(dt)] || {}; last7.push({ label: (dt.getMonth() + 1) + '/' + dt.getDate(), cards: e.cards || 0 }); if ((e.cards || 0) > max) max = e.cards; }
+    last7.forEach(function (x) {
+      var col = document.createElement('div'); col.className = 'col';
+      col.innerHTML = '<div>' + x.cards + '枚</div><div class="bar" style="height:' + Math.max(3, Math.round(x.cards / max * 56)) + 'px"></div><div>' + x.label + '</div>';
+      weekEl.appendChild(col);
+    });
+    // 資格・分野別習得率（単語帳に入っているカード＋状態記録のあるカードが母数）
+    var groups = {}, seenRef = {};
+    function countRef(ref) {
+      if (seenRef[ref]) return; seenRef[ref] = 1;
+      var info = resolve(ref); if (!info) return;
+      var g = info.set.group || info.set.subject || 'その他';
+      if (!groups[g]) groups[g] = { total: 0, mastered: 0, weak: 0 };
+      groups[g].total++;
+      var st = cardStatus(ref);
+      if (st === 'mastered') groups[g].mastered++;
+      if (st === 'weak') groups[g].weak++;
+    }
+    bookRefs().forEach(countRef);
+    Object.keys(state.status || {}).concat(state.known || []).concat(Object.keys(state.srs || {})).forEach(countRef);
+    var names = Object.keys(groups).sort();
+    var subjEl = $('dash-subjects');
+    if (!names.length) { subjEl.innerHTML = '<p class="wb-note" style="color:inherit">カードを追加すると、資格・分野ごとの習得率がここに出ます。</p>'; }
+    else {
+      var ul = document.createElement('ul'); ul.className = 'wb-dash-subject';
+      names.slice(0, 3).forEach(function (g) { ul.appendChild(subjectRow(g, groups[g])); });
+      subjEl.innerHTML = ''; subjEl.appendChild(ul);
+      if (names.length > 3) {
+        var det = document.createElement('details');
+        det.innerHTML = '<summary style="cursor:pointer;font-weight:700">もっと見る（残り' + (names.length - 3) + '分野）</summary>';
+        var ul2 = document.createElement('ul'); ul2.className = 'wb-dash-subject';
+        names.slice(3).forEach(function (g) { ul2.appendChild(subjectRow(g, groups[g])); });
+        det.appendChild(ul2); subjEl.appendChild(det);
+      }
+    }
+    function subjectRow(g, v) {
+      var li = document.createElement('li');
+      var pct2 = v.total ? Math.round(v.mastered / v.total * 100) : 0;
+      var btn = document.createElement('button'); btn.type = 'button';
+      btn.innerHTML = '<strong></strong> <span class="pct"></span>';
+      btn.querySelector('strong').textContent = g;
+      btn.querySelector('.pct').textContent = '習得済み ' + v.mastered + '/' + v.total + '枚（' + pct2 + '%）' + (v.weak ? '　苦手' + v.weak + '枚' : '');
+      btn.addEventListener('click', function () { showView('add'); });
+      li.appendChild(btn); return li;
+    }
+    // 苦手上位・先行き
+    var due = { today: 0, tomorrow: 0, d7: 0 };
+    Object.keys(state.srs || {}).forEach(function (r) { var e = state.srs[r]; if (!e || !e.due) return; if (e.due <= today()) due.today++; if (e.due === addDaysStr(1)) due.tomorrow++; if (e.due <= addDaysStr(7)) due.d7++; });
+    $('dash-outlook').textContent = '復習の先行き：今日 ' + due.today + '枚／明日 ' + due.tomorrow + '枚／7日以内 ' + due.d7 + '枚';
+    var weakRefs = [];
+    Object.keys(state.srs || {}).concat(Object.keys(state.status || {})).concat(state.weak || []).forEach(function (r) {
+      if (weakRefs.indexOf(r) < 0 && cardStatus(r) === 'weak' && resolve(r)) weakRefs.push(r);
+    });
+    weakRefs.sort(function (a, b) { return (((state.srs || {})[b] || {}).ng || 0) - (((state.srs || {})[a] || {}).ng || 0); });
+    var weakEl = $('dash-weak');
+    if (!weakRefs.length) weakEl.innerHTML = '<p class="wb-note" style="color:inherit">苦手カードはまだありません。「まだ」と判定したカードがここに出ます。</p>';
+    else {
+      weakEl.innerHTML = '';
+      var ol = document.createElement('ol'); ol.className = 'wb-dash-subject';
+      weakRefs.slice(0, 10).forEach(function (r) {
+        var info = resolve(r), li = document.createElement('li'), btn = document.createElement('button'); btn.type = 'button';
+        btn.textContent = info.card.f + '（' + info.set.title + '）';
+        btn.addEventListener('click', function () { jumpToRef(r); });
+        li.appendChild(btn); ol.appendChild(li);
+      });
+      weakEl.appendChild(ol);
+    }
+    // バッジ
+    var claimed = state.rewardsClaimed || {}, dayGoals = 0, weekGoals = 0;
+    Object.keys(claimed).forEach(function (k) { if (k.indexOf('goal-day-') === 0) dayGoals++; if (k.indexOf('goal-week-') === 0) weekGoals++; });
+    var badges = [
+      ['🌱 はじめの一歩', (state.cardsTotal || 0) >= 1], ['📚 カード100枚', (state.cardsTotal || 0) >= 100],
+      ['📖 カード500枚', (state.cardsTotal || 0) >= 500], ['✅ 覚えた100枚', (state.learnedTotal || 0) >= 100],
+      ['🔥 3日連続', streakInfo().len >= 3], ['⭐ 7日連続', streakInfo().len >= 7],
+      ['🏁 1周完走10回', (state.completeTotal || 0) >= 10], ['🎉 今日の目標達成', dayGoals >= 1],
+      ['🗓️ 週間目標達成', weekGoals >= 1], ['👑 セット制覇', conqueredCount() >= 1]
+    ];
+    $('dash-badges').textContent = badges.map(function (b) { return (b[1] ? b[0] : '🔒 ' + b[0].slice(2)); }).join('　');
+  }
+  function jumpToRef(ref) {
+    if (state.marks.indexOf(ref) < 0) { state.marks.push(ref); save(); }
+    studyReview = false; studyUnlearned = false; studyWeak = false; studyShuffle = false;
+    ['wb-unlearned', 'wb-weak', 'wb-shuffle-check'].forEach(function (id) { if ($(id)) $(id).checked = false; });
+    showView('study'); deck = buildDeckRefs();
+    var i = deck.indexOf(ref); startStudy(i >= 0 ? i : 0);
+  }
+  // 学習時間（学習画面を表示中のみ15秒ごと）
+  setInterval(function () {
+    var main = $('wb-study-main');
+    if (main && main.style.display !== 'none' && !document.hidden && typeof deck !== 'undefined' && deck.length) {
+      dailyEntry().seconds += 15; save();
+      var el = $('dash-today-time'); if (el) el.textContent = fmtMinutes(dailyEntry().seconds);
+    }
+  }, 15000);
 
   /* ---------- tabs ---------- */
   var views = { add: 'view-add', book: 'view-book', study: 'view-study', data: 'view-data' };
@@ -1004,7 +1471,9 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
   /* ---------- study ---------- */
   var deck = [], studyPos = 0, flipped = false, studyReady = false;
   var studyUnlearned = false, studyWeak = false, studyShuffle = false;
+  var studyReview = false, reviewSession = null;
   function buildDeckRefs() {
+    if (studyReview) return reviewRefs();
     var refs = bookRefs();
     if (studyUnlearned) {
       refs = refs.filter(function (r) { return state.known.indexOf(r) < 0; });
@@ -1025,7 +1494,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
   function prepareStudy() {
     deck = buildDeckRefs();
     $('wb-study-done').style.display = 'none';
-    if (bookRefs().length === 0) {
+    if (!studyReview && bookRefs().length === 0) {
       $('wb-study-empty').style.display = 'block';
       $('wb-study-main').style.display = 'none';
       $('wb-resume').style.display = 'none';
@@ -1034,7 +1503,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
     }
     $('wb-study-empty').style.display = 'none';
     var bp = (state.bookmark && typeof state.bookmark.pos === 'number') ? state.bookmark.pos : 0;
-    if (bp > 0 && bp < deck.length && !studyReady && !studyUnlearned && !studyWeak && !studyShuffle) {
+    if (!studyReview && bp > 0 && bp < deck.length && !studyReady && !studyUnlearned && !studyWeak && !studyShuffle) {
       $('wb-resume-msg').textContent =
         '前回の続きがあります（' + (bp + 1) + '枚目／全' + deck.length + '枚）。どこから始めますか？';
       $('wb-resume').style.display = 'block';
@@ -1112,6 +1581,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
       state.flipDaily.keys.push(ref);
       state.dayStats.flips++;
       earn(1);
+      dailyEntry().cards += 1; state.cardsTotal = (state.cardsTotal || 0) + 1; checkGoalRewards();
     }
     recordStudy();
     checkMission();
@@ -1128,6 +1598,8 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
   }
   function completePass() {
     var got = earn(5);
+    dailyEntry().complete += 1; state.completeTotal = (state.completeTotal || 0) + 1;
+    if (studyReview) { finishReview(got); return; }
     state.bookmark = { pos: 0 };
     save();
     studyReady = false;
@@ -1231,6 +1703,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
       bm.setAttribute('aria-label', on ? '自作単語帳に入っています。タップで外す' : '自作単語帳に入れる');
       bm.title = on ? '自作単語帳に入っています（タップで外す）' : '自作単語帳に入れる';
     }
+    paintStatusButtons(ref);
     var seek = $('wb-seek');
     if (seek && deck.length) { seek.max = deck.length; seek.value = studyPos + 1; }
   }
@@ -1289,7 +1762,8 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
     var ref = currentRef();
     if (!ref) return;
     if (state.known.indexOf(ref) < 0) {
-      state.known.push(ref);
+      /* known への追加は srsJudge が判定する（初回「覚えた」は学習中、
+         間隔を空けた復習でも正解したら習得済み＝known。既存 known は降格しない） */
       ensureDayStats();
       state.dayStats.knowns++;
     }
@@ -1300,6 +1774,9 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
       state.rewarded.push(ref);
       earn(2);
     }
+    srsJudge(ref, true);
+    dailyEntry().learned += 1; state.learnedTotal = (state.learnedTotal || 0) + 1;
+    if (studyReview && reviewSession) reviewSession.results[ref] = true;
     recordStudy();
     checkMission();
     checkConquests();
@@ -1312,7 +1789,10 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
     if (ref) {
       if (!Array.isArray(state.weak)) state.weak = [];
       if (state.weak.indexOf(ref) < 0) state.weak.push(ref);
-      save();
+      srsJudge(ref, false);
+      if (studyReview && reviewSession) reviewSession.results[ref] = false;
+      recordStudy();
+      save(); renderStatus();
     }
     advance();
   });
@@ -2002,8 +2482,10 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
         return;
       }
       state = s;
+      touchLogin(); // 読み込んだ日もログイン1日分として数える（同日分は二重にならない）
       save();
       studyReady = false;
+      ensureBooks(); renderBookSwitch();
       renderSets();
       renderBook();
       renderStatus();
@@ -2022,6 +2504,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
     }
     btn.removeAttribute('data-armed'); btn.classList.remove('wb-armed'); btn.textContent = '単語帳のデータをすべて消す';
     state = defaultState();
+    touchLogin();
     save();
     studyReady = false;
     renderSets();
@@ -2032,16 +2515,25 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
   });
 
   /* ---------- init ---------- */
+  ensureBooks();
+  renderBookSwitch();
+  touchLogin();
   ensureDaily();
   ensureDayStats();
   ensureMission();
   save();
   renderSets();
   renderStatus();
+  Array.prototype.forEach.call(document.querySelectorAll('.wb-statusbtn'), function (b) {
+    b.addEventListener('click', function () { var ref = currentRef(); if (ref) setCardStatus(ref, b.getAttribute('data-status')); });
+  });
+  if ($('dash-review-btn')) $('dash-review-btn').addEventListener('click', startReview);
+  if ($('wb-review-exit')) $('wb-review-exit').addEventListener('click', exitReview);
+  if ($('dash-goal-sel')) $('dash-goal-sel').addEventListener('change', function () { state.goalCards = parseInt(this.value, 10) || 20; save(); renderDashboard(); });
+  if ($('dash-weekgoal-sel')) $('dash-weekgoal-sel').addEventListener('change', function () { state.goalWeekly = parseInt(this.value, 10) || 140; save(); renderDashboard(); });
   showView('study');
   ga('wordbook_open');
 })();
 </script>
-
 </body>
 </html>
