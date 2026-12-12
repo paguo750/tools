@@ -61,7 +61,7 @@
 <header class="hb hb--exam">
 <div class="hb-row1"><a class="hb-brand" href="/"><img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
       <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span></a><a class="hb-search" href="/search.html" aria-label="検索">🔍</a></div>
-<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/about/" class="nav-push">📚 ⭐︎自作単語帳</a> <a href="/game/" class="nav-push">🎮 合格への道</a> <a href="/shikaku/">資格一覧・解説</a> <a href="/study/">一問一答・単語カード</a> <a href="/about/">このサイトについて</a></nav>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/" class="nav-push">📚 ⭐︎自作単語帳</a> <a href="/game/" class="nav-push">🎮 合格への道</a> <a href="/shikaku/">資格一覧・解説</a> <a href="/study/">一問一答・単語カード</a> <a href="/about/">このサイトについて</a></nav>
 </header>
 <!-- pug-adsense-slot-top -->
 <div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
@@ -80,16 +80,35 @@
 
 <section class="hero">
   <p class="sec-kicker" style="margin:0 0 6px">ピックアップ</p>
-  <a class="wb-banner" href="/wordbook/about/" style="margin-top:0">
+  <a class="wb-banner" href="/wordbook/" style="margin-top:0">
     <h1 class="wb-head">⭐︎自作単語帳&amp;合格への道</h1>
     <span class="wb-tag">イチ推し｜このサイトの1番の売り</span>
     <span class="wb-text">資格ごとの単語カードから、自分に必要なものだけに★を付けて集める、自分専用の単語帳です。表裏を自由に行き来できるカード、全画面表示、解説へのリンク、並び替え・しおり・学習コインつき。まずはここから始めてください。</span>
-    <span class="wb-arrow">自作単語帳&amp;合格への道はこちら →</span>
+    <span class="wb-arrow">▶ 今日の勉強を始める（自作単語帳へ） →</span>
   </a>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px">
     <a href="/wordbook/" style="display:block;text-align:center;text-decoration:none;border-radius:14px;padding:16px 10px;font-weight:800;background:#5b3a8e;color:#fff;border:2px solid #5b3a8e">📚 ⭐︎自作単語帳<small style="display:block;font-weight:700;font-size:.82rem;color:#e4dcf5;margin-top:4px">単語カードで勉強してコインを貯める</small></a>
     <a href="/game/" style="display:block;text-align:center;text-decoration:none;border-radius:14px;padding:16px 10px;font-weight:800;background:#fff;color:#412a68;border:2px solid #5b3a8e">🎮 合格への道<small style="display:block;font-weight:700;font-size:.82rem;color:#6b5a8a;margin-top:4px">社会人を育てて本番一発勝負に挑む</small></a>
   </div>
+  <nav aria-label="このサイトの四本柱" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px">
+    <a href="/wordbook/" style="display:block;text-decoration:none;border:2px solid #5b3a8e;border-radius:14px;padding:14px;background:#fbf9ff;color:#412a68"><strong>📚 自作単語帳</strong><small style="display:block;margin-top:4px;color:#6b5a8a;font-weight:700">一問一答カードで覚える・集める</small></a>
+    <a href="/game/" style="display:block;text-decoration:none;border:2px solid #5b3a8e;border-radius:14px;padding:14px;background:#fff;color:#412a68"><strong>🎮 合格への道</strong><small style="display:block;margin-top:4px;color:#6b5a8a;font-weight:700">勉強の息抜き・社会人を育てる</small></a>
+    <a href="/shikaku/" style="display:block;text-decoration:none;border:2px solid #5b3a8e;border-radius:14px;padding:14px;background:#fff;color:#412a68"><strong>🧭 資格一覧・解説</strong><small style="display:block;margin-top:4px;color:#6b5a8a;font-weight:700">どの資格で何ができるか知る</small></a>
+    <a href="/study/" style="display:block;text-decoration:none;border:2px solid #5b3a8e;border-radius:14px;padding:14px;background:#fff;color:#412a68"><strong>✏️ 実践ドリル</strong><small style="display:block;margin-top:4px;color:#6b5a8a;font-weight:700">一問一答で答えて試す</small></a>
+  </nav>
+  <p style="margin:0 0 14px"><a href="/start/" style="font-weight:800">🌱 まずはここから（始め方・おすすめルート） →</a>　<a href="#all-features" style="font-weight:800">このサイトの全機能 →</a></p>
+  <section aria-label="試験日カウントダウン" style="border:2px solid #5b3a8e;border-radius:14px;padding:14px 16px;margin:0 0 14px;background:#fbf9ff;color:#26231f">
+    <strong>🗓️ 試験日カウントダウン</strong>
+    <p id="exam-countdown-text" style="margin:6px 0">目指す資格の試験日を設定すると、毎日「あと何日」がここに出ます（この端末の中だけに保存されます）。</p>
+    <label>資格名 <input type="text" id="exam-countdown-name" maxlength="30" placeholder="例：宅建" style="padding:7px;border-radius:8px;border:1px solid #cfc2e4;background:#fff;color:#26231f"></label>
+    <label>試験日 <input type="date" id="exam-countdown-date" style="padding:7px;border-radius:8px;border:1px solid #cfc2e4;background:#fff;color:#26231f"></label>
+    <button type="button" id="exam-countdown-save" style="padding:8px 14px;border-radius:8px;border:1px solid #5b3a8e;background:#5b3a8e;color:#fff;font-weight:800;cursor:pointer">設定する</button>
+    <p style="margin:6px 0 0;font-size:.85rem;color:#6b5a8a">試験日は必ず公式の受験案内で確認してください。</p>
+  </section>
+  <script>
+  (function(){var K='paguo-exam-countdown-v1';function paint(){try{var s=JSON.parse(localStorage.getItem(K)||'null');if(!s||!s.date)return;var today=new Date();today.setHours(0,0,0,0);var d=new Date(s.date+'T00:00:00');var days=Math.round((d-today)/86400000);var el=document.getElementById('exam-countdown-text');if(el)el.textContent=days>0?(s.name||'試験')+'（'+s.date+'）まであと '+days+' 日。今日の分を1問から進めましょう。':days===0?(s.name||'試験')+'（'+s.date+'）は今日です。落ち着いて臨みましょう。':(s.name||'試験')+'（'+s.date+'）は過ぎました。次の目標の試験日を設定し直してください。';var n=document.getElementById('exam-countdown-name'),dt=document.getElementById('exam-countdown-date');if(n)n.value=s.name||'';if(dt)dt.value=s.date;}catch(e){}}
+  var b=document.getElementById('exam-countdown-save');if(b)b.addEventListener('click',function(){var name=document.getElementById('exam-countdown-name').value.trim();var date=document.getElementById('exam-countdown-date').value;if(!date)return;try{localStorage.setItem(K,JSON.stringify({name:name,date:date}));}catch(e){}paint();});paint();})();
+  </script>
   <p style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:10px;padding:10px 14px"><strong>今日のチャレンジ</strong>：今日の1問・今日の1話・今日の単語が日替わりで出ます。<a href="#today">今日の分を見る →</a>　毎日1問だけでも、学習コインとストリークで積み上げが見えます。</p>
   <p class="lead">資格の知識を、一問一答の単語カードで手軽に・無料で・効率的に学ぶサイトです。隙間時間に1問だけでも進められて、その積み上げが大きな知識になります。登録不要で、初心者にもやさしい場所です。</p>
   <p>あわせて、どの資格を取ればその仕事ができるかを調べる「<a href="/shikaku/">資格一覧・解説</a>」、一問一答で答えて試す「<a href="/study/">実践ドリル</a>」、ぱぐおの4コマで学ぶ「<a href="https://pug-o.jp/english/">英語学習</a>」も全部無料で使えます。</p>
@@ -153,6 +172,16 @@
 
 <section>
   <p class="sec-kicker">GUIDE — 使い方</p>
+  <h2 id="all-features">このサイトの全機能</h2>
+  <p>使う順番のおすすめ順に並べました。まずは自作単語帳からどうぞ。</p>
+  <ol>
+    <li><strong>📚 自作単語帳</strong>（いちばんの中心）— 必要なカードに☆→★を付けて集め、学習ダッシュボード・苦手／復習モード・間隔反復で繰り返す。<a href="/wordbook/">単語帳を始める →</a></li>
+    <li><strong>🎮 合格への道</strong>（勉強の息抜き）— 勉強で貯めたコインで社会人を育て、模試・本番一発勝負に挑む。<a href="/game/">育てる →</a></li>
+    <li><strong>✏️ 実践ドリル</strong>（答えて試す）— 一問一答で隙間時間に1問から。<a href="/study/">ドリルへ →</a></li>
+    <li><strong>🧭 資格一覧・解説</strong>（目標を定める）— 試験制度・仕事・独占業務を公式情報ベースで解説。<a href="/shikaku/">解説を読む →</a></li>
+    <li><strong>📖 学習記録</strong>（積み上げを見る）— カードとドリルの進み具合を資格ごとに表示。<a href="/study/record.html">記録を見る →</a></li>
+    <li><strong>🌱 まずはここから</strong>（迷ったら）— 資格別・目標別のおすすめルート。<a href="/start/">始め方を見る →</a></li>
+  </ol>
   <h2>このサイトでできること</h2>
   <p>「どの資格を取れば、その仕事ができるか」を調べて目標を定め、実践ドリルで勉強して、英語も身につける。このサイトでできるのは、次の3つです。</p>
   <div class="pillars">
@@ -160,7 +189,7 @@
       <div class="pillar-head"><span class="pillar-no">1</span><h3>資格一覧・解説</h3></div>
       <p class="pillar-catch">どの資格を取れば、その仕事ができる？</p>
       <p>これから資格を取りたい人、就きたい仕事がある人のための入口です。資格ごとに、試験制度だけでなく、取るとできる仕事・独占業務・活かせる業種や職種まで解説しています。やりたい仕事から逆算して資格を探し、目標を定める場所です。</p>
-      <p class="pillar-stats">収録：9分野・36資格の一覧／深い解説ページ 17資格（宅建・不動産鑑定士・日商簿記・FP・行政書士・司法書士・社会保険労務士・中小企業診断士・基本情報技術者・危険物取扱者・電気工事士・登録販売者・保育士・医療事務・証券外務員・旅行業務取扱管理者・調理師）</p>
+      <p class="pillar-stats">収録：9分野・37資格の一覧／全37資格に解説ページ</p>
       <p class="pillar-cta"><a href="/shikaku/">資格紹介一覧を見る →</a></p>
       <p class="pillar-subs">解説ページ：<a href="/takken/">宅建（宅地建物取引士）</a>／<a href="/kantei/">不動産鑑定士</a>／<a href="/boki/">日商簿記</a>／<a href="/fp/">FP</a>／<a href="/gyoseishoshi/">行政書士</a>／<a href="/shihoshoshi/">司法書士</a>／<a href="/sharoushi/">社会保険労務士</a>／<a href="/chushokigyo-shindanshi/">中小企業診断士</a>／<a href="/kihonjoho/">基本情報技術者</a>／<a href="/kikenbutsu/">危険物取扱者</a>／<a href="/denkikojishi/">電気工事士</a>／<a href="/tourokuhanbaisha/">登録販売者</a>／<a href="/hoikushi/">保育士</a>／<a href="/iryojimu/">医療事務</a>／<a href="/shokengaimumin/">証券外務員</a>／<a href="/ryokogyomu/">旅行業務取扱管理者</a>／<a href="/chourishi/">調理師</a></p>
     </div>
@@ -176,7 +205,7 @@
       <div class="pillar-head"><span class="pillar-no">3</span><h3>英語学習</h3></div>
       <p class="pillar-catch">ぱぐおの4コマを通して、英語を学ぶ。</p>
       <p>ぱぐおの4コマ漫画を教材にした英語学習です。日本語で読んで、対訳で確認して、英語だけで挑戦する3ステップ。セリフの音声読み上げと穴埋めクイズ、漫画に出てきた単語を集めたレベル別の単語カードも使えます。</p>
-      <p class="pillar-stats">収録：4コマ英語学習 全37話／英単語カード 124語（レベル1〜3）</p>
+      <p class="pillar-stats">姉妹サイト「ぱぐのしっぽ」で公開中：4コマ英語学習 全57話／英単語カード 124語（レベル1〜3）</p>
       <p class="pillar-cta"><a href="https://pug-o.jp/english/">英語学習トップへ →</a></p>
       <p class="pillar-subs">練習：<a href="https://juken.pug-o.jp/english/words/">英単語カード</a></p>
     </div>
@@ -193,6 +222,7 @@
     <a class="pick-card" href="/shihoshoshi/"><span class="pick-name">司法書士</span><span class="pick-chips"><span class="pick-chip">単語カード 5セット</span></span></a>
     <a class="pick-card" href="/boki/"><span class="pick-name">日商簿記</span><span class="pick-chips"><span class="pick-chip">3級 5セット</span><span class="pick-chip">2級 5セット</span><span class="pick-chip">1級 10セット</span></span></a>
   </div>
+  <p style="margin:14px 0 0; line-height:1.9;">資格の紹介はこちらも：<a href="/anzen/">情報処理安全確保支援士（登録セキスペ）</a>／<a href="/tsukanshi/">通関士</a>／<a href="/kanrieiyoushi/">管理栄養士</a>／<a href="/shakaifukushishi/">社会福祉士</a>／<a href="/hanbaishi/">販売士（リテールマーケティング検定）</a></p>
 </section>
 
 <section id="today">
@@ -297,7 +327,7 @@
 <div class="ad-slot" aria-hidden="true"></div>
 <section>
   <h2>更新について</h2>
-  <p>現在、単語カードは7資格・全66セット、実践ドリル（一問一答）は宅建・不動産鑑定士・FP3級・行政書士の全1,190問を公開しています。新しい問題セットは、分野ごとに正確性の確認（法令・公的資料との照合）が済んだものから順次追加していきます。英語学習も、英訳セリフの準備ができた話から追加されます。</p>
+  <p>現在、単語カードは7資格・全66セット、実践ドリル（一問一答）は宅建・不動産鑑定士・FP3級・行政書士の全1,190問を公開しています。新しい問題セットは、分野ごとに正確性の確認（法令・公的資料との照合）が済んだものから順次追加していきます。英語学習は姉妹サイト「ぱぐのしっぽ」で公開しています。</p>
   <p>掲載後に誤りが見つかった場合は、速やかに修正します。問題の作り方や運営方針については「<a href="/about/">このサイトについて</a>」をご覧ください。</p>
 </section>
 
