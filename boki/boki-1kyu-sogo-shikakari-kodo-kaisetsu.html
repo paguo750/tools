@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#412a68">
+<title>日商簿記1級 期末仕掛品評価の高度論点の解説｜純粋先入先出法・修正先入先出法・平均法｜ぱぐおとお勉強</title>
+<meta name="description" content="平均法は期首原価が混入し、先入先出法は期末仕掛品を当期単価で評価します。修正先入先出法と純粋先入先出法の違い、材料の投入時点と完成品換算量の関係までを数値例で確認します。計算手順もあわせて示します。">
+<link rel="canonical" href="https://tools.pug-o.jp/boki/boki-1kyu-sogo-shikakari-kodo-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="日商簿記1級 期末仕掛品評価の高度論点の解説｜純粋先入先出法・修正先入先出法・平均法｜ぱぐおとお勉強">
+<meta property="og:description" content="平均法は期首原価が混入し、先入先出法は期末仕掛品を当期単価で評価します。修正先入先出法と純粋先入先出法の違い、材料の投入時点と完成品換算量の関係までを数値例で確認します。計算手順もあわせて示します。">
+<meta property="og:url" content="https://tools.pug-o.jp/boki/boki-1kyu-sogo-shikakari-kodo-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="ぱぐおとお勉強">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "日商簿記検定", "item": "https://tools.pug-o.jp/boki/"}, {"@type": "ListItem", "position": 3, "name": "日商簿記1級 期末仕掛品評価の高度論点の解説｜純粋先入先出法・修正先入先出法・平均法", "item": "https://tools.pug-o.jp/boki/boki-1kyu-sogo-shikakari-kodo-kaisetsu.html"}]}, {"@type": "Article", "headline": "日商簿記1級 期末仕掛品評価の高度論点の解説｜純粋先入先出法・修正先入先出法・平均法", "description": "平均法は期首原価が混入し、先入先出法は期末仕掛品を当期単価で評価します。修正先入先出法と純粋先入先出法の違い、材料の投入時点と完成品換算量の関係までを数値例で確認します。計算手順もあわせて示します。", "mainEntityOfPage": "https://tools.pug-o.jp/boki/boki-1kyu-sogo-shikakari-kodo-kaisetsu.html", "image": "https://tools.pug-o.jp/images/icon-1024.png", "author": {"@type": "Organization", "name": "ぱぐおとお勉強", "url": "https://tools.pug-o.jp/"}, "publisher": {"@type": "Organization", "name": "ぱぐおとお勉強", "url": "https://tools.pug-o.jp/"}}]}</script>
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=20261213a">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+.wb-return-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#5b3a8e;color:#fff;border-radius:0 0 12px 12px;padding:10px 14px;margin:0 0 14px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.wb-return-btn{background:#fff;color:#5b3a8e;border:2px solid #fff;border-radius:999px;padding:10px 22px;font-size:1rem;font-weight:700;cursor:pointer}
+.wb-return-btn:active{background:#fdf6e3}
+.wb-return-bar span{font-size:.85rem;color:#fff}
+.wb-return-bottom{margin:28px 0 8px;text-align:center}
+.wb-return-bottom .wb-return-btn{background:#5b3a8e;color:#fff;border-color:#5b3a8e;padding:14px 34px;font-size:1.05rem}
+@media (prefers-color-scheme:dark){.wb-return-bar{background:#3d2766}.wb-return-btn{background:#f5eedd;color:#3d2766;border-color:#f5eedd}.wb-return-bottom .wb-return-btn{background:#5b3a8e;color:#fff;border-color:#8a6fc0}}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--exam">
+<div class="hb-bar"><a class="hb-brand" href="/"><img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">自作単語帳</span><span class="hb-p-short">単語帳</span></a><a href="/shikaku/"><span class="hb-p-full">資格一覧・解説</span><span class="hb-p-short">資格一覧</span></a><a href="/study/"><span class="hb-p-full">一問一答・単語カード</span><span class="hb-p-short">一問一答</span></a><a href="/game/"><span class="hb-p-full">合格への道</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/search.html">🔍 サイト内検索</a><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/shikaku/">資格一覧・解説</a><a href="/study/">一問一答・単語カード</a><a href="/game/">合格への道</a><a href="/column/">コラム</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+
+<main id="main">
+<div class="wrap">
+  <div class="wb-return-bar"><button type="button" class="wb-return-btn" data-wb-return>← 単語帳に戻る</button><span>別タブで開いた場合は、このタブを閉じて学習中のカードに戻ります</span></div>
+  <nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/boki/">日商簿記検定</a> ＞ <span aria-current="page">論点解説</span></nav>
+  <section class="hub-head">
+    <p class="hub-eyebrow">日商簿記1級｜第7セット 個別原価計算と総合原価計算Ⅰ 論点解説</p>
+    <h1>日商簿記1級 期末仕掛品評価の高度論点の解説｜純粋先入先出法・修正先入先出法・平均法</h1>
+    <p class="lead">期末仕掛品評価の高度論点は、期首仕掛品の原価をどう扱うかと、材料の投入時点をどう換算量に反映させるかの2点に集約されます。純粋先入先出法は完成品の内訳まで示す点で修正法と区別されます。</p>
+  </section>
+<aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは育成ゲーム「合格への道」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a> <a href="/boki/words/1kyu-ch7.html" data-recirc="next" style="display:inline-block;background:#fff;color:#5b3a8e;border:2px solid #5b3a8e;border-radius:999px;padding:8px 20px;font-weight:700;text-decoration:none">日商簿記1級 第7セット 単語カードで覚える</a></p></aside>
+
+  <h2>要点</h2>
+  <ul>
+    <li>平均法は期首原価が完成品と期末仕掛品の双方に混入し、先入先出法の期末は当期単価で評価する</li>
+    <li>純粋先入先出法と修正先入先出法で期末仕掛品原価は同じで、違いは完成品原価の内訳表示</li>
+    <li>材料費は投入時点、加工費は加工進捗度で換算量を求め、原価要素別に分割する</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#sec-49">平均法の高度論点（期首原価の混入）・修正先入先出法・純粋先入先出法</a></li>
+    <li><a href="#sec-52">修正先入先出法と純粋先入先出法の違い・純粋先入先出法における完成品の2区分・純粋先入先出法の計算例</a></li>
+    <li><a href="#sec-55">修正先入先出法の計算例・平均法と先入先出法の期末仕掛品原価が異なる理由・材料の始点投入・終点投入・平均的投入と完成品換算量</a></li>
+    <li><a href="#sec-58">追加材料の終点投入における期末仕掛品の扱い・追加材料の平均的投入における換算・加工進捗度と材料投入時点が異なる場合の計算手続</a></li>
+    <li><a href="#sec-61">期首仕掛品が当期に完成しない場合の先入先出法の前提・完成品換算量の計算における期首仕掛品の扱い</a></li>
+    <li><a href="#sec-63">原価要素別に完成品・期末仕掛品へ分割する理由・原価計算期間と仕掛品評価の関係</a></li>
+  </ol>
+
+  <section class="cluster-term" id="sec-49">
+    <h2>平均法の高度論点（期首原価の混入）・修正先入先出法・純粋先入先出法</h2>
+<p><a href="/boki/boki-2kyu-sogo-genka-kaisetsu.html#sec-21" target="_blank" rel="noopener">総合<a href="/boki/boki-2kyu-genka-kiso-kaisetsu.html#sec-1" target="_blank" rel="noopener">原価計算</a></a>では一期間の総製造費用を完成品と期末仕掛品に分割しますが、期首仕掛品があると「前期の原価」と「当期の原価」の混ざり方が方法によって変わります。ここが<a href="/boki/boki-2kyu-sogo-genka-kaisetsu.html#sec-30" target="_blank" rel="noopener">平均法</a>と<a href="/boki/boki-3kyu-shohin-baibai-kaisetsu.html#sec-26" target="_blank" rel="noopener">先入先出法</a>の分かれ目です。</p><p><strong>平均法の高度論点（期首原価の混入）</strong>：平均法は期首仕掛品原価と当期製造費用を合計して完成品・期末仕掛品に配分するため、前期の原価水準が当期の完成品原価と期末仕掛品原価の双方に混入します。当期の原価能率だけを完成品原価に反映させたい場合は先入先出法が向いています。</p><p><strong>修正先入先出法</strong>：期首仕掛品が先に完成したと仮定し、期末仕掛品原価を当期投入分の単価で評価する方法です。完成品原価は総製造費用から期末仕掛品原価を差し引いて一括計算し、期首仕掛品完成分と当期着手完成分を区別しません。通常「先入先出法」という場合はこの修正法を指します。</p><p><strong>純粋先入先出法</strong>：修正先入先出法の仮定に加え、完成品原価を期首仕掛品完成分と当期着手完成分に区別し、それぞれの単位原価を別々に計算する方法です。期末仕掛品原価の金額は修正先入先出法と同じになります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch7.html" data-recirc="next">日商簿記1級 第7セット 単語カード</a>の49・50・51番</p>
+  </section>
+  <section class="cluster-term" id="sec-52">
+    <h2>修正先入先出法と純粋先入先出法の違い・純粋先入先出法における完成品の2区分・純粋先入先出法の計算例</h2>
+<p><strong>修正先入先出法と純粋先入先出法の違い</strong>：期末仕掛品の評価方法は同じで、違いは完成品原価の内訳を示すかどうかです。純粋法は期首分の単位原価と当期着手分の単位原価を分けて示すため、当期の原価水準の変化を読み取ることができます。</p><p><strong>純粋先入先出法における完成品の2区分</strong>：期首仕掛品完成分（期首仕掛品原価＋当期の追加加工費）と、当期着手完成分（当期投入分の単価×当期着手完成量）に分けます。<a href="/boki/boki-2kyu-genka-kiso-kaisetsu.html#sec-7" target="_blank" rel="noopener">材料費</a>と加工費は原価要素別にこの区分計算を行います。</p><p><strong>純粋<a href="/boki/boki-2kyu-sogo-genka-kaisetsu.html#sec-33" target="_blank" rel="noopener">先入先出法の計算例</a></strong>：材料は始点投入で、期首仕掛品100個（加工進捗度40％・材料費50,000円・加工費20,000円）、当期投入900個（材料費450,000円・加工費344,000円）、完成800個、期末200個（50％）とします。材料単価は500円、加工費の当期換算量は60＋700＋100＝860で単価400円です。期首完成分の単位原価は500＋(20,000＋24,000)÷100＝940円、当期着手完成分は500＋400＝900円、期末仕掛品原価は100,000＋40,000＝140,000円になります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch7.html" data-recirc="next">日商簿記1級 第7セット 単語カード</a>の52・53・54番</p>
+  </section>
+  <section class="cluster-term" id="sec-55">
+    <h2>修正先入先出法の計算例・平均法と先入先出法の期末仕掛品原価が異なる理由・材料の始点投入・終点投入・平均的投入と完成品換算量</h2>
+<p><strong>修正先入先出法の計算例</strong>：同じ資料では期末仕掛品原価は純粋法と同じ140,000円で、完成品原価は総製造費用864,000−140,000＝724,000円、単位原価は724,000÷800＝905円と一括計算されます。905円は純粋法の940円（期首分）と900円（当期分）の加重平均になっています。</p><p><strong>平均法と先入先出法の期末仕掛品原価が異なる理由</strong>：平均法の期末仕掛品には期首原価が混入した平均単価が使われ、先入先出法の期末仕掛品には当期投入分の単価だけが使われるためです。原価水準が上昇している局面では、平均法の期末仕掛品原価は先入先出法より小さくなります。</p><p><strong>材料の始点投入・終点投入・平均的投入と<a href="/boki/boki-2kyu-sogo-genka-kaisetsu.html#sec-30" target="_blank" rel="noopener">完成品換算量</a></strong>：始点投入の材料は期末仕掛品にも全額含まれるため換算量は数量そのもの、終点投入の材料は期末仕掛品に含まれないため換算量は0、平均的投入の材料は加工進捗度に応じて換算します。投入時点の判定が材料費計算の出発点になります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch7.html" data-recirc="next">日商簿記1級 第7セット 単語カード</a>の55・56・57番</p>
+  </section>
+  <section class="cluster-term" id="sec-58">
+    <h2>追加材料の終点投入における期末仕掛品の扱い・追加材料の平均的投入における換算・加工進捗度と材料投入時点が異なる場合の計算手続</h2>
+<p><strong>追加材料の終点投入における期末仕掛品の扱い</strong>：終点で追加投入される材料は、期末仕掛品にはまだ投入されていないため、期末仕掛品原価に含めません。追加材料費はすべて完成品原価に負担させます。</p><p><strong>追加材料の平均的投入における換算</strong>：加工の進行に応じて平均的に投入される追加材料は、加工費と同様に加工進捗度を用いて完成品換算量を求め、完成品と期末仕掛品に配分します。投入の仕方が換算方法を決めます。</p><p><strong>加工進捗度と材料投入時点が異なる場合の計算手続</strong>：材料費と加工費を原価要素別に分け、それぞれの完成品換算量（材料は投入時点、加工費は進捗度）で単価を求めて配分します。材料費と加工費を一括して換算しないことが総合原価計算の基本手続です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch7.html" data-recirc="next">日商簿記1級 第7セット 単語カード</a>の58・59・60番</p>
+  </section>
+  <section class="cluster-term" id="sec-61">
+    <h2>期首仕掛品が当期に完成しない場合の先入先出法の前提・完成品換算量の計算における期首仕掛品の扱い</h2>
+<p><strong>期首仕掛品が当期に完成しない場合の先入先出法の前提</strong>：先入先出法は期首仕掛品から先に完成する仮定であるため、完成量が期首仕掛品量を下回る場合は期末仕掛品の一部が期首分から構成されることになり、通常の計算前提が崩れます。その場合は仮定との整合を検討する必要があります。</p><p><strong>完成品換算量の計算における期首仕掛品の扱い</strong>：平均法では期首仕掛品の換算量も含めた総換算量で平均単価を求めます。先入先出法では当期の作業量（期首分の追加加工＋当期着手完成＋期末分）だけを換算量として当期単価を求めます。分母の取り方が方法の違いを生みます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch7.html" data-recirc="next">日商簿記1級 第7セット 単語カード</a>の61・62番</p>
+  </section>
+<!-- pug-adsense-slot-mid-trial -->
+<div class="pug-ad-slot" style="margin:32px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-mid-trial -->
+
+
+  <section class="cluster-term" id="sec-63">
+    <h2>原価要素別に完成品・期末仕掛品へ分割する理由・原価計算期間と仕掛品評価の関係</h2>
+<p><strong>原価要素別に完成品・期末仕掛品へ分割する理由</strong>：材料費は投入時点、加工費は加工進捗度と、完成品への含まれる度合いが原価要素ごとに異なるためです。要素別に分割して合計することで、期末仕掛品原価を実態に沿って評価できます。</p><p><strong><a href="/boki/boki-2kyu-genka-kiso-kaisetsu.html#sec-19" target="_blank" rel="noopener">原価計算期間</a>と仕掛品評価の関係</strong>：総合原価計算は一原価計算期間（通常1か月）ごとに総製造費用を完成品と期末仕掛品に分割します。期末仕掛品原価は次期の期首仕掛品原価となり、期間をまたいで原価が繰り越されます。</p><p><strong>間違えやすい点</strong>：純粋法と修正法で期末仕掛品原価は変わらず、違うのは完成品原価の内訳表示だけです。終点投入の材料は期末仕掛品の換算量に含めません。先入先出法の換算量は当期の作業量だけであり、期首分の既加工分を含めません。</p><p><strong>具体例</strong>：期首仕掛品100個（材料費50,000円・加工費20,000円）、当期投入900個（材料費450,000円・加工費344,000円）なら総製造費用は864,000円です。純粋先入先出法では期首完成分100個が単位940円で94,000円、当期着手完成分700個が単位900円で630,000円、完成品原価は合計724,000円となり、期末仕掛品原価140,000円と合わせると864,000円に一致します。修正法では完成品原価724,000円を800個で割った単位905円が一括表示されます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch7.html" data-recirc="next">日商簿記1級 第7セット 単語カード</a>の63・64番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/boki/words/1kyu-ch7.html" data-recirc="next">日商簿記1級 第7セット 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。集めたカードは<a href="/wordbook/">⭐︎自作単語帳</a>で、今日のミッションとあわせて毎日少しずつ復習できます（無料・登録不要）。</p>
+  <p>出典・準拠：日本商工会議所「商工会議所簿記検定試験出題区分表」（現行区分表＝2022年度適用版、2026年度試験まで適用）に準拠しています。2027年度（2027年4月1日以降）からは、紙媒体による手形・小切手の廃止と企業会計基準第34号「リースに関する会計基準」の適用にともなう新しい出題区分表が適用される予定です。本解説は現行区分表準拠のため、2027年度以降に受験する方は改定後の区分表との違いにご注意ください。 公式情報の確認先：<a href="https://www.kentei.ne.jp/" target="_blank" rel="noopener">日本商工会議所 検定試験（簿記）</a>。</p>
+  <div class="wb-return-bottom"><button type="button" class="wb-return-btn" data-wb-return>← 単語帳に戻る</button></div>
+</div>
+<section class="pv-batch3-tail" style="margin:24px auto;max-width:860px;padding:16px;background:#f4f8ff;color:#333;border:1px solid #c9d8ee;border-radius:12px"><h2 style="color:#333">次に読む</h2><ul style="line-height:1.9"><li><a data-recirc="next" href="/boki/boki-3kyu-shueki-hiyo-kaisetsu.html">日商簿記3級 収益と費用の解説</a></li><li><a data-recirc="related" href="/boki/boki-3kyu-sonota-saiken-saimu-kaisetsu.html">日商簿記3級 その他の債権と債務の解説</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a data-recirc="related" href="/boki/boki-3kyu-tegata-denshi-kaisetsu.html">日商簿記3級 手形・電子記録債権の解説</a></li></ul></section>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750" data-ad-format="autorelaxed"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="フッターメニュー">
+      <a href="/">トップ</a>
+      <a href="/boki/">日商簿記検定</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav></footer>
+<script>
+document.querySelectorAll('[data-wb-return]').forEach(function(b){b.addEventListener('click',function(){
+  try{window.close();}catch(e){}
+  setTimeout(function(){location.href='/wordbook/';},350);
+});});
+</script>
+<script src="/recirc.js" defer></script><!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>

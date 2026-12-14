@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#412a68">
+<title>日商簿記1級 部門費計算Ⅰの解説｜直接配賦法・相互配賦法・階梯式配賦法｜ぱぐおとお勉強</title>
+<meta name="description" content="部門費計算は第1次集計で各部門費を求め、第2次集計で補助部門費を製造部門へ配賦します。直接配賦法・相互配賦法・階梯式配賦法の違いと、配賦方法の選択が製品原価に与える影響を整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/boki/boki-1kyu-bumonhi-1-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="日商簿記1級 部門費計算Ⅰの解説｜直接配賦法・相互配賦法・階梯式配賦法｜ぱぐおとお勉強">
+<meta property="og:description" content="部門費計算は第1次集計で各部門費を求め、第2次集計で補助部門費を製造部門へ配賦します。直接配賦法・相互配賦法・階梯式配賦法の違いと、配賦方法の選択が製品原価に与える影響を整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/boki/boki-1kyu-bumonhi-1-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="ぱぐおとお勉強">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "日商簿記検定", "item": "https://tools.pug-o.jp/boki/"}, {"@type": "ListItem", "position": 3, "name": "日商簿記1級 部門費計算Ⅰの解説｜直接配賦法・相互配賦法・階梯式配賦法", "item": "https://tools.pug-o.jp/boki/boki-1kyu-bumonhi-1-kaisetsu.html"}]}, {"@type": "Article", "headline": "日商簿記1級 部門費計算Ⅰの解説｜直接配賦法・相互配賦法・階梯式配賦法", "description": "部門費計算は第1次集計で各部門費を求め、第2次集計で補助部門費を製造部門へ配賦します。直接配賦法・相互配賦法・階梯式配賦法の違いと、配賦方法の選択が製品原価に与える影響を整理します。", "mainEntityOfPage": "https://tools.pug-o.jp/boki/boki-1kyu-bumonhi-1-kaisetsu.html", "image": "https://tools.pug-o.jp/images/icon-1024.png", "author": {"@type": "Organization", "name": "ぱぐおとお勉強", "url": "https://tools.pug-o.jp/"}, "publisher": {"@type": "Organization", "name": "ぱぐおとお勉強", "url": "https://tools.pug-o.jp/"}}]}</script>
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=20261213a">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+.wb-return-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#5b3a8e;color:#fff;border-radius:0 0 12px 12px;padding:10px 14px;margin:0 0 14px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.wb-return-btn{background:#fff;color:#5b3a8e;border:2px solid #fff;border-radius:999px;padding:10px 22px;font-size:1rem;font-weight:700;cursor:pointer}
+.wb-return-btn:active{background:#fdf6e3}
+.wb-return-bar span{font-size:.85rem;color:#fff}
+.wb-return-bottom{margin:28px 0 8px;text-align:center}
+.wb-return-bottom .wb-return-btn{background:#5b3a8e;color:#fff;border-color:#5b3a8e;padding:14px 34px;font-size:1.05rem}
+@media (prefers-color-scheme:dark){.wb-return-bar{background:#3d2766}.wb-return-btn{background:#f5eedd;color:#3d2766;border-color:#f5eedd}.wb-return-bottom .wb-return-btn{background:#5b3a8e;color:#fff;border-color:#8a6fc0}}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--exam">
+<div class="hb-bar"><a class="hb-brand" href="/"><img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">自作単語帳</span><span class="hb-p-short">単語帳</span></a><a href="/shikaku/"><span class="hb-p-full">資格一覧・解説</span><span class="hb-p-short">資格一覧</span></a><a href="/study/"><span class="hb-p-full">一問一答・単語カード</span><span class="hb-p-short">一問一答</span></a><a href="/game/"><span class="hb-p-full">合格への道</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/search.html">🔍 サイト内検索</a><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/shikaku/">資格一覧・解説</a><a href="/study/">一問一答・単語カード</a><a href="/game/">合格への道</a><a href="/column/">コラム</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+
+<main id="main">
+<div class="wrap">
+  <div class="wb-return-bar"><button type="button" class="wb-return-btn" data-wb-return>← 単語帳に戻る</button><span>別タブで開いた場合は、このタブを閉じて学習中のカードに戻ります</span></div>
+  <nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/boki/">日商簿記検定</a> ＞ <span aria-current="page">論点解説</span></nav>
+  <section class="hub-head">
+    <p class="hub-eyebrow">日商簿記1級｜第6セット 原価の概念と部門費計算 論点解説</p>
+    <h1>日商簿記1級 部門費計算Ⅰの解説｜直接配賦法・相互配賦法・階梯式配賦法</h1>
+    <p class="lead">補助部門相互の用役授受をどこまで反映するかで三つの配賦方法が分かれます。無視する直接配賦法、順序をつけて一部反映する階梯式配賦法、連立方程式まで解く相互配賦法という正確さと煩雑さの段階を押さえることが要点です。</p>
+  </section>
+<aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは育成ゲーム「合格への道」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a> <a href="/boki/words/1kyu-ch6.html" data-recirc="next" style="display:inline-block;background:#fff;color:#5b3a8e;border:2px solid #5b3a8e;border-radius:999px;padding:8px 20px;font-weight:700;text-decoration:none">日商簿記1級 第6セット 単語カードで覚える</a></p></aside>
+
+  <h2>要点</h2>
+  <ul>
+    <li>第1次集計は部門個別費の賦課と部門共通費の配賦、第2次集計は補助部門費の配賦</li>
+    <li>直接配賦法は補助部門相互の用役授受を無視し、相互配賦法は考慮する</li>
+    <li>階梯式配賦法は順序をつけ、後の部門から先の部門へは配賦しない</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#sec-49">部門費計算の目的の発展（原価管理・責任会計）・原価部門の設定基準・補助部門の種類（補助経営部門と工場管理部門）</a></li>
+    <li><a href="#sec-52">部門個別費と部門共通費の処理の違い・部門費の第1次集計と第2次集計の関係・直接配賦法の限界</a></li>
+    <li><a href="#sec-55">相互配賦法の考え方（簡便法）・純粋の相互配賦法（連立方程式法）・相互配賦法（簡便法）の計算手順</a></li>
+    <li><a href="#sec-58">階梯式配賦法・階梯式配賦法における配賦順序の決定・補助部門費の配賦基準の選択例</a></li>
+    <li><a href="#sec-61">部門費配賦表の作成手順・補助部門費配賦後の製造部門費の製品への配賦・部門別計算と個別</a></li>
+    <li><a href="#sec-63">部門別計算と個別・総合原価計算の接続・補助部門費の配賦方法の選択が製品原価に与える影響</a></li>
+  </ol>
+
+  <section class="cluster-term" id="sec-49">
+    <h2>部門費計算の目的の発展（原価管理・責任会計）・原価部門の設定基準・補助部門の種類（補助経営部門と工場管理部門）</h2>
+<p>部門費計算の目的と部門設定が、<a href="/boki/boki-1kyu-sogo-tokyu-kumibetsu-kaisetsu.html#sec-42" target="_blank" rel="noopener">配賦手続</a>き全体の前提になります。</p><p><strong>部門費計算の目的の発展（原価管理・責任会計）</strong>：部門費計算は、<a href="/boki/boki-2kyu-genka-kiso-kaisetsu.html#sec-10" target="_blank" rel="noopener">製造<a href="/boki/boki-2kyu-genka-kiso-kaisetsu.html#sec-10" target="_blank" rel="noopener">間接費</a></a>を正確に製品へ配賦するだけでなく、部門ごとの原価管理と責任会計の基礎になります。部門別に予算と実績を比較することで、責任者の管理可能費を評価できる点が、単なる配賦計算を超えた目的です。<a href="/boki/boki-1kyu-kogyo-honshitsu-kaisetsu.html#sec-1" target="_blank" rel="noopener">責任センター</a>への集計という発想がここで具体化します。</p><p><strong>原価部門の設定基準</strong>：原価部門は、製造部門（製品の加工を行う部門）と補助部門（製造部門に用役を提供する部門）に分け、さらに責任の所在と作業の同質性などを基準に設定します。部門設定の細かさは、配賦の正確さと計算の煩雑さのバランスで決まります。細かく分けるほど正確になりますが、配賦手続きは増えます。</p><p><strong>補助部門の種類（補助経営部門と工場管理部門）</strong>：補助経営部門は動力・修繕・材料管理など、製造部門に直接用役を提供する部門です。工場管理部門は工場長室・生産管理など、工場全体を管理する部門です。工場管理部門費は各部門へ配賦し、補助経営部門費は用役の消費割合で配賦します。<a href="/boki/boki-1kyu-bumonhi-2-kaisetsu.html#sec-77" target="_blank" rel="noopener">一般管理部門費</a>とは区別し、工場管理部門費は<a href="/boki/boki-2kyu-genka-kiso-kaisetsu.html#sec-4" target="_blank" rel="noopener">製造原価</a>に入ります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch6.html" data-recirc="next">日商簿記1級 第6セット 単語カード</a>の49・50・51番</p>
+  </section>
+  <section class="cluster-term" id="sec-52">
+    <h2>部門個別費と部門共通費の処理の違い・部門費の第1次集計と第2次集計の関係・直接配賦法の限界</h2>
+<p>第1次集計と第2次集計の二段階が、部門費配賦表の骨格です。</p><p><strong><a href="/boki/boki-2kyu-seizo-kansetsuhi-kaisetsu.html#sec-96" target="_blank" rel="noopener">部門個別費と部門共通費</a>の処理の違い</strong>：部門個別費は特定部門で直接発生し、その部門に賦課できる費用です。部門共通費は複数部門に共通して発生し、床面積・従業員数などの<a href="/boki/boki-2kyu-seizo-kansetsuhi-kaisetsu.html#sec-81" target="_blank" rel="noopener">配賦基準</a>で各部門へ配賦する費用です。第1次集計ではこの区分が手続きの出発点になります。部門に対して<a href="/boki/boki-2kyu-genka-kiso-kaisetsu.html#sec-10" target="_blank" rel="noopener">直接費</a>か間接費かという相対的な区分の表れです。</p><p><strong><a href="/boki/boki-2kyu-seizo-kansetsuhi-kaisetsu.html#sec-93" target="_blank" rel="noopener">部門費の第1次集計</a>と第2次集計の関係</strong>：第1次集計は部門個別費の賦課と部門共通費の配賦により、各部門（製造部門・補助部門）の部門費を集計する手続きです。第2次集計は補助部門費を製造部門へ配賦し、製造部門費を確定させる手続きです。その後に製造部門費を製品へ配賦します。補助部門費は最終的に全額が製造部門へ集まります。</p><p><strong>直接配賦法の限界</strong>：補助部門相互の用役授受を無視し、補助部門費を製造部門だけに直接配賦する方法です。計算は簡便ですが、補助部門間の用役消費が大きい場合には配賦結果が実態から離れ、製品原価の正確さを損ないます。配賦基準の割合は製造部門分だけで再計算する点が計算上の注意点です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch6.html" data-recirc="next">日商簿記1級 第6セット 単語カード</a>の52・53・54番</p>
+  </section>
+  <section class="cluster-term" id="sec-55">
+    <h2>相互配賦法の考え方（簡便法）・純粋の相互配賦法（連立方程式法）・相互配賦法（簡便法）の計算手順</h2>
+<p>相互配賦法は補助部門間の用役授受を反映する最も正確な方法です。</p><p><strong>相互配賦法の考え方（簡便法）</strong>：補助部門相互の用役授受を考慮して配賦する方法で、簡便法では、まず補助部門費を他の補助部門と製造部門の双方へ配賦し（第1次配賦）、次に他の補助部門から配賦された額を製造部門だけへ再配賦する（第2次配賦）2段階で計算します。連立方程式を解かずに相互関係を近似的に反映する工夫です。</p><p><strong>純粋の相互配賦法（連立方程式法）</strong>：補助部門相互の用役授受を連立方程式で解き、各補助部門の総原価（自部門費＋他補助部門からの配賦額）を求めてから製造部門へ配賦する方法です。最も正確ですが計算が煩雑で、補助部門数が多い場合には負担が大きくなります。総原価は自部門費より大きくなる点が検算の目安になります。</p><p><strong>相互配賦法（簡便法）の計算手順</strong>：第1次配賦では各補助部門費を、他の補助部門と製造部門へ用役消費割合で配賦します。第2次配賦では、各補助部門が他の補助部門から受けた配賦額を、製造部門だけを対象に再配賦します。最終的に補助部門費の全額が製造部門に集計され、配賦表の合計は製造間接費総額と一致します。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch6.html" data-recirc="next">日商簿記1級 第6セット 単語カード</a>の55・56・57番</p>
+  </section>
+  <section class="cluster-term" id="sec-58">
+    <h2>階梯式配賦法・階梯式配賦法における配賦順序の決定・補助部門費の配賦基準の選択例</h2>
+<p>階梯式配賦法は、順序付けによって相互関係を部分的に反映します。</p><p><strong>階梯式配賦法</strong>：補助部門に配賦の順序をつけ、先に配賦する部門の費用を後の補助部門と製造部門へ配賦し、後の部門からは先の部門へ配賦しない方法です。相互配賦法より簡便で、直接配賦法より用役授受を反映できる中間的な方法です。一度配賦を終えた部門には戻らないため、計算が一方向に進みます。</p><p><strong>階梯式配賦法における配賦順序の決定</strong>：一般に、他の補助部門へ提供する用役の割合が大きい部門、または補助部門費の金額が大きい部門から先に配賦します。順序の付け方で配賦結果が変わるため、基準を定めて継続的に適用することが重要です。先に配賦する部門ほど、他部門への影響を多く反映できます。</p><p><strong>補助部門費の配賦基準の選択例</strong>：動力部門は電力消費量、修繕部門は修繕時間・修繕回数、材料管理部門は材料消費額・出庫回数、工場管理部門は従業員数・床面積など、用役の消費を表す基準を選びます。因果関係・便益関係のある基準であることが原則です。基準の選択が配賦結果の納得感を左右します。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch6.html" data-recirc="next">日商簿記1級 第6セット 単語カード</a>の58・59・60番</p>
+  </section>
+  <section class="cluster-term" id="sec-61">
+    <h2>部門費配賦表の作成手順・補助部門費配賦後の製造部門費の製品への配賦・部門別計算と個別</h2>
+<p>配賦表の作成から製品への配賦までが一連の流れになります。</p><p><strong>部門費配賦表の作成手順</strong>：部門個別費と部門共通費を集計して各部門費を求め（第1次集計）、補助部門費を所定の方法で製造部門へ配賦し（第2次集計）、製造部門費の合計を求める表です。配賦基準の数値と配賦額を明示し、合計が製造間接費総額と一致することを確認します。合計一致の確認が配賦表の検算になります。</p><p><strong>補助部門費配賦後の製造部門費の製品への配賦</strong>：第2次集計で確定した製造部門費を、各製造部門の配賦基準（直接作業時間・機械運転時間など）により製品へ配賦します。予定配賦を用いる場合は部門別の予定配賦率を設定し、配賦差額を部門ごとに把握できます。部門ごとに作業内容が違うため、部門別配賦率が製品原価の正確さを高めます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch6.html" data-recirc="next">日商簿記1級 第6セット 単語カード</a>の61・62番</p>
+  </section>
+<!-- pug-adsense-slot-mid-trial -->
+<div class="pug-ad-slot" style="margin:32px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-mid-trial -->
+
+
+  <section class="cluster-term" id="sec-63">
+    <h2>部門別計算と個別・総合原価計算の接続・補助部門費の配賦方法の選択が製品原価に与える影響</h2>
+<p>部門別計算の接続と配賦方法の選択が、製品原価への影響を決めます。</p><p><strong>部門別計算と個別・総合原価計算の接続</strong>：部門別計算は費目別計算と製品別計算の中間に位置し、製造間接費を製造部門ごとに集計して製品へ配賦する橋渡しをします。個別原価計算では指図書へ、総合原価計算では工程・組などへ、部門費が配賦されていきます。費目別・部門別・製品別の三段階が原価計算の基本構造です。</p><p><strong>補助部門費の配賦方法の選択が製品原価に与える影響</strong>：直接配賦法・階梯式配賦法・相互配賦法のいずれを用いるかで、製造部門費の金額が変わり、製品原価にも影響します。補助部門間の用役授受が大きいほど、方法の選択による差は大きくなるため、実態に合った方法を選ぶ必要があります。方法の継続適用も比較可能性の観点から求められます。</p><p><strong>間違えやすい点</strong>：直接配賦法で補助部門分を含めた割合のまま配賦すること、階梯式配賦法で後の部門から先の部門へ配賦すること、相互配賦法の第2次配賦で補助部門へ再配賦することが代表的な誤りです。いずれも補助部門費の全額が製造部門に集まるかで検算できます。</p><p><strong>具体例</strong>：補助部門の動力部門費が60万円、修繕部門費が40万円で、直接配賦法により製造部門AとBへ配賦するとします。動力の消費割合がA60％・B40％、修繕の消費割合がA50％・B50％であれば、Aへの配賦額は60×0.6＋40×0.5＝56万円、Bへの配賦額は60×0.4＋40×0.5＝44万円です。合計56＋44＝100万円となり、補助部門費の総額60＋40＝100万円と一致します。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch6.html" data-recirc="next">日商簿記1級 第6セット 単語カード</a>の63・64番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/boki/words/1kyu-ch6.html" data-recirc="next">日商簿記1級 第6セット 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。集めたカードは<a href="/wordbook/">⭐︎自作単語帳</a>で、今日のミッションとあわせて毎日少しずつ復習できます（無料・登録不要）。</p>
+  <p>出典・準拠：日本商工会議所「商工会議所簿記検定試験出題区分表」（現行区分表＝2022年度適用版、2026年度試験まで適用）に準拠しています。2027年度（2027年4月1日以降）からは、紙媒体による手形・小切手の廃止と企業会計基準第34号「リースに関する会計基準」の適用にともなう新しい出題区分表が適用される予定です。本解説は現行区分表準拠のため、2027年度以降に受験する方は改定後の区分表との違いにご注意ください。 公式情報の確認先：<a href="https://www.kentei.ne.jp/" target="_blank" rel="noopener">日本商工会議所 検定試験（簿記）</a>。</p>
+  <div class="wb-return-bottom"><button type="button" class="wb-return-btn" data-wb-return>← 単語帳に戻る</button></div>
+</div>
+<section class="pv-batch3-tail" style="margin:24px auto;max-width:860px;padding:16px;background:#f4f8ff;color:#333;border:1px solid #c9d8ee;border-radius:12px"><h2 style="color:#333">次に読む</h2><ul style="line-height:1.9"><li><a data-recirc="next" href="/boki/boki-2kyu-hikiatekin-guzen-kaisetsu.html">日商簿記2級 引当金と偶発事象の解説</a></li><li><a data-recirc="related" href="/boki/boki-2kyu-honsha-kojo-kaisetsu.html">日商簿記2級 本社・工場会計の解説</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a data-recirc="related" href="/boki/boki-2kyu-honshiten-kaisetsu.html">日商簿記2級 本支店会計の解説</a></li></ul></section>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750" data-ad-format="autorelaxed"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="フッターメニュー">
+      <a href="/">トップ</a>
+      <a href="/boki/">日商簿記検定</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav></footer>
+<script>
+document.querySelectorAll('[data-wb-return]').forEach(function(b){b.addEventListener('click',function(){
+  try{window.close();}catch(e){}
+  setTimeout(function(){location.href='/wordbook/';},350);
+});});
+</script>
+<script src="/recirc.js" defer></script><!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>

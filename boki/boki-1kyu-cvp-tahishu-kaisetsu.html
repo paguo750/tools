@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#412a68">
+<title>日商簿記1級 多品種CVPと全部原価計算の損益分岐分析の解説｜セールス・ミックス・加重平均貢献利益率・在庫変動｜ぱぐおとお勉強</title>
+<meta name="description" content="多品種CVPは、セールス・ミックス一定の前提で加重平均貢献利益率を用いて損益分岐点を求めます。組合せ単位法、ミックス変化の影響、全部原価計算で在庫変動が損益分岐点をずらす理由までを整理します。">
+<link rel="canonical" href="https://tools.pug-o.jp/boki/boki-1kyu-cvp-tahishu-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="日商簿記1級 多品種CVPと全部原価計算の損益分岐分析の解説｜セールス・ミックス・加重平均貢献利益率・在庫変動｜ぱぐおとお勉強">
+<meta property="og:description" content="多品種CVPは、セールス・ミックス一定の前提で加重平均貢献利益率を用いて損益分岐点を求めます。組合せ単位法、ミックス変化の影響、全部原価計算で在庫変動が損益分岐点をずらす理由までを整理します。">
+<meta property="og:url" content="https://tools.pug-o.jp/boki/boki-1kyu-cvp-tahishu-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="ぱぐおとお勉強">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "日商簿記検定", "item": "https://tools.pug-o.jp/boki/"}, {"@type": "ListItem", "position": 3, "name": "日商簿記1級 多品種CVPと全部原価計算の損益分岐分析の解説｜セールス・ミックス・加重平均貢献利益率・在庫変動", "item": "https://tools.pug-o.jp/boki/boki-1kyu-cvp-tahishu-kaisetsu.html"}]}, {"@type": "Article", "headline": "日商簿記1級 多品種CVPと全部原価計算の損益分岐分析の解説｜セールス・ミックス・加重平均貢献利益率・在庫変動", "description": "多品種CVPは、セールス・ミックス一定の前提で加重平均貢献利益率を用いて損益分岐点を求めます。組合せ単位法、ミックス変化の影響、全部原価計算で在庫変動が損益分岐点をずらす理由までを整理します。", "mainEntityOfPage": "https://tools.pug-o.jp/boki/boki-1kyu-cvp-tahishu-kaisetsu.html", "image": "https://tools.pug-o.jp/images/icon-1024.png", "author": {"@type": "Organization", "name": "ぱぐおとお勉強", "url": "https://tools.pug-o.jp/"}, "publisher": {"@type": "Organization", "name": "ぱぐおとお勉強", "url": "https://tools.pug-o.jp/"}}]}</script>
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=20261213a">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+.wb-return-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#5b3a8e;color:#fff;border-radius:0 0 12px 12px;padding:10px 14px;margin:0 0 14px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.wb-return-btn{background:#fff;color:#5b3a8e;border:2px solid #fff;border-radius:999px;padding:10px 22px;font-size:1rem;font-weight:700;cursor:pointer}
+.wb-return-btn:active{background:#fdf6e3}
+.wb-return-bar span{font-size:.85rem;color:#fff}
+.wb-return-bottom{margin:28px 0 8px;text-align:center}
+.wb-return-bottom .wb-return-btn{background:#5b3a8e;color:#fff;border-color:#5b3a8e;padding:14px 34px;font-size:1.05rem}
+@media (prefers-color-scheme:dark){.wb-return-bar{background:#3d2766}.wb-return-btn{background:#f5eedd;color:#3d2766;border-color:#f5eedd}.wb-return-bottom .wb-return-btn{background:#5b3a8e;color:#fff;border-color:#8a6fc0}}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--exam">
+<div class="hb-bar"><a class="hb-brand" href="/"><img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">自作単語帳</span><span class="hb-p-short">単語帳</span></a><a href="/shikaku/"><span class="hb-p-full">資格一覧・解説</span><span class="hb-p-short">資格一覧</span></a><a href="/study/"><span class="hb-p-full">一問一答・単語カード</span><span class="hb-p-short">一問一答</span></a><a href="/game/"><span class="hb-p-full">合格への道</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/search.html">🔍 サイト内検索</a><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/shikaku/">資格一覧・解説</a><a href="/study/">一問一答・単語カード</a><a href="/game/">合格への道</a><a href="/column/">コラム</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+
+<main id="main">
+<div class="wrap">
+  <div class="wb-return-bar"><button type="button" class="wb-return-btn" data-wb-return>← 単語帳に戻る</button><span>別タブで開いた場合は、このタブを閉じて学習中のカードに戻ります</span></div>
+  <nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/boki/">日商簿記検定</a> ＞ <span aria-current="page">論点解説</span></nav>
+  <section class="hub-head">
+    <p class="hub-eyebrow">日商簿記1級｜第9セット CVP分析と原価予測・直接原価計算の高度論点 論点解説</p>
+    <h1>日商簿記1級 多品種CVPと全部原価計算の損益分岐分析の解説｜セールス・ミックス・加重平均貢献利益率・在庫変動</h1>
+    <p class="lead">製品ごとに貢献利益率が違う場合、売上高だけでは利益は決まらず、どの製品が売れたかという構成が効いてきます。多品種CVPは構成を固定して全体を一つの製品のように扱い、全部原価計算では在庫を通じた固定費の繰延べが加わります。</p>
+  </section>
+<aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは育成ゲーム「合格への道」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a> <a href="/boki/words/1kyu-ch9.html" data-recirc="next" style="display:inline-block;background:#fff;color:#5b3a8e;border:2px solid #5b3a8e;border-radius:999px;padding:8px 20px;font-weight:700;text-decoration:none">日商簿記1級 第9セット 単語カードで覚える</a></p></aside>
+
+  <h2>要点</h2>
+  <ul>
+    <li>多品種CVPの前提はセールス・ミックス一定で、加重平均貢献利益率が鍵になる</li>
+    <li>組合せ単位法は数量比率の組合せを1単位として損益分岐点を求める</li>
+    <li>全部原価計算の損益分岐点は在庫変動で直接原価計算とずれる</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#sec-17">多品種製品のCVP分析の前提・セールス・ミックス・加重平均貢献利益率</a></li>
+    <li><a href="#sec-20">多品種CVPの損益分岐点売上高の計算例・組合せ単位（パッケージ）法・セールス・ミックスの変化が損益分岐点に与える影響</a></li>
+    <li><a href="#sec-23">多品種CVPで目標利益を達成する売上高・製品別の損益分岐点を求める際の注意点・全部原価計算の損益分岐分析</a></li>
+    <li><a href="#sec-26">全部原価計算で在庫変動が損益分岐点に効く理由・全部原価計算の損益分岐点の計算例・直接原価計算と全部原価計算の損益分岐点の比較</a></li>
+    <li><a href="#sec-29">全部原価計算の損益分岐分析の計算手順・階段状固定費と損益分岐点</a></li>
+    <li><a href="#sec-31">準変動費をCVP分析で扱う方法・多品種CVPの損益分岐図表の読み方</a></li>
+  </ol>
+
+  <section class="cluster-term" id="sec-17">
+    <h2>多品種製品のCVP分析の前提・セールス・ミックス・加重平均貢献利益率</h2>
+<p>この節では多品種製品のCVP分析の前提・<a href="/boki/boki-1kyu-chokusetsu-hyojun-kakaku-kaisetsu.html#sec-52" target="_blank" rel="noopener"><a href="/boki/boki-2kyu-lease-kaisetsu.html#sec-73" target="_blank" rel="noopener">セール</a>ス</a>・ミックス・加重平均<a href="/boki/boki-2kyu-chokusetsu-genka-kaisetsu.html#sec-79" target="_blank" rel="noopener"><a href="/boki/boki-2kyu-chokusetsu-genka-kaisetsu.html#sec-64" target="_blank" rel="noopener">貢献利益</a>率</a>を取り上げ、定義だけでなく計算や判断へのつながりを確認します。</p><p><strong>多品種製品のCVP分析の前提</strong>：複数の製品を扱う場合、製品ごとの貢献利益率が異なるため、販売構成であるセールス・ミックスが一定であることを前提に、全体を一つの製品のように扱います。ミックスが変われば加重平均貢献利益率が変わり、<a href="/boki/boki-2kyu-chokusetsu-genka-kaisetsu.html#sec-76" target="_blank" rel="noopener">損益分岐点</a>も変わります。単一製品のCVP分析を多品種に拡張する際の要となる前提です。</p><p><strong>セールス・ミックス</strong>：売上高全体に占める各製品の販売構成割合のことです。多品種CVPでは売上高比率または販売数量比率でミックスを表し、その構成が維持されるものとして損益分岐点を計算します。売上高比率で表す場合は加重平均貢献利益率、数量比率で表す場合は組合せ単位法につながります。</p><p><strong>加重平均貢献利益率</strong>：各製品の貢献利益率を売上高構成比で加重平均した、企業全体の貢献利益率です。多品種の損益分岐点売上高は<a href="/boki/boki-2kyu-chokusetsu-genka-kaisetsu.html#sec-61" target="_blank" rel="noopener">固定費</a>÷加重平均貢献利益率で求めます。単一製品の貢献利益率を、ミックスを反映した平均値に置き換えたものと理解できます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>の17・18・19番</p>
+  </section>
+  <section class="cluster-term" id="sec-20">
+    <h2>多品種CVPの損益分岐点売上高の計算例・組合せ単位（パッケージ）法・セールス・ミックスの変化が損益分岐点に与える影響</h2>
+<p>多品種CVPの<a href="/boki/boki-2kyu-chokusetsu-genka-kaisetsu.html#sec-76" target="_blank" rel="noopener">損益分岐点売上高の計算</a>例・組合せ単位（パッケージ）法・セールス・ミックスの変化が損益分岐点に与える影響は互いに関係し合う論点であり、前提と結論の結びつきを意識して読み進めます。</p><p><strong>多品種CVPの損益分岐点売上高の計算例</strong>：製品Aは売上構成比60％・貢献利益率40％、製品Bは構成比40％・貢献利益率25％なら、加重平均貢献利益率は0.6×40％＋0.4×25％＝34％です。固定費340,000円なら損益分岐点売上高は340,000÷0.34＝1,000,000円になります。内訳はA600,000円・B400,000円で、貢献利益の合計340,000円が固定費と一致します。</p><p><strong>組合せ単位（パッケージ）法</strong>：販売数量の比率が一定の場合に、その比率の組合せを1単位のパッケージとみなして損益分岐点を求める方法です。A2個・B1個の組合せで単位貢献利益がA300円・B200円なら1組合せの貢献利益は800円となり、固定費400,000円では500組合せ、すなわちA1,000個・B500個が損益分岐点です。数量比率が決まっている場合に製品別の数量まで直接求められます。</p><p><strong>セールス・ミックスの変化が損益分岐点に与える影響</strong>：貢献利益率の高い製品の構成比が上がると加重平均貢献利益率が高まり、損益分岐点売上高は下がります。逆に低採算製品の比率が上がると、売上高が同じでも利益は減り、損益分岐点は上昇します。売上高の増減だけでなく構成の変化が利益を左右するため、ミックスの管理が利益計画の重要な要素になります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>の20・21・22番</p>
+  </section>
+  <section class="cluster-term" id="sec-23">
+    <h2>多品種CVPで目標利益を達成する売上高・製品別の損益分岐点を求める際の注意点・全部原価計算の損益分岐分析</h2>
+<p>ここでは多品種CVPで目標利益を達成する売上高・製品別の損益分岐点を求める際の注意点・<a href="/boki/boki-2kyu-chokusetsu-genka-kaisetsu.html#sec-64" target="_blank" rel="noopener">全部<a href="/boki/boki-2kyu-genka-kiso-kaisetsu.html#sec-1" target="_blank" rel="noopener">原価計算</a></a>の損益分岐分析を扱い、数値<a href="/boki/boki-1kyu-lease-kashite-kaisetsu.html#sec-19" target="_blank" rel="noopener">の意味</a>と使いどころをあわせて整理します。</p><p><strong>多品種CVPで目標利益を達成する売上高</strong>：（固定費＋目標営業利益）÷加重平均貢献利益率で求めます。固定費340,000円、目標営業利益170,000円、加重平均貢献利益率34％なら必要売上高は510,000÷0.34＝1,500,000円です。ミックス一定が前提であり、構成が変われば必要売上高も変わります。</p><p><strong>製品別の損益分岐点を求める際の注意点</strong>：共通固定費を製品別に配賦して個別の損益分岐点を求めると、配賦基準の選び方で結果が変わる恣意性が入ります。企業全体の損益分岐点はミックス前提で求め、製品別の判断は貢献利益や回避可能固定費で見るのが原則です。配賦後の赤字だけを理由に製品を廃止すると、全体の利益がかえって減ることがあります。</p><p><strong>全部原価計算の損益分岐分析</strong>：固定製造原価を製品原価に含める全部原価計算のもとで、利益がゼロになる販売量を求める分析です。在庫の増減によって固定製造原価の費用化の時期が変わるため、直接原価計算の損益分岐点とは一般に一致しません。生産量の仮定が単位原価を決める点が、直接原価計算との大きな違いです。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>の23・24・25番</p>
+  </section>
+  <section class="cluster-term" id="sec-26">
+    <h2>全部原価計算で在庫変動が損益分岐点に効く理由・全部原価計算の損益分岐点の計算例・直接原価計算と全部原価計算の損益分岐点の比較</h2>
+<p>全部原価計算で在庫変動が損益分岐点に効く理由・全部原価計算の損益分岐点の計算例・直接原価計算と全部原価計算の損益分岐点の比較については、公式の形だけでなく、なぜその計算になるのかを押さえることが重要です。</p><p><strong>全部原価計算で在庫変動が損益分岐点に効く理由</strong>：生産量が販売量を上回ると、固定製造原価の一部が期末在庫に繰り延べられ、その期の費用が減るため、少ない販売量でも利益がゼロになりえます。逆に在庫を取り崩す期は、過去に繰り延べられた固定費が売上原価に加わり、損益分岐点が上がります。在庫を積み増すだけで見かけの利益が増える現象の裏側にある仕組みです。</p><p><strong>全部原価計算の損益分岐点の計算例</strong>：価格1,000円、単位変動製造原価600円、固定製造原価300,000円、生産量1,500個、固定販売費・一般管理費100,000円とします。単位全部原価は600＋300,000÷1,500＝800円で、利益は（1,000－800）×販売量－100,000となり、損益分岐点販売量は500個です。このとき在庫は1,000個増えており、固定製造原価の多くが在庫に繰り延べられています。</p><p><strong>直接原価計算と全部原価計算の損益分岐点の比較</strong>：前記の条件では、直接原価計算の単位貢献利益は400円、固定費総額は400,000円で損益分岐点は1,000個となり、全部原価計算の500個と異なります。生産量と販売量が等しく在庫が増減しない場合に限り、両者の損益分岐点は一致します。どちらの損益分岐点かを確認せずに数値を比べるのは危険です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>の26・27・28番</p>
+  </section>
+  <section class="cluster-term" id="sec-29">
+    <h2>全部原価計算の損益分岐分析の計算手順・階段状固定費と損益分岐点</h2>
+<p>この節では全部原価計算の損益分岐分析の計算手順・階段状固定費と損益分岐点を取り上げ、定義だけでなく計算や判断へのつながりを確認します。</p><p><strong>全部原価計算の損益分岐分析の計算手順</strong>：生産量を所与として単位固定製造原価を求め、単位全部原価を算定します。次に（価格－単位全部原価）×販売量＝固定販売費・一般管理費となる販売量を解きます。生産量の仮定が変われば単位原価も損益分岐点も変わるため、問題文で与えられた生産量を正確に使うことが前提になります。</p><p><strong>階段状固定費と損益分岐点</strong>：操業度がある水準を超えると設備や人員の追加で固定費が階段状に跳ね上がる場合、利益線は不連続になり、損益分岐点が複数存在しえます。黒字の範囲に入った後に固定費の跳ね上がりで再び赤字に戻ることもあります。関連範囲ごとに固定費を置き直して分析する必要があります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>の29・30番</p>
+  </section>
+<!-- pug-adsense-slot-mid-trial -->
+<div class="pug-ad-slot" style="margin:32px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-mid-trial -->
+
+
+  <section class="cluster-term" id="sec-31">
+    <h2>準変動費をCVP分析で扱う方法・多品種CVPの損益分岐図表の読み方</h2>
+<p>準変動費をCVP分析で扱う方法・多品種CVPの損益分岐図表の読み方は互いに関係し合う論点であり、前提と結論の結びつきを意識して読み進めます。</p><p><strong>準変動費をCVP分析で扱う方法</strong>：電気料金の基本料金と従量料金のように固定部分と変動部分が混在する準変動費は、原価予測の方法で固定費部分と変動費率に分解してからCVP分析に組み込みます。分解せずに全額を固定費や変動費として扱うと損益分岐点がずれます。分解の精度が損益分岐点の精度を左右するため、原価予測の論点と直結します。</p><p><strong>多品種CVPの損益分岐図表の読み方</strong>：セールス・ミックスを一定とすれば、売上高と総原価の関係は1本の直線で表せ、交点が損益分岐点売上高になります。ただしミックスが変わると総原価線の傾き自体が変わるため、図表は前提としたミックスのもとでのみ有効です。図表を読む際は、前提のミックスが現実と合っているかを確認します。</p><p><strong>間違えやすい点</strong>：共通固定費を製品別に配賦して個別の損益分岐点を作ると、配賦基準次第で結論が変わります。また、全部原価計算の損益分岐点は生産量の仮定に依存するため、直接原価計算の値とそのまま比べることはできません。ミックスが変われば加重平均貢献利益率自体が変わる点も見落としやすいところです。</p><p><strong>具体例</strong>：製品Aは売上構成比60％・貢献利益率40％、製品Bは構成比40％・貢献利益率25％とします。加重平均貢献利益率は0.6×40％＋0.4×25％＝34％です。固定費が340,000円なら損益分岐点売上高は340,000÷0.34＝1,000,000円となり、内訳はA600,000円・B400,000円、貢献利益は240,000円＋100,000円＝340,000円で固定費と一致し、営業利益は0円になります。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>の31・32番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。集めたカードは<a href="/wordbook/">⭐︎自作単語帳</a>で、今日のミッションとあわせて毎日少しずつ復習できます（無料・登録不要）。</p>
+  <p>出典・準拠：日本商工会議所「商工会議所簿記検定試験出題区分表」（現行区分表＝2022年度適用版、2026年度試験まで適用）に準拠しています。2027年度（2027年4月1日以降）からは、紙媒体による手形・小切手の廃止と企業会計基準第34号「リースに関する会計基準」の適用にともなう新しい出題区分表が適用される予定です。本解説は現行区分表準拠のため、2027年度以降に受験する方は改定後の区分表との違いにご注意ください。 公式情報の確認先：<a href="https://www.kentei.ne.jp/" target="_blank" rel="noopener">日本商工会議所 検定試験（簿記）</a>。</p>
+  <div class="wb-return-bottom"><button type="button" class="wb-return-btn" data-wb-return>← 単語帳に戻る</button></div>
+</div>
+<section class="pv-batch3-tail" style="margin:24px auto;max-width:860px;padding:16px;background:#f4f8ff;color:#333;border:1px solid #c9d8ee;border-radius:12px"><h2 style="color:#333">次に読む</h2><ul style="line-height:1.9"><li><a data-recirc="next" href="/boki/boki-1kyu-saiken-hikiatekin-kodo-kaisetsu.html">日商簿記1級 債権・引当金の高度論点の解説</a></li><li><a data-recirc="related" href="/boki/boki-1kyu-seihin-uke-harai-kaisetsu.html">日商簿記1級 製品の受払いと期末製品評価の解説</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a data-recirc="related" href="/boki/boki-1kyu-seika-renketsu-kaisetsu.html">日商簿記1級 成果連結・持分法・連結税効果の解説</a></li></ul></section>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750" data-ad-format="autorelaxed"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="フッターメニュー">
+      <a href="/">トップ</a>
+      <a href="/boki/">日商簿記検定</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav></footer>
+<script>
+document.querySelectorAll('[data-wb-return]').forEach(function(b){b.addEventListener('click',function(){
+  try{window.close();}catch(e){}
+  setTimeout(function(){location.href='/wordbook/';},350);
+});});
+</script>
+<script src="/recirc.js" defer></script><!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>

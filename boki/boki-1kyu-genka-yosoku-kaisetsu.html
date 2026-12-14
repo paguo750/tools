@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#412a68">
+<title>日商簿記1級 原価予測の解説｜費目別精査法・高低点法・回帰分析法｜ぱぐおとお勉強</title>
+<meta name="description" content="原価予測は、操業度に対して原価がどう変化するかを推定し、固定費と変動費に分ける固変分解が基礎になります。費目別精査法、高低点法、スキャッター・チャート法、回帰分析法の手順と長所・短所を比べます。">
+<link rel="canonical" href="https://tools.pug-o.jp/boki/boki-1kyu-genka-yosoku-kaisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおとお勉強">
+<meta property="og:title" content="日商簿記1級 原価予測の解説｜費目別精査法・高低点法・回帰分析法｜ぱぐおとお勉強">
+<meta property="og:description" content="原価予測は、操業度に対して原価がどう変化するかを推定し、固定費と変動費に分ける固変分解が基礎になります。費目別精査法、高低点法、スキャッター・チャート法、回帰分析法の手順と長所・短所を比べます。">
+<meta property="og:url" content="https://tools.pug-o.jp/boki/boki-1kyu-genka-yosoku-kaisetsu.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="ぱぐおとお勉強">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "日商簿記検定", "item": "https://tools.pug-o.jp/boki/"}, {"@type": "ListItem", "position": 3, "name": "日商簿記1級 原価予測の解説｜費目別精査法・高低点法・回帰分析法", "item": "https://tools.pug-o.jp/boki/boki-1kyu-genka-yosoku-kaisetsu.html"}]}, {"@type": "Article", "headline": "日商簿記1級 原価予測の解説｜費目別精査法・高低点法・回帰分析法", "description": "原価予測は、操業度に対して原価がどう変化するかを推定し、固定費と変動費に分ける固変分解が基礎になります。費目別精査法、高低点法、スキャッター・チャート法、回帰分析法の手順と長所・短所を比べます。", "mainEntityOfPage": "https://tools.pug-o.jp/boki/boki-1kyu-genka-yosoku-kaisetsu.html", "image": "https://tools.pug-o.jp/images/icon-1024.png", "author": {"@type": "Organization", "name": "ぱぐおとお勉強", "url": "https://tools.pug-o.jp/"}, "publisher": {"@type": "Organization", "name": "ぱぐおとお勉強", "url": "https://tools.pug-o.jp/"}}]}</script>
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=20261213a">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.cluster-term{scroll-margin-top:90px;border-top:1px solid var(--line,#ddd);padding:8px 0 4px}
+.cluster-term:target{background:#fdf6e3;color:#26231f;border-left:5px solid #d9a441;border-radius:8px;padding:8px 14px 4px}
+.cluster-back{font-size:.9rem;color:var(--muted,#5a6570)}
+table.word-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.word-table th,table.word-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8;color:#26231f;background:#fff}
+table.word-table th{background:#f4f6f8}
+table.word-table .tq{font-weight:700}
+.wb-return-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#5b3a8e;color:#fff;border-radius:0 0 12px 12px;padding:10px 14px;margin:0 0 14px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.wb-return-btn{background:#fff;color:#5b3a8e;border:2px solid #fff;border-radius:999px;padding:10px 22px;font-size:1rem;font-weight:700;cursor:pointer}
+.wb-return-btn:active{background:#fdf6e3}
+.wb-return-bar span{font-size:.85rem;color:#fff}
+.wb-return-bottom{margin:28px 0 8px;text-align:center}
+.wb-return-bottom .wb-return-btn{background:#5b3a8e;color:#fff;border-color:#5b3a8e;padding:14px 34px;font-size:1.05rem}
+@media (prefers-color-scheme:dark){.wb-return-bar{background:#3d2766}.wb-return-btn{background:#f5eedd;color:#3d2766;border-color:#f5eedd}.wb-return-bottom .wb-return-btn{background:#5b3a8e;color:#fff;border-color:#8a6fc0}}
+@media (prefers-color-scheme:dark){.cluster-term{color:#f0ebe2}.cluster-term:target{background:#3a3220;color:#f5eedd;border-left-color:#d9a441}.cluster-back{color:#c9bde0}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--exam">
+<div class="hb-bar"><a class="hb-brand" href="/"><img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
+      <span class="brand-text">ぱぐおとお勉強<small>tools.pug-o.jp</small></span></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">自作単語帳</span><span class="hb-p-short">単語帳</span></a><a href="/shikaku/"><span class="hb-p-full">資格一覧・解説</span><span class="hb-p-short">資格一覧</span></a><a href="/study/"><span class="hb-p-full">一問一答・単語カード</span><span class="hb-p-short">一問一答</span></a><a href="/game/"><span class="hb-p-full">合格への道</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/search.html">🔍 サイト内検索</a><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/shikaku/">資格一覧・解説</a><a href="/study/">一問一答・単語カード</a><a href="/game/">合格への道</a><a href="/column/">コラム</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+
+<main id="main">
+<div class="wrap">
+  <div class="wb-return-bar"><button type="button" class="wb-return-btn" data-wb-return>← 単語帳に戻る</button><span>別タブで開いた場合は、このタブを閉じて学習中のカードに戻ります</span></div>
+  <nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/boki/">日商簿記検定</a> ＞ <span aria-current="page">論点解説</span></nav>
+  <section class="hub-head">
+    <p class="hub-eyebrow">日商簿記1級｜第9セット CVP分析と原価予測・直接原価計算の高度論点 論点解説</p>
+    <h1>日商簿記1級 原価予測の解説｜費目別精査法・高低点法・回帰分析法</h1>
+    <p class="lead">CVP分析も予算編成も、原価を固定費と変動費に分けた原価式がなければ始まりません。原価予測の各手法は、費目の性質から判断するか、過去の実績から統計的に推定するかという発想の違いで整理できます。</p>
+  </section>
+<aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは育成ゲーム「合格への道」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a> <a href="/boki/words/1kyu-ch9.html" data-recirc="next" style="display:inline-block;background:#fff;color:#5b3a8e;border:2px solid #5b3a8e;border-radius:999px;padding:8px 20px;font-weight:700;text-decoration:none">日商簿記1級 第9セット 単語カードで覚える</a></p></aside>
+
+  <h2>要点</h2>
+  <ul>
+    <li>原価予測の基礎は固変分解で、原価式は固定費＋変動費率×操業度</li>
+    <li>費目別精査法は将来条件を織り込めるが主観が入りやすい</li>
+    <li>高低点法は簡便だが2点に依存し、回帰分析法は全データを使う</li>
+  </ul>
+
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#sec-33">原価予測と固変分解の関係・費目別精査法・費目別精査法の手順</a></li>
+    <li><a href="#sec-36">費目別精査法の長所と短所・高低点法・高低点法の計算例</a></li>
+    <li><a href="#sec-39">高低点法の注意点（異常値の扱い）・スキャッター・チャート法・スキャッター・チャート法の手順と特徴</a></li>
+    <li><a href="#sec-42">回帰分析法（原価予測）・回帰式の係数の求め方・回帰分析法の計算例</a></li>
+    <li><a href="#sec-45">決定係数と相関係数の意味（回帰分析）・回帰分析の前提と外挿の危険</a></li>
+    <li><a href="#sec-47">混合費（準変動費）の固変分解・原価予測の方法の選択基準</a></li>
+  </ol>
+
+  <section class="cluster-term" id="sec-33">
+    <h2>原価予測と固変分解の関係・費目別精査法・費目別精査法の手順</h2>
+<p>この節では原価予測と固変分解の関係・費目別精査法・費目別精査法の手順を取り上げ、定義だけでなく計算や判断へのつながりを確認します。</p><p><strong>原価予測と固変分解の関係</strong>：原価予測は、将来の操業度に対して原価がどう変化するかを推定することであり、その基礎が原価を<a href="/boki/boki-2kyu-chokusetsu-genka-kaisetsu.html#sec-61" target="_blank" rel="noopener">固定費</a>と<a href="/boki/boki-2kyu-chokusetsu-genka-kaisetsu.html#sec-61" target="_blank" rel="noopener">変動費</a>に分解する固変分解です。分解結果は原価式として表され、CVP分析や予算編成、価格決定の前提データになります。固変分解の誤りは、その後のすべての計算に波及します。</p><p><strong>費目別精査法</strong>：<a href="/boki/boki-3kyu-kanjo-kaisetsu.html#sec-25" target="_blank" rel="noopener">勘定科目</a>である費目ごとに過去の実績や契約条件、技術的な検討を精査して、固定費か変動費かを判定し、将来の原価を予測する方法です。統計的手法ではなく、費目の性質そのものから判断する点が特徴です。契約で金額が決まっている費目や、制度で決まる費目に強みを発揮します。</p><p><strong>費目別精査法の手順</strong>：費目ごとに、操業度との関係、契約や制度による拘束、将来の価格・賃率の改定予定などを調べ、固定部分と変動部分に分けます。準変動費は契約条件などから固定部分を特定し、残りを変動費率として推定します。過去の実績をそのまま使うのではなく、将来の条件変化を織り込む手順が含まれます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>の33・34・35番</p>
+  </section>
+  <section class="cluster-term" id="sec-36">
+    <h2>費目別精査法の長所と短所・高低点法・高低点法の計算例</h2>
+<p>費目別精査法の長所と短所・高低点法・高低点法の計算例は互いに関係し合う論点であり、前提と結論の結びつきを意識して読み進めます。</p><p><strong>費目別精査法の長所と短所</strong>：長所は、過去データが少なくても適用でき、将来の制度変更や価格改定を織り込めることです。短所は、判定に主観が入りやすく、費目数が多いと手間がかかることです。統計的手法と組み合わせて検証するのが望ましく、特に金額の大きい費目は複数手法で裏づけを取ります。</p><p><strong>高低点法</strong>：過去の実績のうち操業度が最高の点と最低の点の2点だけを使い、その原価の差を操業度の差で割って変動費率を求め、固定費を逆算する固変分解の方法です。計算が簡便で、データが少なくても適用できます。選ぶのは原価の最高・最低ではなく操業度の最高・最低である点に注意します。</p><p><strong>高低点法の計算例</strong>：最高操業度1,000時間で原価500,000円、最低操業度600時間で原価380,000円なら、変動費率は（500,000－380,000）÷（1,000－600）＝300円／時間です。固定費は500,000－300×1,000＝200,000円となり、原価式は200,000＋300×操業度になります。最低点でも200,000＋180,000＝380,000円と一致することを確認できます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>の36・37・38番</p>
+  </section>
+  <section class="cluster-term" id="sec-39">
+    <h2>高低点法の注意点（異常値の扱い）・スキャッター・チャート法・スキャッター・チャート法の手順と特徴</h2>
+<p>ここでは高低点法の注意点（異常値の扱い）・スキャッター・チャート法・スキャッター・チャート法の手順と特徴を扱い、数値<a href="/boki/boki-1kyu-lease-kashite-kaisetsu.html#sec-19" target="_blank" rel="noopener">の意味</a>と使いどころをあわせて整理します。</p><p><strong>高低点法の注意点（異常値の扱い）</strong>：最高点・最低点が故障や臨時休業、価格急変といった異常な状況を含むと、変動費率が大きく歪みます。その場合は異常点を除き、正常な範囲の最高・最低の点を用います。2点だけに依存する点が高低点法の弱みであり、異常値の確認が不可欠です。</p><p><strong>スキャッター・チャート法</strong>：操業度を横軸、原価を縦軸として過去の実績点を散布図に描き、点の分布に最もよく合う直線を目分量で引いて、切片を固定費、傾きを変動費率とする方法です。データの全体像を目で捉えられるため、他の手法の前段階の確認にも使われます。直線の引き方に主観が入る点が特徴です。</p><p><strong>スキャッター・チャート法の手順と特徴</strong>：実績点をプロットし、異常点を目で確認して除いたうえで回帰線を引く手順を取ります。データ全体の傾向と異常値を視覚的に把握できる長所がありますが、直線の引き方に主観が入り、結果が再現しにくい短所があります。回帰分析法と併用すると、異常値の扱いの妥当性を確かめられます。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>の39・40・41番</p>
+  </section>
+  <section class="cluster-term" id="sec-42">
+    <h2>回帰分析法（原価予測）・回帰式の係数の求め方・回帰分析法の計算例</h2>
+<p>回帰分析法（原価予測）・回帰式の係数の求め方・回帰分析法の計算例については、公式の形だけでなく、なぜその計算になるのかを押さえることが重要です。</p><p><strong>回帰分析法（原価予測）</strong>：過去の操業度と原価のデータに最小二乗法を適用し、原価＝固定費＋変動費率×操業度の回帰式を統計的に推定する方法です。全データを使うため、高低点法やスキャッター・チャート法より客観性が高くなります。ただし異常値や原価構造の変化があると、式そのものが現実からずれます。</p><p><strong>回帰式の係数の求め方</strong>：変動費率bは操業度と原価の共分散を操業度の分散で割って求め、固定費aは原価の平均－b×操業度の平均で求めます。最小二乗法は、各実績点と回帰線との差である残差の二乗和を最小にする直線を選びます。回帰線は必ず操業度と原価の平均の点を通ります。</p><p><strong>回帰分析法の計算例</strong>：操業度10・20・30時間に対して原価が250・350・450円のとき、平均は操業度20時間、原価350円です。変動費率は10円／時間、固定費は350－10×20＝150円となり、原価式は150＋10×操業度になります。操業度25時間なら予測原価は150＋250＝400円です。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>の42・43・44番</p>
+  </section>
+  <section class="cluster-term" id="sec-45">
+    <h2>決定係数と相関係数の意味（回帰分析）・回帰分析の前提と外挿の危険</h2>
+<p>この節では決定係数と相関係数の意味（回帰分析）・回帰分析の前提と外挿の危険を取り上げ、定義だけでなく計算や判断へのつながりを確認します。</p><p><strong>決定係数と相関係数の意味（回帰分析）</strong>：相関係数は操業度と原価の直線的関係の強さを示し、決定係数は相関係数の二乗で、原価の変動のうち操業度で説明できる割合を示します。決定係数が低い場合、その操業度指標は原価の説明変数として不十分です。別の操業度指標を選ぶか、費目別精査法で性質から見直す必要があります。</p><p><strong>回帰分析の前提と外挿の危険</strong>：回帰式は観測した操業度の範囲である関連範囲内でのみ有効です。範囲外への外挿は、固定費の階段的増加や変動費率の変化を無視することになり危険です。価格水準の変化など原価構造自体の変化も式には反映されないため、古いデータの使い回しにも注意します。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>の45・46番</p>
+  </section>
+<!-- pug-adsense-slot-mid-trial -->
+<div class="pug-ad-slot" style="margin:32px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-mid-trial -->
+
+
+  <section class="cluster-term" id="sec-47">
+    <h2>混合費（準変動費）の固変分解・原価予測の方法の選択基準</h2>
+<p>混合費（準変動費）の固変分解・原価予測の方法の選択基準は互いに関係し合う論点であり、前提と結論の結びつきを意識して読み進めます。</p><p><strong>混合費（準変動費）の固変分解</strong>：固定部分と変動部分が混在する混合費は、そのままではCVP分析に使えないため、費目別精査法で契約上の固定部分を特定するか、高低点法・回帰分析法で統計的に分解します。分解後は固定費と変動費率として扱います。電気料金や通信費のように基本料金と従量料金が混ざる費目が典型です。</p><p><strong>原価予測の方法の選択基準</strong>：データ量、必要な精度、予測にかけられる手間、将来の制度変更の有無で選びます。費目別精査法は将来条件を織り込めるが高コスト、高低点法は簡便だが不安定、回帰分析法は客観的だが十分なデータと原価構造の安定が前提になります。実務では複数手法を組み合わせ、結果の乖離が大きい費目を精査します。</p><p><strong>間違えやすい点</strong>：高低点法で選ぶのは原価の最高・最低ではなく操業度の最高・最低の点です。回帰式も観測範囲の外へそのまま延ばす外挿は危険で、関連範囲を超えると固定費の階段的増加や変動費率の変化が起こりえます。決定係数が低い場合は、選んだ操業度指標自体を疑う必要があります。</p><p><strong>具体例</strong>：最高操業度1,000時間で原価500,000円、最低操業度600時間で原価380,000円とします。高低点法の変動費率は（500,000－380,000）÷（1,000－600）＝300円／時間、固定費は500,000－300×1,000＝200,000円で、原価式は200,000＋300×操業度です。操業度800時間なら予測原価は200,000＋240,000＝440,000円となり、最低点でも200,000＋180,000＝380,000円と実績に一致します。</p>
+    <p class="cluster-back">対応する単語カード：<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>の47・48番</p>
+  </section>
+
+  <h2>次にやること</h2>
+  <p>解説を読んだら、<a href="/boki/words/1kyu-ch9.html" data-recirc="next">日商簿記1級 第9セット 単語カード</a>で用語を反復してください。単語カードの「解説はこちら」から、このページの該当する見出しへ直接戻ってこられます。隙間時間に1枚から進められます。集めたカードは<a href="/wordbook/">⭐︎自作単語帳</a>で、今日のミッションとあわせて毎日少しずつ復習できます（無料・登録不要）。</p>
+  <p>出典・準拠：日本商工会議所「商工会議所簿記検定試験出題区分表」（現行区分表＝2022年度適用版、2026年度試験まで適用）に準拠しています。2027年度（2027年4月1日以降）からは、紙媒体による手形・小切手の廃止と企業会計基準第34号「リースに関する会計基準」の適用にともなう新しい出題区分表が適用される予定です。本解説は現行区分表準拠のため、2027年度以降に受験する方は改定後の区分表との違いにご注意ください。 公式情報の確認先：<a href="https://www.kentei.ne.jp/" target="_blank" rel="noopener">日本商工会議所 検定試験（簿記）</a>。</p>
+  <div class="wb-return-bottom"><button type="button" class="wb-return-btn" data-wb-return>← 単語帳に戻る</button></div>
+</div>
+<section class="pv-batch3-tail" style="margin:24px auto;max-width:860px;padding:16px;background:#f4f8ff;color:#333;border:1px solid #c9d8ee;border-radius:12px"><h2 style="color:#333">次に読む</h2><ul style="line-height:1.9"><li><a data-recirc="next" href="/boki/boki-1kyu-sogo-seijo-shison-kaisetsu.html">日商簿記1級 正常仕損・正常減損の解説</a></li><li><a data-recirc="related" href="/boki/boki-1kyu-sogo-shikakari-kodo-kaisetsu.html">日商簿記1級 期末仕掛品評価の高度論点の解説</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a data-recirc="related" href="/boki/boki-1kyu-sogo-tokyu-kumibetsu-kaisetsu.html">日商簿記1級 等級別・組別総合原価計算の解説</a></li></ul></section>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750" data-ad-format="autorelaxed"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="フッターメニュー">
+      <a href="/">トップ</a>
+      <a href="/boki/">日商簿記検定</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav></footer>
+<script>
+document.querySelectorAll('[data-wb-return]').forEach(function(b){b.addEventListener('click',function(){
+  try{window.close();}catch(e){}
+  setTimeout(function(){location.href='/wordbook/';},350);
+});});
+</script>
+<script src="/recirc.js" defer></script><!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
