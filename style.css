@@ -666,3 +666,97 @@ a{color:#c4aef0}
 .affiliate-box p{color:#444}
 .affiliate-box a{color:#412a68;font-weight:700}
 .pr-badge{display:inline-block;background:#8a6a3b;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px}
+
+/* exam-top3 20261219: 受験トップv6形式・資格紫 */
+.top3-hero{padding:34px 0 4px}
+.top3-eyebrow{font-size:11px;font-weight:900;letter-spacing:.28em;color:#5b3a8e;text-transform:uppercase;margin:0 0 14px}
+.top3-hero h1{margin:0;font-size:clamp(36px,9vw,60px);line-height:1.18;letter-spacing:.01em;font-weight:900;color:#2a1f3d}
+.top3-hero h1 .hl{color:#5b3a8e}
+.top3-lead{margin:18px 0 0;font-size:15.5px;color:#6b5a8a;max-width:34em;line-height:1.75}
+.top3-stage{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:16px 0 0}
+.top3-stage .whisper{margin:0;font-size:12.5px;font-weight:800;color:#412a68;line-height:1.6}
+.top3-stage img{display:block;width:96px;height:auto;flex:none}
+.top3-cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+.top3-btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 26px;font-weight:900;font-size:16px;border:2px solid #412a68;text-decoration:none}
+.top3-btn.main{background:#412a68;color:#ffffff;box-shadow:0 10px 22px rgba(65,42,104,.28)}
+.top3-meta{margin:14px 0 0;font-size:12px;color:#6b5a8a;letter-spacing:.06em}
+.top3-sec{padding:52px 0 0}
+.top3-sec-head{display:flex;align-items:baseline;gap:16px;border-top:2px solid #2a1f3d;padding-top:20px;margin-bottom:24px}
+.top3-sec-no{font-size:13px;font-weight:900;letter-spacing:.2em;color:#5b3a8e}
+.top3-sec-head h2{margin:0;font-size:clamp(25px,6vw,36px);line-height:1.25;font-weight:900;color:#2a1f3d;border-bottom:none;padding-bottom:0}
+.top3-sec-head .en{margin-left:auto;font-size:11px;font-weight:900;letter-spacing:.24em;color:#6b5a8a;text-transform:uppercase;text-align:right}
+.top3-sec-lead{margin:-10px 0 24px;color:#6b5a8a;max-width:38em}
+.top3-pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.top3-pillar{display:flex;flex-direction:column;background:#ffffff;color:#2a1f3d;border:1px solid #ddd2ee;border-radius:24px;padding:24px 22px 20px;min-height:210px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.top3-pillar:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(65,42,104,.14)}
+.top3-pillar .no{font-size:12px;font-weight:900;letter-spacing:.18em;color:#5b3a8e}
+.top3-pillar .role{margin-top:4px;font-size:11px;font-weight:800;color:#6b5a8a;letter-spacing:.1em}
+.top3-pillar h3{margin:14px 0 8px;font-size:24px;line-height:1.3;font-weight:900;color:#2a1f3d}
+.top3-pillar p{margin:0;font-size:13.5px;color:#6b5a8a;line-height:1.7}
+.top3-pillar .go{margin-top:auto;padding-top:18px;font-weight:900;color:#412a68;font-size:14px}
+.top3-pillar.main{background:#412a68;border-color:#412a68;color:#ffffff}
+.top3-pillar.main .no{color:#d9c8f5}
+.top3-pillar.main .role{color:#e4dcf5}
+.top3-pillar.main h3{color:#ffffff}
+.top3-pillar.main p{color:#efe9fb}
+.top3-pillar.main .go{color:#ffffff}
+.top3-pillar.warm{background:#fff8e8;color:#3d3423;border-color:#eadfc2}
+.top3-pillar.warm .no{color:#a5761a}
+.top3-pillar.warm .role,.top3-pillar.warm p{color:#7a6a45}
+.top3-pillar.warm h3{color:#3d3423}
+.top3-pillar.warm .go{color:#8a6414}
+.top3-subnav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.top3-subnav a{background:#ffffff;border:1px solid #ddd2ee;border-radius:18px;padding:16px 14px;font-weight:900;font-size:14px;color:#412a68;text-align:center;text-decoration:none}
+.top3-subnav small{display:block;margin-top:3px;font-size:11px;font-weight:700;color:#6b5a8a}
+.top2-fold{border:1px solid #d8cde9;border-radius:14px;padding:12px 16px;margin:14px 0 0;background:#ffffff;color:#2a1f3d}
+.top2-fold summary{font-weight:900;cursor:pointer;color:#412a68}
+@media (max-width:640px){
+  .top3-hero{padding-top:22px}
+  .top3-eyebrow{margin-bottom:10px;font-size:10px}
+  .top3-hero h1{font-size:36px}
+  .top3-lead{margin-top:14px;font-size:14.5px}
+  .top3-stage{margin-top:14px;gap:8px}
+  .top3-stage .whisper{font-size:12px}
+  .top3-stage img{width:80px}
+  .top3-cta{margin-top:18px;gap:9px;flex-wrap:nowrap}
+  .top3-btn{padding:13px 20px;font-size:15px;white-space:nowrap}
+  .top3-meta{margin-top:11px;font-size:11px}
+  .top3-sec{padding-top:40px}
+  .top3-sec-head{margin-bottom:18px;padding-top:16px}
+  .top3-sec-head .en{display:none}
+  .top3-sec-lead{margin-bottom:18px}
+  .top3-pillars{gap:10px}
+  .top3-pillar{padding:20px 16px 16px;min-height:198px;border-radius:20px}
+  .top3-pillar h3{font-size:20px}
+  .top3-pillar p{font-size:12.5px}
+  .top3-subnav a{padding:14px 8px;font-size:13px}
+}
+@media (prefers-color-scheme:dark){
+  .top3-hero h1{color:#f0eafc}
+  .top3-hero h1 .hl{color:#b79ae8}
+  .top3-eyebrow{color:#b79ae8}
+  .top3-lead{color:#c4b4e0}
+  .top3-stage .whisper{color:#e4dcf5}
+  .top3-btn.main{background:#5b3a8e;border-color:#5b3a8e;color:#ffffff}
+  .top3-meta{color:#c4b4e0}
+  .top3-sec-head{border-top-color:#f0eafc}
+  .top3-sec-no{color:#b79ae8}
+  .top3-sec-head h2{color:#f0eafc}
+  .top3-sec-head .en{color:#c4b4e0}
+  .top3-sec-lead{color:#c4b4e0}
+  .top3-pillar{background:#241a38;border-color:#453364;color:#f0eafc}
+  .top3-pillar .no{color:#b79ae8}
+  .top3-pillar .role,.top3-pillar p{color:#c4b4e0}
+  .top3-pillar h3{color:#f0eafc}
+  .top3-pillar .go{color:#d9c8f5}
+  .top3-pillar.main{background:#412a68;border-color:#412a68;color:#ffffff}
+  .top3-pillar.main h3{color:#ffffff}
+  .top3-pillar.warm{background:#2c2a1e;color:#f2e8cf;border-color:#4a442c}
+  .top3-pillar.warm .role,.top3-pillar.warm p{color:#cbbd93}
+  .top3-pillar.warm h3{color:#f2e8cf}
+  .top3-pillar.warm .go{color:#e8cf8f}
+  .top3-subnav a{background:#241a38;border-color:#453364;color:#d9c8f5}
+  .top3-subnav small{color:#c4b4e0}
+  .top2-fold{background:#241a38;border-color:#453364;color:#f0eafc}
+  .top2-fold summary{color:#d9c8f5}
+}
