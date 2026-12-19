@@ -155,7 +155,7 @@
   </section>
   <script>
   (function(){var K='paguo-exam-countdown-v1';function paint(){try{var s=JSON.parse(localStorage.getItem(K)||'null');if(!s||!s.date)return;var today=new Date();today.setHours(0,0,0,0);var d=new Date(s.date+'T00:00:00');var days=Math.round((d-today)/86400000);var el=document.getElementById('exam-countdown-text');if(el)el.textContent=days>0?(s.name||'試験')+'（'+s.date+'）まであと '+days+' 日。今日の分を1問から進めましょう。':days===0?(s.name||'試験')+'（'+s.date+'）は今日です。落ち着いて臨みましょう。':(s.name||'試験')+'（'+s.date+'）は過ぎました。次の目標の試験日を設定し直してください。';var n=document.getElementById('exam-countdown-name'),dt=document.getElementById('exam-countdown-date');if(n)n.value=s.name||'';if(dt)dt.value=s.date;}catch(e){}}
-  var b=document.getElementById('exam-countdown-save');if(b)b.addEventListener('click',function(){var name=document.getElementById('exam-countdown-name').value.trim();var date=document.getElementById('exam-countdown-date').value;if(!date)return;try{localStorage.setItem(K,JSON.stringify({name:name,date:date}));}catch(e){}paint();});paint();})();
+  var b=document.getElementById('exam-countdown-save');if(b)b.addEventListener('click',function(){var name=document.getElementById('exam-countdown-name').value.trim();var date=document.getElementById('exam-countdown-date').value;if(!date){var el=document.getElementById('exam-countdown-text');if(el)el.textContent='試験日を選んでから「設定する」を押してください。';return;}try{localStorage.setItem(K,JSON.stringify({name:name,date:date}));}catch(e){}paint();});paint();})();
   </script>
   <p style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:10px;padding:10px 14px"><strong>今日のチャレンジ</strong>：今日の1問・今日の1話・今日の単語が日替わりで出ます。<a href="#today">今日の分を見る →</a>　毎日1問だけでも、学習コインとストリークで積み上げが見えます。</p>
 </section>
