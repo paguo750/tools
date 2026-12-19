@@ -1,4 +1,4 @@
-/* ぱぐおとお勉強 (tools.pug-o.jp) */
+/* ぱぐおと資格 (tools.pug-o.jp) */
 :root {
   --navy: #5b3a8e;
   --navy-dark: #412a68;
@@ -641,7 +641,8 @@ img{max-width:100%;height:auto}
 .hb-panel-sub a{color:var(--hb-ink);font-size:.82rem;text-decoration:underline}
 @media (max-width:640px){
 .hb-bar{height:52px;padding:0 8px;gap:4px}
-.hb-bar .hb-brand{font-size:.97rem;letter-spacing:.01em;gap:4px}
+.hb-bar .hb-brand{font-size:.97rem;letter-spacing:.01em;gap:4px;flex:0 0 auto}
+.hb-pillars{overflow-x:auto;scrollbar-width:none}
 .hb-bar .hb-brand small,.hb-bar .hb-brand .hb-sub{display:none}
 .hb-bar .hb-brand img{height:28px;max-width:74px}
 .hb-pillars{gap:3px}
