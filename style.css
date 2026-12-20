@@ -761,3 +761,26 @@ a{color:#c4aef0}
   .top2-fold{background:#241a38;border-color:#453364;color:#f0eafc}
   .top2-fold summary{color:#d9c8f5}
 }
+
+/* affiliate compact mobile (2026-12-20 Ikeda: モバイルだけ小さく。PC不変) */
+@media (max-width:640px){
+.affiliate-box{padding:10px 12px;margin:16px 0;border-radius:10px}
+.affiliate-box h2{font-size:15px;line-height:1.4;margin:2px 0 4px}
+.affiliate-box p,.affiliate-box li{font-size:13px;line-height:1.55}
+.affiliate-box p{margin:4px 0}
+.affiliate-box ul{margin:4px 0 0;padding-left:18px}
+.affiliate-box .pr-badge{font-size:10px;padding:1px 6px}
+.affiliate-compact .aff-head{margin:0 0 6px;font-size:13px}
+.affiliate-compact .aff-pick{display:flex;align-items:center;gap:10px;color:#333}
+.affiliate-compact .aff-pick{font-size:13px;line-height:1.5}
+.affiliate-compact .aff-pick table{margin:0;background:#fff;color:#333}
+.affiliate-compact .aff-reason{margin:4px 0 0;font-size:12px;line-height:1.5;color:#555}
+.affiliate-compact .aff-more{margin:6px 0 0;font-size:13px;line-height:1.55}
+}
+
+/* affiliate-compact base (new pick element only; existing PC box unchanged) */
+.affiliate-compact .aff-head{margin:0 0 6px}
+.affiliate-compact .aff-pick{display:flex;align-items:center;gap:12px;color:#333}
+.affiliate-compact .aff-pick table{margin:0;background:#fff;color:#333}
+.affiliate-compact .aff-reason{margin:4px 0 0;color:#555}
+.affiliate-compact .aff-more{margin:6px 0 0}
