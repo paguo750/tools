@@ -10,4 +10,4 @@
 - [自作単語帳](https://tools.pug-o.jp/wordbook/): 単語カード学習
 - [自作単語帳の使い方](https://tools.pug-o.jp/wordbook/about/): 学習機能の説明
 - [合格への道（ゲーム）](https://tools.pug-o.jp/game/): 学習コインで進む育成ゲーム
-- [運営者情報](https://tools.pug-o.jp/about/): サイト概要
+- [サイト情報](https://tools.pug-o.jp/about/): サイト概要
