@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#412a68">
+<title>基本情報技術者 科目B トレース表付き演習20問｜擬似言語・配列・探索・整列・再帰｜ぱぐおと資格</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "資格紹介一覧", "item": "https://tools.pug-o.jp/shikaku/"}, {"@type": "ListItem", "position": 3, "name": "基本情報技術者", "item": "https://tools.pug-o.jp/kihonjoho/"}, {"@type": "ListItem", "position": 4, "name": "基本情報技術者 科目B トレース表付き演習", "item": "https://tools.pug-o.jp/kihonjoho/kamoku-b-trace.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "科目Bの擬似言語は、どの言語の知識があれば読めますか？", "acceptedAnswer": {"@type": "Answer", "text": "特定の言語の知識は必須ではありません。代入、条件分岐、繰り返し、配列といった基本の動きを、変数の値を追いながら読む練習が中心になります。このページの表記はIPA公表のサンプル問題の書き方に沿っています。"}}, {"@type": "Question", "name": "トレース表は本番でも書いた方がよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "変数が複数ある問題やループの問題では、途中経過をメモする方が読み違えを防げます。慣れてきたら、変化する変数だけを書く形に絞ると時間を節約できます。"}}, {"@type": "Question", "name": "このページの問題は過去問ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。IPA公表のサンプル問題の表記に沿って作った自作問題です。公式のサンプル問題とあわせて使うと、表記への慣れと手順の確認の両方に役立ちます。"}}]}]}</script>
+<meta name="description" content="基本情報技術者試験の科目B対策として、擬似言語の自作問題20問をトレース表付き解説で演習できます。配列、線形探索・二分探索、バブルソート・選択ソート・挿入ソート、再帰、スタック・キューを扱います。">
+<link rel="canonical" href="https://tools.pug-o.jp/kihonjoho/kamoku-b-trace.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ぱぐおと資格">
+<meta property="og:title" content="基本情報技術者 科目B トレース表付き演習20問｜擬似言語・配列・探索・整列・再帰｜ぱぐおと資格">
+<meta property="og:description" content="基本情報技術者試験の科目B対策として、擬似言語の自作問題20問をトレース表付き解説で演習できます。配列、線形探索・二分探索、バブルソート・選択ソート・挿入ソート、再帰、スタック・キューを扱います。">
+<meta property="og:url" content="https://tools.pug-o.jp/kihonjoho/kamoku-b-trace.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css?v=20261220a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<style>
+.mat-points{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0}
+.mat-points h2{margin:0 0 8px;font-size:1.05rem}
+.mat-points ul{margin:0;padding-left:1.2em}
+.mat-toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;list-style:none}
+.mat-toc a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--bg-soft)}
+.mat-score{position:sticky;top:0;z-index:5;background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:16px 0;font-weight:700}
+.mat-q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;background:var(--bg);color:var(--ink)}
+.mat-q h3{margin:0 0 10px;font-size:1.02rem}
+.mat-tag{display:inline-block;font-size:.75rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-left:8px;color:var(--ink);background:var(--bg-soft);vertical-align:middle}
+.mat-case{border-left:4px solid var(--line);background:var(--bg-soft);color:var(--ink);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0 6px}
+.mat-case h3{margin:0 0 6px}
+pre.mat-code{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.92rem;line-height:1.55}
+.mat-choices{display:grid;gap:8px;margin:12px 0}
+@media(min-width:728px){.mat-choices{grid-template-columns:1fr 1fr}}
+.mat-choice{text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:1rem;cursor:pointer;min-height:48px}
+.mat-choice:hover{border-color:var(--ink)}
+.mat-choice.mat-ok{background:#e2f2e4;color:#14532d;border-color:#2e7d32;font-weight:700}
+.mat-choice.mat-ng{background:#fbe4e4;color:#7f1d1d;border-color:#b91c1c}
+.mat-result{font-weight:700;min-height:1.4em;margin:6px 0}
+.mat-exp{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.mat-exp summary{cursor:pointer;font-weight:700;padding:8px 0}
+.mat-table-wrap{overflow-x:auto;margin:10px 0}
+table.mat-table{border-collapse:collapse;min-width:60%}
+table.mat-table th,table.mat-table td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+table.mat-table th{background:var(--bg-soft);color:var(--ink)}
+.mat-hidden{display:none}
+.mat-more{display:block;width:100%;padding:14px;margin:18px 0;border:1.5px solid var(--line);border-radius:12px;background:var(--bg-soft);color:var(--ink);font-size:1rem;font-weight:700;cursor:pointer;min-height:52px}
+.mat-note{font-size:.9rem}
+@media (prefers-color-scheme:dark){
+.mat-choice.mat-ok{background:#14351f;color:#b7e4c7;border-color:#40916c}
+.mat-choice.mat-ng{background:#3d1717;color:#f5c2c2;border-color:#c0392b}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--exam">
+<div class="hb-bar"><a class="hb-brand" href="/"><img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
+      <span class="brand-text">ぱぐおと資格<small>tools.pug-o.jp</small></span></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">自作単語帳</span><span class="hb-p-short">単語帳</span></a><a href="/shikaku/"><span class="hb-p-full">資格一覧・解説</span><span class="hb-p-short">資格一覧</span></a><a href="/study/"><span class="hb-p-full">一問一答・単語カード</span><span class="hb-p-short">一問一答</span></a><a href="/game/"><span class="hb-p-full">合格への道</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/search.html">🔍 サイト内検索</a><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/shikaku/">資格一覧・解説</a><a href="/study/">一問一答・単語カード</a><a href="/game/">合格への道</a><a href="/column/">コラム</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://ai.pug-o.jp/">AIぱぐお</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/shikaku/">資格紹介一覧</a> ＞ <a href="/kihonjoho/">基本情報技術者</a> ＞ <span aria-current="page">基本情報技術者 科目B トレース表付き演習</span></nav>
+<section class="hub-head">
+<p class="hub-eyebrow">演習問題</p>
+<h1>基本情報技術者 科目B トレース表付き演習</h1>
+<p class="lead">科目Bの擬似言語問題を、変数の変化を表で追いながら解く演習です。配列・探索・整列・再帰・スタックとキューの自作問題20問に、答えとトレース表付きの解説を付けました。選択肢を押すとその場で判定します。</p>
+</section>
+<section class="mat-points"><h2>要点</h2><ul><li>擬似言語は「変数の値を表に書いて1行ずつ追う」と読み違えが減ります。</li><li>配列の添字は1から始まり、「見つからない」印に0が使われることがあります。</li><li>探索・整列・再帰・スタック／キューは、手順の途中の状態を問う形で出題されやすい分野です。</li></ul></section>
+<ul class="mat-toc"><li><a href="#q1">擬似言語の読み方</a></li><li><a href="#q1">問題一覧</a></li><li><a href="#q20">よくある質問</a></li></ul>
+<section><h2>擬似言語の読み方</h2><p>このページの問題は、IPA（情報処理推進機構）が公表している科目Bのサンプル問題の擬似言語の書き方に沿って自作したものです。配列の添字は1から始まります。「←」は代入、「÷」は整数の商、「mod」は余り、「≠」「≦」は比較を表します。解くときは、変数の値を表に書きながら1行ずつ追う（トレースする）のが確実です。</p></section>
+<p class="mat-score" id="mat-score">回答済み 0問</p>
+<article class="mat-q" data-answer="2" id="q1"><h3>問1<span class="mat-tag">配列・ループ</span></h3><div class="mat-stem"><p>次の手続を実行したとき、出力される値はいくつか。</p><pre class="mat-code">整数型: s ← 0
+for (i を 1 から 10 まで 1 ずつ増やす)
+  s ← s + i
+endfor
+s を出力する</pre></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　45</button><button type="button" class="mat-choice" data-i="1">イ　50</button><button type="button" class="mat-choice" data-i="2">ウ　55</button><button type="button" class="mat-choice" data-i="3">エ　66</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　55</strong></p><p>1から10までの和です。トレース表でsの変化を追います。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>i</th><th>加算後のs</th></tr></thead><tbody><tr><td>1</td><td>1</td></tr><tr><td>2</td><td>3</td></tr><tr><td>3</td><td>6</td></tr><tr><td>4</td><td>10</td></tr><tr><td>5</td><td>15</td></tr><tr><td>6</td><td>21</td></tr><tr><td>7</td><td>28</td></tr><tr><td>8</td><td>36</td></tr><tr><td>9</td><td>45</td></tr><tr><td>10</td><td>55</td></tr></tbody></table></div><p>最後にs＝55が出力されます。境界の確認として、範囲が1から1だけならs＝1、空の範囲ならsは初期値0のままです。</p></details></article>
+<article class="mat-q" data-answer="1" id="q2"><h3>問2<span class="mat-tag">探索</span></h3><div class="mat-stem"><p>配列A＝｛7, 3, 9, 4, 9, 2｝（添字は1から始まる）に対して次の手続を実行したとき、出力される値はいくつか。</p><pre class="mat-code">整数型: m ← A[1]
+for (i を 2 から 6 まで 1 ずつ増やす)
+  if (A[i] &gt; m)
+    m ← A[i]
+  endif
+endfor
+m を出力する</pre></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　7</button><button type="button" class="mat-choice" data-i="1">イ　9</button><button type="button" class="mat-choice" data-i="2">ウ　4</button><button type="button" class="mat-choice" data-i="3">エ　2</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　9</strong></p><p>mには「ここまでで一番大きい値」が入ります。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>i</th><th>A[i]</th><th>判定後のm</th></tr></thead><tbody><tr><td>1</td><td>7</td><td>7</td></tr><tr><td>2</td><td>3</td><td>7</td></tr><tr><td>3</td><td>9</td><td>9</td></tr><tr><td>4</td><td>4</td><td>9</td></tr><tr><td>5</td><td>9</td><td>9</td></tr><tr><td>6</td><td>2</td><td>9</td></tr></tbody></table></div><p>9が2回現れますが、条件は「より大きい」なので2回目の9では更新されず、値は9のままです。要素が1つだけの配列でも、ループが回らずその要素が答えになります。</p></details></article>
+<article class="mat-q" data-answer="0" id="q3"><h3>問3<span class="mat-tag">探索</span></h3><div class="mat-stem"><p>配列A＝｛5, 8, 3, 8, 6｝と探索値x＝4に対して次の関数を実行したとき、戻り値はいくつか。</p><pre class="mat-code">○整数型: search(整数型の配列: A, 整数型: x)
+  for (i を 1 から 5 まで 1 ずつ増やす)
+    if (A[i] = x)
+      return i
+    endif
+  endfor
+  return 0</pre></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　0</button><button type="button" class="mat-choice" data-i="1">イ　3</button><button type="button" class="mat-choice" data-i="2">ウ　5</button><button type="button" class="mat-choice" data-i="3">エ　－1</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ア　0</strong></p><p>先頭から順に比べます。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>i</th><th>A[i]</th><th>x＝4と等しいか</th></tr></thead><tbody><tr><td>1</td><td>5</td><td>いいえ</td></tr><tr><td>2</td><td>8</td><td>いいえ</td></tr><tr><td>3</td><td>3</td><td>いいえ</td></tr><tr><td>4</td><td>8</td><td>いいえ</td></tr><tr><td>5</td><td>6</td><td>いいえ</td></tr></tbody></table></div><p>最後まで見つからないので、ループを抜けて0を返します。添字が1から始まるので、「見つからない」印として0が使えます。x＝8なら、最初に見つかる位置2が返ります（2つ目の8までは進みません）。</p></details></article>
+<button type="button" class="mat-more" id="mat-more">もっと見る（残り17問）</button>
+<article class="mat-q mat-hidden" data-answer="2" id="q4"><h3>問4<span class="mat-tag">探索</span></h3><div class="mat-stem"><p>昇順に整列済みの配列A＝｛2, 5, 8, 12, 16, 23, 38｝からx＝23を二分探索する。lo＝1、hi＝7で始め、mid＝（lo＋hi）÷2（整数の商）とし、A[mid]とxを比べて範囲を半分に絞る。最初に一致するのは何回目の比較か。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　1回目</button><button type="button" class="mat-choice" data-i="1">イ　2回目</button><button type="button" class="mat-choice" data-i="2">ウ　3回目</button><button type="button" class="mat-choice" data-i="3">エ　4回目</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　3回目</strong></p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>lo</th><th>hi</th><th>mid</th><th>A[mid]</th><th>判定</th></tr></thead><tbody><tr><td>1</td><td>7</td><td>4</td><td>12</td><td>xより小さい→loを進める</td></tr><tr><td>5</td><td>7</td><td>6</td><td>23</td><td>一致</td></tr></tbody></table></div><p>3回目の比較でA[6]＝23と一致します。要素が1つだけでもmidはその要素を指し、1回で判定できます。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="0" id="q5"><h3>問5<span class="mat-tag">整列</span></h3><div class="mat-stem"><p>配列A＝｛5, 2, 4, 1, 3｝に、隣同士を比べて大きい方を後ろへ送るバブルソートの1パス目（i＝1から4まで、A[i]＞A[i＋1]なら交換）を実行した直後の配列はどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　｛2, 4, 1, 3, 5｝</button><button type="button" class="mat-choice" data-i="1">イ　｛1, 2, 3, 4, 5｝</button><button type="button" class="mat-choice" data-i="2">ウ　｛2, 5, 1, 3, 4｝</button><button type="button" class="mat-choice" data-i="3">エ　｛5, 2, 4, 1, 3｝</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ア　｛2, 4, 1, 3, 5｝</strong></p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>比較</th><th>判定</th><th>配列</th></tr></thead><tbody><tr><td>A[1]とA[2]</td><td>交換する</td><td>｛2, 5, 4, 1, 3｝</td></tr><tr><td>A[2]とA[3]</td><td>交換する</td><td>｛2, 4, 5, 1, 3｝</td></tr><tr><td>A[3]とA[4]</td><td>交換する</td><td>｛2, 4, 1, 5, 3｝</td></tr><tr><td>A[4]とA[5]</td><td>交換する</td><td>｛2, 4, 1, 3, 5｝</td></tr></tbody></table></div><p>1パスで最大値5が末尾まで運ばれます。整列が終わるまでパスを繰り返します。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="0" id="q6"><h3>問6<span class="mat-tag">整列</span></h3><div class="mat-stem"><p>配列A＝｛6, 3, 8, 2, 5｝を選択ソート（未整列部分の最小値を先頭と交換する）で整列する。2回目の交換が終わった直後の配列はどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　｛2, 3, 8, 6, 5｝</button><button type="button" class="mat-choice" data-i="1">イ　｛2, 3, 5, 6, 8｝</button><button type="button" class="mat-choice" data-i="2">ウ　｛3, 2, 8, 6, 5｝</button><button type="button" class="mat-choice" data-i="3">エ　｛2, 6, 8, 3, 5｝</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ア　｛2, 3, 8, 6, 5｝</strong></p><p>1回目：全体の最小値2を先頭の6と交換して｛2, 3, 8, 6, 5｝。2回目：残り｛3, 8, 6, 5｝の最小値3はすでに先頭にあるので交換は起きず、配列は｛2, 3, 8, 6, 5｝のままです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>回</th><th>未整列部分</th><th>最小値</th><th>配列</th></tr></thead><tbody><tr><td>1</td><td>｛6, 3, 8, 2, 5｝</td><td>2</td><td>｛2, 3, 8, 6, 5｝</td></tr><tr><td>2</td><td>｛3, 8, 6, 5｝</td><td>3</td><td>｛2, 3, 8, 6, 5｝</td></tr></tbody></table></div></details></article>
+<article class="mat-q mat-hidden" data-answer="0" id="q7"><h3>問7<span class="mat-tag">整列</span></h3><div class="mat-stem"><p>配列A＝｛4, 1, 3, 2｝を挿入ソートで整列する。3番目の要素（値3）の挿入が終わった直後の配列はどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　｛1, 3, 4, 2｝</button><button type="button" class="mat-choice" data-i="1">イ　｛1, 4, 3, 2｝</button><button type="button" class="mat-choice" data-i="2">ウ　｛3, 1, 4, 2｝</button><button type="button" class="mat-choice" data-i="3">エ　｛1, 2, 3, 4｝</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ア　｛1, 3, 4, 2｝</strong></p><p>2番目の1を挿入して｛1, 4, 3, 2｝。次に3を取り出し、4より小さいので4を右へずらし、1より大きいのでその後ろに入れます。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>配列</th></tr></thead><tbody><tr><td>初期</td><td>｛4, 1, 3, 2｝</td></tr><tr><td>1を挿入</td><td>｛1, 4, 3, 2｝</td></tr><tr><td>3を挿入</td><td>｛1, 3, 4, 2｝</td></tr></tbody></table></div><p>最後の2を挿入すると｛1, 2, 3, 4｝で完了します。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="3" id="q8"><h3>問8<span class="mat-tag">再帰</span></h3><div class="mat-stem"><p>次の関数でfact(5)を実行したときの戻り値はいくつか。</p><pre class="mat-code">○整数型: fact(整数型: n)
+  if (n = 0)
+    return 1
+  endif
+  return n × fact(n － 1)</pre></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　15</button><button type="button" class="mat-choice" data-i="1">イ　25</button><button type="button" class="mat-choice" data-i="2">ウ　60</button><button type="button" class="mat-choice" data-i="3">エ　120</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：エ　120</strong></p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>呼び出し</th><th>戻り値の計算</th><th>戻り値</th></tr></thead><tbody><tr><td>fact(0)</td><td>基底条件</td><td>1</td></tr><tr><td>fact(1)</td><td>1×1</td><td>1</td></tr><tr><td>fact(2)</td><td>2×1</td><td>2</td></tr><tr><td>fact(3)</td><td>3×2</td><td>6</td></tr><tr><td>fact(4)</td><td>4×6</td><td>24</td></tr><tr><td>fact(5)</td><td>5×24</td><td>120</td></tr></tbody></table></div><p>呼び出しはfact(0)まで深くなり、戻りながら掛け算が進みます。基底条件（n＝0）がないと呼び出しが止まりません。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q9"><h3>問9<span class="mat-tag">再帰</span></h3><div class="mat-stem"><p>次の関数でfib(5)を実行する。関数の呼び出しは合計何回起きるか（最初の呼び出しも数える）。</p><pre class="mat-code">○整数型: fib(整数型: n)
+  if (n ≦ 1)
+    return n
+  endif
+  return fib(n － 1) ＋ fib(n － 2)</pre></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　6回</button><button type="button" class="mat-choice" data-i="1">イ　9回</button><button type="button" class="mat-choice" data-i="2">ウ　15回</button><button type="button" class="mat-choice" data-i="3">エ　25回</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　15回</strong></p><p>呼び出し回数をC(n)とすると、C(0)＝C(1)＝1、C(n)＝1＋C(n－1)＋C(n－2)です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>C(n)</td><td>1</td><td>1</td><td>3</td><td>5</td><td>9</td><td>15</td></tr></tbody></table></div><p>同じ計算（例：fib(3)）が何度も繰り返されるため、回数は急に増えます。戻り値そのものは5です。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="0" id="q10"><h3>問10<span class="mat-tag">スタック・キュー</span></h3><div class="mat-stem"><p>空のスタックに、push(3)、push(7)、pop()、push(5)、push(9)、pop()をこの順に実行した。スタックに残っている要素を底から順に並べたものはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　｛3, 5｝</button><button type="button" class="mat-choice" data-i="1">イ　｛5, 3｝</button><button type="button" class="mat-choice" data-i="2">ウ　｛3, 7｝</button><button type="button" class="mat-choice" data-i="3">エ　｛7, 5｝</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ア　｛3, 5｝</strong></p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>操作</th><th>スタック（底→頂上）</th></tr></thead><tbody><tr><td>push(3)</td><td>｛3｝</td></tr><tr><td>push(7)</td><td>｛3, 7｝</td></tr><tr><td>pop()で7を取り出す</td><td>｛3｝</td></tr><tr><td>push(5)</td><td>｛3, 5｝</td></tr><tr><td>push(9)</td><td>｛3, 5, 9｝</td></tr><tr><td>pop()で9を取り出す</td><td>｛3, 5｝</td></tr></tbody></table></div><p>スタックは後入れ先出し（LIFO）で、最後に入れたものが先に出ます。空のスタックへのpopはエラーになるので、実行前に空かどうかを確認します。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q11"><h3>問11<span class="mat-tag">スタック・キュー</span></h3><div class="mat-stem"><p>空のキューに、enqueue(3)、enqueue(7)、dequeue()、enqueue(5)、dequeue()、enqueue(9)をこの順に実行した。次にdequeue()で取り出される値はいくつか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　3</button><button type="button" class="mat-choice" data-i="1">イ　5</button><button type="button" class="mat-choice" data-i="2">ウ　7</button><button type="button" class="mat-choice" data-i="3">エ　9</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　5</strong></p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>操作</th><th>キュー（先頭→末尾）</th></tr></thead><tbody><tr><td>enqueue(3)</td><td>｛3｝</td></tr><tr><td>enqueue(7)</td><td>｛3, 7｝</td></tr><tr><td>dequeue()で3を取り出す</td><td>｛7｝</td></tr><tr><td>enqueue(5)</td><td>｛7, 5｝</td></tr><tr><td>dequeue()で7を取り出す</td><td>｛5｝</td></tr><tr><td>enqueue(9)</td><td>｛5, 9｝</td></tr></tbody></table></div><p>キューは先入れ先出し（FIFO）で、先頭の5が次に取り出されます。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="0" id="q12"><h3>問12<span class="mat-tag">配列</span></h3><div class="mat-stem"><p>配列A＝｛1, 2, 3, 4, 5｝に対して、i＝1から2までA[i]とA[6－i]を交換する手続を実行した。実行後の配列はどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　｛5, 4, 3, 2, 1｝</button><button type="button" class="mat-choice" data-i="1">イ　｛5, 2, 3, 4, 1｝</button><button type="button" class="mat-choice" data-i="2">ウ　｛1, 4, 3, 2, 5｝</button><button type="button" class="mat-choice" data-i="3">エ　｛5, 4, 1, 2, 3｝</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ア　｛5, 4, 3, 2, 1｝</strong></p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>i</th><th>操作</th><th>配列</th></tr></thead><tbody><tr><td>1</td><td>A[1]とA[5]を交換</td><td>｛5, 2, 3, 4, 1｝</td></tr><tr><td>2</td><td>A[2]とA[4]を交換</td><td>｛5, 4, 3, 2, 1｝</td></tr></tbody></table></div><p>真ん中のA[3]は自分自身と交換しても同じなので、交換は要素数の半分（切り捨て）で十分です。要素数が偶数でも同じ考え方で逆転できます。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q13"><h3>問13<span class="mat-tag">ループ</span></h3><div class="mat-stem"><p>次の手続で、cが1増える処理は何回実行されるか。</p><pre class="mat-code">整数型: c ← 0
+for (i を 1 から 4 まで 1 ずつ増やす)
+  for (j を 1 から i まで 1 ずつ増やす)
+    c ← c + 1
+  endfor
+endfor</pre></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　4回</button><button type="button" class="mat-choice" data-i="1">イ　10回</button><button type="button" class="mat-choice" data-i="2">ウ　16回</button><button type="button" class="mat-choice" data-i="3">エ　24回</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　10回</strong></p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>i</th><th>内側ループの回数</th><th>cの累計</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td><td>3</td></tr><tr><td>3</td><td>3</td><td>6</td></tr><tr><td>4</td><td>4</td><td>10</td></tr></tbody></table></div><p>1＋2＋3＋4＝10回です。内側の上限がiに依存するのがポイントです。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q14"><h3>問14<span class="mat-tag">条件分岐</span></h3><div class="mat-stem"><p>配列A＝｛4, 7, 10, 13, 16, 21｝の各要素について、A[i] mod 2 ＝ 0 のときだけ数える手続を実行した。数えた個数はいくつか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　2個</button><button type="button" class="mat-choice" data-i="1">イ　3個</button><button type="button" class="mat-choice" data-i="2">ウ　4個</button><button type="button" class="mat-choice" data-i="3">エ　6個</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　3個</strong></p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>要素</th><th>mod 2</th><th>数えるか</th></tr></thead><tbody><tr><td>4</td><td>0</td><td>数える</td></tr><tr><td>7</td><td>1</td><td>数えない</td></tr><tr><td>10</td><td>0</td><td>数える</td></tr><tr><td>13</td><td>1</td><td>数えない</td></tr><tr><td>16</td><td>0</td><td>数える</td></tr><tr><td>21</td><td>1</td><td>数えない</td></tr></tbody></table></div><p>偶数は4、10、16の3個です。0も偶数として数えられます（0 mod 2＝0）。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q15"><h3>問15<span class="mat-tag">文字列</span></h3><div class="mat-stem"><p>文字列S＝"pugopug"の文字を先頭から1文字ずつ調べ、文字"p"と等しい回数を数えた。回数はいくつか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　1回</button><button type="button" class="mat-choice" data-i="1">イ　2回</button><button type="button" class="mat-choice" data-i="2">ウ　3回</button><button type="button" class="mat-choice" data-i="3">エ　4回</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　2回</strong></p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>位置</th><th>文字</th><th>"p"か</th></tr></thead><tbody><tr><td>1</td><td>p</td><td>はい</td></tr><tr><td>2</td><td>u</td><td>いいえ</td></tr><tr><td>3</td><td>g</td><td>いいえ</td></tr><tr><td>4</td><td>o</td><td>いいえ</td></tr><tr><td>5</td><td>p</td><td>はい</td></tr><tr><td>6</td><td>u</td><td>いいえ</td></tr><tr><td>7</td><td>g</td><td>いいえ</td></tr></tbody></table></div><p>"p"は1文字目と5文字目の2回現れます。大文字と小文字は別の文字として扱われます。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="0" id="q16"><h3>問16<span class="mat-tag">計算</span></h3><div class="mat-stem"><p>配列A＝｛70, 85, 90, 64｝の合計を整数型の変数sに求め、s ÷ 4（整数の商）を出力する手続を実行した。出力される値はいくつか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　77</button><button type="button" class="mat-choice" data-i="1">イ　77.25</button><button type="button" class="mat-choice" data-i="2">ウ　78</button><button type="button" class="mat-choice" data-i="3">エ　309</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ア　77</strong></p><p>合計は70＋85＋90＋64＝309です。整数同士の除算では小数部分が切り捨てられ、309÷4＝77余り1なので77が出力されます。小数まで必要なときは実数型で計算します。要素数が0のときは割る数が0になるので、先に件数を確認します。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>値</th></tr></thead><tbody><tr><td>合計s</td><td>309</td></tr><tr><td>s ÷ 4（商）</td><td>77</td></tr><tr><td>余り</td><td>1</td></tr></tbody></table></div></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q17"><h3>問17<span class="mat-tag">アルゴリズム</span></h3><div class="mat-stem"><p>最大公約数を求める次の手続をa＝48、b＝18で実行したとき、出力される値はいくつか。</p><pre class="mat-code">while (b ≠ 0)
+  整数型: r ← a mod b
+  a ← b
+  b ← r
+endwhile
+a を出力する</pre></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　2</button><button type="button" class="mat-choice" data-i="1">イ　3</button><button type="button" class="mat-choice" data-i="2">ウ　6</button><button type="button" class="mat-choice" data-i="3">エ　9</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　6</strong></p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>a</th><th>b</th><th>計算</th></tr></thead><tbody><tr><td>48</td><td>18</td><td>48 mod 18 ＝ 12</td></tr><tr><td>18</td><td>12</td><td>18 mod 12 ＝ 6</td></tr><tr><td>12</td><td>6</td><td>12 mod 6 ＝ 0</td></tr><tr><td>6</td><td>0</td><td>b＝0で終了</td></tr></tbody></table></div><p>bが0になったときのa＝6が最大公約数です。最初からb＝0なら、ループは1回も回らずaがそのまま出力されます。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q18"><h3>問18<span class="mat-tag">配列</span></h3><div class="mat-stem"><p>2行3列の配列Mの各行の合計を求めた。M＝｛｛1, 2, 3｝, ｛4, 5, 6｝｝のとき、2行目の合計はいくつか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　9</button><button type="button" class="mat-choice" data-i="1">イ　12</button><button type="button" class="mat-choice" data-i="2">ウ　15</button><button type="button" class="mat-choice" data-i="3">エ　21</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　15</strong></p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>行</th><th>要素</th><th>合計</th></tr></thead><tbody><tr><td>1</td><td>1, 2, 3</td><td>6</td></tr><tr><td>2</td><td>4, 5, 6</td><td>15</td></tr></tbody></table></div><p>行ごとに内側のループを回して合計します。全要素の合計は6＋15＝21です。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q19"><h3>問19<span class="mat-tag">データ構造</span></h3><div class="mat-stem"><p>要素数7のハッシュ表に、キー37を「キーを7で割った余り」の位置（添字は0から6）へ格納する。格納位置の添字はいくつか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　1</button><button type="button" class="mat-choice" data-i="1">イ　2</button><button type="button" class="mat-choice" data-i="2">ウ　3</button><button type="button" class="mat-choice" data-i="3">エ　5</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　2</strong></p><p>37＝7×5＋2なので、余りは2です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>37 ÷ 7</td><td>商5、余り2</td></tr><tr><td>格納位置</td><td>添字2</td></tr></tbody></table></div><p>別のキーでも余りが同じになることがあり（衝突）、その場合の対処法もあわせて押さえます。キーが7の倍数なら余りは0で、先頭に入ります。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q20"><h3>問20<span class="mat-tag">ループ</span></h3><div class="mat-stem"><p>次の手続をn＝4071で実行したとき、出力される値はいくつか。</p><pre class="mat-code">整数型: s ← 0
+while (n &gt; 0)
+  s ← s + (n mod 10)
+  n ← n ÷ 10
+endwhile
+s を出力する</pre></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　11</button><button type="button" class="mat-choice" data-i="1">イ　12</button><button type="button" class="mat-choice" data-i="2">ウ　13</button><button type="button" class="mat-choice" data-i="3">エ　4071</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　12</strong></p><p>mod 10で末尾の桁を取り出し、÷10で桁を落としていきます。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>n</th><th>取り出す桁</th><th>加算後のs</th></tr></thead><tbody><tr><td>4071</td><td>1</td><td>1</td></tr><tr><td>407</td><td>7</td><td>8</td></tr><tr><td>40</td><td>0</td><td>8</td></tr><tr><td>4</td><td>4</td><td>12</td></tr></tbody></table></div><p>4＋0＋7＋1＝12が出力されます。n＝0のときはループが回らず0が出力されます。</p></details></article>
+<section class="faq-box"><h2>よくある質問</h2><dl><dt>科目Bの擬似言語は、どの言語の知識があれば読めますか？</dt><dd>特定の言語の知識は必須ではありません。代入、条件分岐、繰り返し、配列といった基本の動きを、変数の値を追いながら読む練習が中心になります。このページの表記はIPA公表のサンプル問題の書き方に沿っています。</dd><dt>トレース表は本番でも書いた方がよいですか？</dt><dd>変数が複数ある問題やループの問題では、途中経過をメモする方が読み違えを防げます。慣れてきたら、変化する変数だけを書く形に絞ると時間を節約できます。</dd><dt>このページの問題は過去問ですか？</dt><dd>いいえ。IPA公表のサンプル問題の表記に沿って作った自作問題です。公式のサンプル問題とあわせて使うと、表記への慣れと手順の確認の両方に役立ちます。</dd></dl></section>
+<section><h2>関連ページ</h2><ul><li><a href="/kihonjoho/">基本情報技術者とは（試験制度・合格率）</a></li><li><a href="/kihonjoho/words/gijigengo.html">擬似言語の単語カード</a></li><li><a href="/kihonjoho/words/algorithm.html">アルゴリズムの単語カード</a></li></ul><details class="more-list"><summary>もっと見る</summary><ul><li><a href="/kihonjoho/words/kamoku-b-shinka.html">科目B対策の単語カード</a></li><li><a href="/kihonjoho/shiken-nittei/">試験日程</a></li><li><a href="/wordbook/">自作単語帳</a></li><li><a href="/study/">一問一答・単語カード</a></li></ul></details></section>
+</div>
+</main>
+<aside class="source-note"><p>出典：擬似言語の表記は<a href="https://www.ipa.go.jp/" target="_blank" rel="noopener">独立行政法人情報処理推進機構（IPA）</a>公表の科目Bサンプル問題に準拠。問題・解説は自作です。｜最終更新：2026年12月26日</p></aside>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>／<a href="https://pug-o.jp/terms/">利用規約</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <nav class="footer-nav" aria-label="姉妹サイト">
+      姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://ai.pug-o.jp/">AIぱぐお</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>
+    ／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+var qs=document.querySelectorAll('.mat-q');var done={},score=0;
+var scoreEl=document.getElementById('mat-score');
+function upd(){if(scoreEl){scoreEl.textContent='回答済み '+Object.keys(done).length+' / '+qs.length+'問　正解 '+score+'問';}}
+qs.forEach(function(q,qi){
+ var ans=parseInt(q.getAttribute('data-answer'),10);
+ var res=q.querySelector('.mat-result');
+ var exp=q.querySelector('.mat-exp');
+ q.querySelectorAll('.mat-choice').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   var i=parseInt(btn.getAttribute('data-i'),10);
+   q.querySelectorAll('.mat-choice').forEach(function(b){b.classList.remove('mat-ok','mat-ng');});
+   var correctBtn=q.querySelector('.mat-choice[data-i="'+ans+'"]');
+   if(correctBtn){correctBtn.classList.add('mat-ok');}
+   if(i===ans){res.textContent='正解です。解説で手順を確認しましょう。';}
+   else{btn.classList.add('mat-ng');res.textContent='不正解です。正解の選択肢と解説を確認しましょう。';}
+   if(!(qi in done)){done[qi]=(i===ans);if(i===ans){score++;}upd();}
+   if(exp){exp.open=true;}
+  });
+ });
+});
+var more=document.getElementById('mat-more');
+if(more){more.addEventListener('click',function(){
+ document.querySelectorAll('.mat-q.mat-hidden,.mat-case.mat-hidden').forEach(function(el){el.classList.remove('mat-hidden');});
+ more.remove();
+});}
+upd();
+})();
+</script>
+</body>
+</html>
