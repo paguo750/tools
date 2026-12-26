@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#412a68">
+<title>一級建築士 構造・環境 計算ドリル20問｜曲げ・たわみ・換気・照度の数値替え演習｜ぱぐおと資格</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "資格紹介一覧", "item": "https://tools.pug-o.jp/shikaku/"}, {"@type": "ListItem", "position": 3, "name": "建築士", "item": "https://tools.pug-o.jp/kenchikushi/"}, {"@type": "ListItem", "position": 4, "name": "建築士 構造・環境 計算ドリル", "item": "https://tools.pug-o.jp/kenchikushi/kozo-kankyo-keisan.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "このドリルは建築士の何級を対象にしていますか？", "acceptedAnswer": {"@type": "Answer", "text": "一級建築士試験を主対象としています。構造と環境の計算の基礎を、数値を替えた問題で繰り返し確認するためのページです。"}}, {"@type": "Question", "name": "計算問題で間違えやすい点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "単位の換算（kN·mとN·mm、％と割合）が多い点です。また、モーメントはスパンの2乗、たわみは3乗で効くため、公式の指数を取り違えないことも大切です。"}}, {"@type": "Question", "name": "このページの問題は過去問ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。出題範囲に沿って数値を替えた自作問題です。法令の条文や公式の出題範囲とあわせて使うことをおすすめします。"}}]}]}</script>
+<meta name="description" content="一級建築士試験を主対象とした構造・環境の計算ドリル。単純梁・片持ち梁の曲げモーメント、断面係数、応力度、細長比、地震層せん断力係数、熱貫流率、必要換気量、照度、残響時間などの自作問題20問に計算手順付き解説を付けました。">
+<link rel="canonical" href="https://tools.pug-o.jp/kenchikushi/kozo-kankyo-keisan.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ぱぐおと資格">
+<meta property="og:title" content="一級建築士 構造・環境 計算ドリル20問｜曲げ・たわみ・換気・照度の数値替え演習｜ぱぐおと資格">
+<meta property="og:description" content="一級建築士試験を主対象とした構造・環境の計算ドリル。単純梁・片持ち梁の曲げモーメント、断面係数、応力度、細長比、地震層せん断力係数、熱貫流率、必要換気量、照度、残響時間などの自作問題20問に計算手順付き解説を付けました。">
+<meta property="og:url" content="https://tools.pug-o.jp/kenchikushi/kozo-kankyo-keisan.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css?v=20261220a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<style>
+.mat-points{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0}
+.mat-points h2{margin:0 0 8px;font-size:1.05rem}
+.mat-points ul{margin:0;padding-left:1.2em}
+.mat-toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;list-style:none}
+.mat-toc a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--bg-soft)}
+.mat-score{position:sticky;top:0;z-index:5;background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:16px 0;font-weight:700}
+.mat-q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;background:var(--bg);color:var(--ink)}
+.mat-q h3{margin:0 0 10px;font-size:1.02rem}
+.mat-tag{display:inline-block;font-size:.75rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-left:8px;color:var(--ink);background:var(--bg-soft);vertical-align:middle}
+.mat-case{border-left:4px solid var(--line);background:var(--bg-soft);color:var(--ink);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0 6px}
+.mat-case h3{margin:0 0 6px}
+pre.mat-code{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.92rem;line-height:1.55}
+.mat-choices{display:grid;gap:8px;margin:12px 0}
+@media(min-width:728px){.mat-choices{grid-template-columns:1fr 1fr}}
+.mat-choice{text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:1rem;cursor:pointer;min-height:48px}
+.mat-choice:hover{border-color:var(--ink)}
+.mat-choice.mat-ok{background:#e2f2e4;color:#14532d;border-color:#2e7d32;font-weight:700}
+.mat-choice.mat-ng{background:#fbe4e4;color:#7f1d1d;border-color:#b91c1c}
+.mat-result{font-weight:700;min-height:1.4em;margin:6px 0}
+.mat-exp{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.mat-exp summary{cursor:pointer;font-weight:700;padding:8px 0}
+.mat-table-wrap{overflow-x:auto;margin:10px 0}
+table.mat-table{border-collapse:collapse;min-width:60%}
+table.mat-table th,table.mat-table td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+table.mat-table th{background:var(--bg-soft);color:var(--ink)}
+.mat-hidden{display:none}
+.mat-more{display:block;width:100%;padding:14px;margin:18px 0;border:1.5px solid var(--line);border-radius:12px;background:var(--bg-soft);color:var(--ink);font-size:1rem;font-weight:700;cursor:pointer;min-height:52px}
+.mat-note{font-size:.9rem}
+@media (prefers-color-scheme:dark){
+.mat-choice.mat-ok{background:#14351f;color:#b7e4c7;border-color:#40916c}
+.mat-choice.mat-ng{background:#3d1717;color:#f5c2c2;border-color:#c0392b}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--exam">
+<div class="hb-bar"><a class="hb-brand" href="/"><img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
+      <span class="brand-text">ぱぐおと資格<small>tools.pug-o.jp</small></span></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">自作単語帳</span><span class="hb-p-short">単語帳</span></a><a href="/shikaku/"><span class="hb-p-full">資格一覧・解説</span><span class="hb-p-short">資格一覧</span></a><a href="/study/"><span class="hb-p-full">一問一答・単語カード</span><span class="hb-p-short">一問一答</span></a><a href="/game/"><span class="hb-p-full">合格への道</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/search.html">🔍 サイト内検索</a><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/shikaku/">資格一覧・解説</a><a href="/study/">一問一答・単語カード</a><a href="/game/">合格への道</a><a href="/column/">コラム</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://ai.pug-o.jp/">AIぱぐお</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/shikaku/">資格紹介一覧</a> ＞ <a href="/kenchikushi/">建築士</a> ＞ <span aria-current="page">建築士 構造・環境 計算ドリル</span></nav>
+<section class="hub-head">
+<p class="hub-eyebrow">演習問題</p>
+<h1>建築士 構造・環境 計算ドリル</h1>
+<p class="lead">一級建築士試験を主対象に、構造12問・環境8問の計算問題を数値替えで出題します。選択肢を押すと判定し、計算手順の表付きで解説します。</p>
+</section>
+<section class="mat-points"><h2>要点</h2><ul><li>一級建築士試験を主対象とした計算ドリルです（構造・環境）。</li><li>構造は荷重から応力度・たわみまでの流れを、環境は単位を確認しながら解きます。</li><li>スパンの2乗・3乗で効く量（モーメント・たわみ）は、数値の大きさの感覚もあわせて押さえます。</li></ul></section>
+<ul class="mat-toc"><li><a href="#q1">進め方</a></li><li><a href="#q1">問題一覧</a></li><li><a href="#q20">よくある質問</a></li></ul>
+<section><h2>計算ドリルの進め方</h2><p>このページは一級建築士試験を主対象とした、構造と環境の計算ドリルです。数値を替えた自作問題を20問出題します。構造は「荷重→反力→モーメント→応力度・たわみ」の流れ、環境は単位と式の意味を確認しながら解きましょう。法令上の数値基準そのものではなく、計算の手順を身に付けるための演習です。</p></section>
+<p class="mat-score" id="mat-score">回答済み 0問</p>
+<article class="mat-q" data-answer="1" id="q1"><h3>問1<span class="mat-tag">構造</span></h3><div class="mat-stem"><p>スパン6mの単純梁の中央に集中荷重40kNが作用するとき、最大曲げモーメントはいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　30kN·m</button><button type="button" class="mat-choice" data-i="1">イ　60kN·m</button><button type="button" class="mat-choice" data-i="2">ウ　120kN·m</button><button type="button" class="mat-choice" data-i="3">エ　240kN·m</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　60kN·m</strong></p><p>中央集中荷重の最大曲げモーメントはM＝PL/4＝40×6÷4＝60kN·mです。支点反力は左右とも20kNです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>支点反力</td><td>40÷2</td><td>20kN</td></tr><tr><td>Mmax</td><td>40×6÷4</td><td>60kN·m</td></tr></tbody></table></div></details></article>
+<article class="mat-q" data-answer="1" id="q2"><h3>問2<span class="mat-tag">構造</span></h3><div class="mat-stem"><p>スパン8mの単純梁に等分布荷重2kN/mが作用するとき、最大曲げモーメントはいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　8kN·m</button><button type="button" class="mat-choice" data-i="1">イ　16kN·m</button><button type="button" class="mat-choice" data-i="2">ウ　32kN·m</button><button type="button" class="mat-choice" data-i="3">エ　64kN·m</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　16kN·m</strong></p><p>M＝wL²/8＝2×8²÷8＝16kN·mです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>全荷重</td><td>2×8</td><td>16kN</td></tr><tr><td>Mmax</td><td>2×64÷8</td><td>16kN·m</td></tr></tbody></table></div><p>スパンの2乗で効くため、スパンが2倍になるとモーメントは4倍になります。</p></details></article>
+<article class="mat-q" data-answer="2" id="q3"><h3>問3<span class="mat-tag">構造</span></h3><div class="mat-stem"><p>長さ3mの片持ち梁の先端に集中荷重10kNが作用するとき、固定端の曲げモーメントの大きさはいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　10kN·m</button><button type="button" class="mat-choice" data-i="1">イ　15kN·m</button><button type="button" class="mat-choice" data-i="2">ウ　30kN·m</button><button type="button" class="mat-choice" data-i="3">エ　90kN·m</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　30kN·m</strong></p><p>M＝P×L＝10×3＝30kN·mです。せん断力は全長にわたって10kNで一定です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>固定端モーメント</td><td>10×3</td><td>30kN·m</td></tr></tbody></table></div></details></article>
+<button type="button" class="mat-more" id="mat-more">もっと見る（残り17問）</button>
+<article class="mat-q mat-hidden" data-answer="1" id="q4"><h3>問4<span class="mat-tag">構造</span></h3><div class="mat-stem"><p>幅200mm、せい300mmの長方形断面の断面係数Zはいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　1.5×10⁶mm³</button><button type="button" class="mat-choice" data-i="1">イ　3.0×10⁶mm³</button><button type="button" class="mat-choice" data-i="2">ウ　4.5×10⁶mm³</button><button type="button" class="mat-choice" data-i="3">エ　6.0×10⁶mm³</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　3.0×10⁶mm³</strong></p><p>Z＝bh²/6＝200×300²÷6＝3.0×10⁶mm³です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>Z</td><td>200×90000÷6</td><td>3.0×10⁶mm³</td></tr></tbody></table></div><p>せいの2乗で効くため、せいを増やす方が曲げに強くなります。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q5"><h3>問5<span class="mat-tag">構造</span></h3><div class="mat-stem"><p>断面係数3.0×10⁶mm³の梁に曲げモーメント60kN·mが作用するとき、最大曲げ応力度はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　2N/mm²</button><button type="button" class="mat-choice" data-i="1">イ　20N/mm²</button><button type="button" class="mat-choice" data-i="2">ウ　60N/mm²</button><button type="button" class="mat-choice" data-i="3">エ　180N/mm²</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　20N/mm²</strong></p><p>σ＝M/Z。60kN·m＝60×10⁶N·mmなので、60×10⁶÷3.0×10⁶＝20N/mm²です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>単位換算</td><td>60kN·m</td><td>60×10⁶N·mm</td></tr><tr><td>σ</td><td>60×10⁶÷3.0×10⁶</td><td>20N/mm²</td></tr></tbody></table></div><p>kN·mとN·mmの換算（1kN·m＝10⁶N·mm）が要点です。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q6"><h3>問6<span class="mat-tag">構造</span></h3><div class="mat-stem"><p>幅200mm、せい300mmの長方形断面の断面二次モーメントIはいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　150×10⁶mm⁴</button><button type="button" class="mat-choice" data-i="1">イ　300×10⁶mm⁴</button><button type="button" class="mat-choice" data-i="2">ウ　450×10⁶mm⁴</button><button type="button" class="mat-choice" data-i="3">エ　900×10⁶mm⁴</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　450×10⁶mm⁴</strong></p><p>I＝bh³/12＝200×300³÷12＝450×10⁶mm⁴です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>I</td><td>200×27×10⁶÷12</td><td>450×10⁶mm⁴</td></tr></tbody></table></div><p>たわみはIに反比例します。せいを2倍にするとIは8倍になります。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q7"><h3>問7<span class="mat-tag">構造</span></h3><div class="mat-stem"><p>300mm×300mmの柱に軸力600kNが作用するとき、圧縮応力度に最も近いのはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　2.0N/mm²</button><button type="button" class="mat-choice" data-i="1">イ　6.7N/mm²</button><button type="button" class="mat-choice" data-i="2">ウ　20N/mm²</button><button type="button" class="mat-choice" data-i="3">エ　67N/mm²</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　6.7N/mm²</strong></p><p>断面積は300×300＝90,000mm²。σ＝600,000÷90,000≒6.7N/mm²です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>断面積</td><td>300×300</td><td>90,000mm²</td></tr><tr><td>σ</td><td>600,000÷90,000</td><td>約6.7N/mm²</td></tr></tbody></table></div></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q8"><h3>問8<span class="mat-tag">構造</span></h3><div class="mat-stem"><p>300mm×300mmの正方形断面の柱（座屈長さ3,000mm）の細長比に最も近いのはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　10</button><button type="button" class="mat-choice" data-i="1">イ　17</button><button type="button" class="mat-choice" data-i="2">ウ　35</button><button type="button" class="mat-choice" data-i="3">エ　100</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　35</strong></p><p>断面二次半径i＝√(I/A)。正方形ではi＝辺長/√12＝300÷3.464≒86.6mm。細長比λ＝座屈長さ/i＝3000÷86.6≒35です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>i</td><td>300÷√12</td><td>約86.6mm</td></tr><tr><td>λ</td><td>3000÷86.6</td><td>約35</td></tr></tbody></table></div><p>細長比が大きいほど座屈しやすくなります。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q9"><h3>問9<span class="mat-tag">構造</span></h3><div class="mat-stem"><p>スパン4m、高さ2mの単純トラスの中央上弦節点に鉛直荷重20kNが作用する。支点反力はいくらか（左右対称とする）。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　5kN</button><button type="button" class="mat-choice" data-i="1">イ　10kN</button><button type="button" class="mat-choice" data-i="2">ウ　20kN</button><button type="button" class="mat-choice" data-i="3">エ　40kN</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　10kN</strong></p><p>対称なので反力は左右に半分ずつ、20÷2＝10kNです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>左反力</td><td>20÷2</td><td>10kN</td></tr><tr><td>右反力</td><td>20÷2</td><td>10kN</td></tr></tbody></table></div><p>部材力は節点法で、力のつり合いから順に求めます。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q10"><h3>問10<span class="mat-tag">構造</span></h3><div class="mat-stem"><p>地震層せん断力係数Ci＝Z・Rt・Ai・C0で、Z＝1.0、Rt＝1.0、Ai＝1.2、C0＝0.2のとき、Ciはいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　0.12</button><button type="button" class="mat-choice" data-i="1">イ　0.20</button><button type="button" class="mat-choice" data-i="2">ウ　0.24</button><button type="button" class="mat-choice" data-i="3">エ　0.40</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　0.24</strong></p><p>Ci＝1.0×1.0×1.2×0.2＝0.24です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>係数</th><th>値</th><th>意味</th></tr></thead><tbody><tr><td>Z</td><td>1.0</td><td>地震地域係数</td></tr><tr><td>Rt</td><td>1.0</td><td>振動特性係数</td></tr><tr><td>Ai</td><td>1.2</td><td>高さ方向の分布係数</td></tr><tr><td>C0</td><td>0.2</td><td>標準せん断力係数</td></tr><tr><td>Ci</td><td>0.24</td><td>積</td></tr></tbody></table></div><p>各係数の意味は建築基準法施行令の規定に基づきます。数値は問題文で与えた条件です。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="0" id="q11"><h3>問11<span class="mat-tag">構造</span></h3><div class="mat-stem"><p>剛比4の部材Aと剛比6の部材Bが集まる節点で、分配率はそれぞれいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　A：0.4、B：0.6</button><button type="button" class="mat-choice" data-i="1">イ　A：0.6、B：0.4</button><button type="button" class="mat-choice" data-i="2">ウ　A：0.5、B：0.5</button><button type="button" class="mat-choice" data-i="3">エ　A：0.25、B：0.75</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ア　A：0.4、B：0.6</strong></p><p>分配率は剛比の比で分けます。Aは4÷(4＋6)＝0.4、Bは6÷10＝0.6です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>部材</th><th>計算</th><th>分配率</th></tr></thead><tbody><tr><td>A</td><td>4÷10</td><td>0.4</td></tr><tr><td>B</td><td>6÷10</td><td>0.6</td></tr></tbody></table></div><p>分配率の合計は1になります。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q12"><h3>問12<span class="mat-tag">構造</span></h3><div class="mat-stem"><p>長さ3,000mmの片持ち梁の先端に10kNの荷重が作用する。E＝200,000N/mm²、I＝450×10⁶mm⁴のとき、先端のたわみに最も近いのはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　0.1mm</button><button type="button" class="mat-choice" data-i="1">イ　1.0mm</button><button type="button" class="mat-choice" data-i="2">ウ　10mm</button><button type="button" class="mat-choice" data-i="3">エ　100mm</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　1.0mm</strong></p><p>δ＝PL³/(3EI)＝10,000×3,000³÷(3×200,000×450×10⁶)＝1.0mmです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>PL³</td><td>10⁴×2.7×10¹⁰</td><td>2.7×10¹⁴</td></tr><tr><td>3EI</td><td>3×2×10⁵×4.5×10⁸</td><td>2.7×10¹⁴</td></tr><tr><td>δ</td><td>割り算</td><td>1.0mm</td></tr></tbody></table></div><p>たわみは長さの3乗で増えるため、スパンが2倍になると8倍になります。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q13"><h3>問13<span class="mat-tag">環境</span></h3><div class="mat-stem"><p>壁の熱抵抗の合計が、表面熱伝達抵抗を含めて0.71m²·K/Wのとき、熱貫流率Uに最も近いのはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　0.71W/(m²·K)</button><button type="button" class="mat-choice" data-i="1">イ　1.4W/(m²·K)</button><button type="button" class="mat-choice" data-i="2">ウ　2.8W/(m²·K)</button><button type="button" class="mat-choice" data-i="3">エ　7.1W/(m²·K)</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　1.4W/(m²·K)</strong></p><p>U＝1÷熱抵抗の合計＝1÷0.71≒1.4W/(m²·K)です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>U</td><td>1÷0.71</td><td>約1.4W/(m²·K)</td></tr></tbody></table></div><p>Uが小さいほど熱が伝わりにくく、断熱性能が高いことを表します。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q14"><h3>問14<span class="mat-tag">環境</span></h3><div class="mat-stem"><p>室内のCO₂発生量が0.02m³/h、外気のCO₂濃度が0.04％、室内の許容濃度を0.10％とするとき、必要換気量に最も近いのはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　20m³/h</button><button type="button" class="mat-choice" data-i="1">イ　33m³/h</button><button type="button" class="mat-choice" data-i="2">ウ　50m³/h</button><button type="button" class="mat-choice" data-i="3">エ　200m³/h</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　33m³/h</strong></p><p>Q＝M/(Cs－Co)。濃度を割合に直すとCs＝0.0010、Co＝0.0004。Q＝0.02÷0.0006≒33m³/hです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>濃度差</td><td>0.0010－0.0004</td><td>0.0006</td></tr><tr><td>Q</td><td>0.02÷0.0006</td><td>約33m³/h</td></tr></tbody></table></div><p>％のまま割らないことが要点です。許容濃度の数値は問題文で与えた条件です。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q15"><h3>問15<span class="mat-tag">環境</span></h3><div class="mat-stem"><p>室容積50m³の部屋に150m³/hの換気を行うとき、換気回数はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　0.33回/h</button><button type="button" class="mat-choice" data-i="1">イ　1回/h</button><button type="button" class="mat-choice" data-i="2">ウ　3回/h</button><button type="button" class="mat-choice" data-i="3">エ　30回/h</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　3回/h</strong></p><p>換気回数＝換気量÷室容積＝150÷50＝3回/hです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>換気回数</td><td>150÷50</td><td>3回/h</td></tr></tbody></table></div></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q16"><h3>問16<span class="mat-tag">環境</span></h3><div class="mat-stem"><p>光束3,000lmの照明器具10台を、床面積50m²の室に設置する。照明率0.6、保守率0.8のとき、平均照度に最も近いのはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　144lx</button><button type="button" class="mat-choice" data-i="1">イ　240lx</button><button type="button" class="mat-choice" data-i="2">ウ　288lx</button><button type="button" class="mat-choice" data-i="3">エ　600lx</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　288lx</strong></p><p>E＝F×N×U×M/A＝3,000×10×0.6×0.8÷50＝288lxです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>全光束</td><td>3,000×10</td><td>30,000lm</td></tr><tr><td>×照明率×保守率</td><td>30,000×0.48</td><td>14,400lm</td></tr><tr><td>÷面積</td><td>14,400÷50</td><td>288lx</td></tr></tbody></table></div></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q17"><h3>問17<span class="mat-tag">環境</span></h3><div class="mat-stem"><p>室容積200m³、吸音力の合計40m²の室の残響時間（セイビンの式）に最も近いのはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　0.4秒</button><button type="button" class="mat-choice" data-i="1">イ　0.8秒</button><button type="button" class="mat-choice" data-i="2">ウ　1.6秒</button><button type="button" class="mat-choice" data-i="3">エ　3.2秒</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　0.8秒</strong></p><p>T＝0.161V/A＝0.161×200÷40≒0.8秒です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>T</td><td>0.161×200÷40</td><td>約0.8秒</td></tr></tbody></table></div><p>吸音力が増えるほど残響時間は短くなります。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q18"><h3>問18<span class="mat-tag">環境</span></h3><div class="mat-stem"><p>同じ音圧レベルの音源が2つあるとき、合成した音圧レベルは、1つの場合に比べて約何dB大きくなるか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　約1dB</button><button type="button" class="mat-choice" data-i="1">イ　約3dB</button><button type="button" class="mat-choice" data-i="2">ウ　約6dB</button><button type="button" class="mat-choice" data-i="3">エ　約10dB</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　約3dB</strong></p><p>音のエネルギーが2倍になるので、10×log₁₀2≒3dB増えます。たとえば60dB＋60dB＝約63dBです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>組み合わせ</th><th>合成レベル</th></tr></thead><tbody><tr><td>60dB＋60dB</td><td>約63dB</td></tr><tr><td>60dB＋50dB</td><td>約60.4dB</td></tr></tbody></table></div><p>dB同士をそのまま足すことはできません。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q19"><h3>問19<span class="mat-tag">環境</span></h3><div class="mat-stem"><p>高さ10mの建物の影の長さは、太陽高度が45°のとき何mか（平坦な地面とする）。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　5m</button><button type="button" class="mat-choice" data-i="1">イ　10m</button><button type="button" class="mat-choice" data-i="2">ウ　14m</button><button type="button" class="mat-choice" data-i="3">エ　20m</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　10m</strong></p><p>影の長さ＝高さ÷tan（太陽高度）＝10÷tan45°＝10÷1＝10mです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>太陽高度</th><th>tan</th><th>影の長さ</th></tr></thead><tbody><tr><td>45°</td><td>1.0</td><td>10m</td></tr><tr><td>約26.6°</td><td>0.5</td><td>20m</td></tr></tbody></table></div><p>太陽高度が低いほど影は長くなります。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q20"><h3>問20<span class="mat-tag">環境</span></h3><div class="mat-stem"><p>室内のある点の照度が300lx、屋外の全天空照度が10,000lxのとき、昼光率はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　0.3％</button><button type="button" class="mat-choice" data-i="1">イ　3％</button><button type="button" class="mat-choice" data-i="2">ウ　30％</button><button type="button" class="mat-choice" data-i="3">エ　33％</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　3％</strong></p><p>昼光率＝室内照度÷屋外照度×100＝300÷10,000×100＝3％です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>昼光率</td><td>300÷10,000×100</td><td>3％</td></tr></tbody></table></div><p>昼光率は直射日光を除いた天空光に対する割合で表します。</p></details></article>
+<section class="faq-box"><h2>よくある質問</h2><dl><dt>このドリルは建築士の何級を対象にしていますか？</dt><dd>一級建築士試験を主対象としています。構造と環境の計算の基礎を、数値を替えた問題で繰り返し確認するためのページです。</dd><dt>計算問題で間違えやすい点は何ですか？</dt><dd>単位の換算（kN·mとN·mm、％と割合）が多い点です。また、モーメントはスパンの2乗、たわみは3乗で効くため、公式の指数を取り違えないことも大切です。</dd><dt>このページの問題は過去問ですか？</dt><dd>いいえ。出題範囲に沿って数値を替えた自作問題です。法令の条文や公式の出題範囲とあわせて使うことをおすすめします。</dd></dl></section>
+<section><h2>関連ページ</h2><ul><li><a href="/kenchikushi/">建築士とは（試験制度・合格率）</a></li><li><a href="/kenchikushi/words/kozo-a.html">構造の単語カード</a></li><li><a href="/kenchikushi/words/kankyo-a.html">環境の単語カード</a></li></ul><details class="more-list"><summary>もっと見る</summary><ul><li><a href="/kenchikushi/words/horei-a.html">法規の単語カード</a></li><li><a href="/kenchikushi/shiken-nittei/">試験日程</a></li><li><a href="/wordbook/">自作単語帳</a></li><li><a href="/study/">一問一答・単語カード</a></li></ul></details></section>
+</div>
+</main>
+<aside class="source-note"><p>出典：出題範囲は<a href="https://www.jaeic.or.jp/" target="_blank" rel="noopener">公益財団法人建築技術教育普及センター</a>の公表する一級建築士試験の範囲に沿い、係数等の考え方は建築基準法令の規定に基づきます。問題・解説は自作です。｜最終更新：2026年12月26日</p></aside>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>／<a href="https://pug-o.jp/terms/">利用規約</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <nav class="footer-nav" aria-label="姉妹サイト">
+      姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://ai.pug-o.jp/">AIぱぐお</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>
+    ／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+var qs=document.querySelectorAll('.mat-q');var done={},score=0;
+var scoreEl=document.getElementById('mat-score');
+function upd(){if(scoreEl){scoreEl.textContent='回答済み '+Object.keys(done).length+' / '+qs.length+'問　正解 '+score+'問';}}
+qs.forEach(function(q,qi){
+ var ans=parseInt(q.getAttribute('data-answer'),10);
+ var res=q.querySelector('.mat-result');
+ var exp=q.querySelector('.mat-exp');
+ q.querySelectorAll('.mat-choice').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   var i=parseInt(btn.getAttribute('data-i'),10);
+   q.querySelectorAll('.mat-choice').forEach(function(b){b.classList.remove('mat-ok','mat-ng');});
+   var correctBtn=q.querySelector('.mat-choice[data-i="'+ans+'"]');
+   if(correctBtn){correctBtn.classList.add('mat-ok');}
+   if(i===ans){res.textContent='正解です。解説で手順を確認しましょう。';}
+   else{btn.classList.add('mat-ng');res.textContent='不正解です。正解の選択肢と解説を確認しましょう。';}
+   if(!(qi in done)){done[qi]=(i===ans);if(i===ans){score++;}upd();}
+   if(exp){exp.open=true;}
+  });
+ });
+});
+var more=document.getElementById('mat-more');
+if(more){more.addEventListener('click',function(){
+ document.querySelectorAll('.mat-q.mat-hidden,.mat-case.mat-hidden').forEach(function(el){el.classList.remove('mat-hidden');});
+ more.remove();
+});}
+upd();
+})();
+</script>
+</body>
+</html>
