@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#412a68">
+<title>基本情報技術者 科目Bトレース表の作り方と境界値の確認｜ぱぐおと資格</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "資格紹介一覧", "item": "https://tools.pug-o.jp/shikaku/"}, {"@type": "ListItem", "position": 3, "name": "基本情報技術者", "item": "https://tools.pug-o.jp/kihonjoho/"}, {"@type": "ListItem", "position": 4, "name": "基本情報技術者 科目Bトレース表の作り方と境界値の確認", "item": "https://tools.pug-o.jp/kihonjoho/kamoku-b-trace-tejun.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "科目Bは単語カードだけで対策できますか？", "acceptedAnswer": {"@type": "Answer", "text": "用語の理解には役立ちますが、プログラムを追う力はトレース表を使った演習で身につきます。カードと演習を組み合わせてください。"}}, {"@type": "Question", "name": "トレースで最初に確認することは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "繰返しの終了条件と、配列の添字の範囲です。ここを取り違えると最後までずれます。"}}]}]}</script>
+<meta name="description" content="科目Bの擬似言語をトレース表で追う手順と、境界値で選択肢を絞る観点を解説します。演習問題ページと組み合わせて使えます。">
+<link rel="canonical" href="https://tools.pug-o.jp/kihonjoho/kamoku-b-trace-tejun.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおと資格">
+<meta property="og:title" content="基本情報技術者 科目Bトレース表の作り方と境界値の確認｜ぱぐおと資格">
+<meta property="og:description" content="科目Bの擬似言語をトレース表で追う手順と、境界値で選択肢を絞る観点を解説します。演習問題ページと組み合わせて使えます。">
+<meta property="og:url" content="https://tools.pug-o.jp/kihonjoho/kamoku-b-trace-tejun.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css?v=20261220a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<style>
+.exp-points{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0}
+.exp-points h2{margin:0 0 8px;font-size:1.05rem;border:none;padding:0}
+.exp-points ul{margin:0;padding-left:1.2em}
+.exp-toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;list-style:none}
+.exp-toc a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--bg-soft)}
+.exp-table-wrap{overflow-x:auto;margin:10px 0}
+table.exp-table{border-collapse:collapse;min-width:70%}
+table.exp-table th,table.exp-table td{border:1px solid var(--line);padding:6px 10px;text-align:left;color:var(--ink)}
+table.exp-table th{background:var(--bg-soft)}
+.exp-note{background:var(--bg-soft);color:var(--ink);border-left:4px solid var(--line);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0}
+.exp-faq h3{margin-top:1em}
+@media(max-width:640px){table.exp-table{min-width:100%;font-size:.92rem}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--exam">
+<div class="hb-bar"><a class="hb-brand" href="/"><img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
+      <span class="brand-text">ぱぐおと資格<small>tools.pug-o.jp</small></span></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">自作単語帳</span><span class="hb-p-short">単語帳</span></a><a href="/shikaku/"><span class="hb-p-full">資格一覧・解説</span><span class="hb-p-short">資格一覧</span></a><a href="/study/"><span class="hb-p-full">一問一答・単語カード</span><span class="hb-p-short">一問一答</span></a><a href="/game/"><span class="hb-p-full">合格への道</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/search.html">🔍 サイト内検索</a><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/shikaku/">資格一覧・解説</a><a href="/study/">一問一答・単語カード</a><a href="/game/">合格への道</a><a href="/column/">コラム</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://ai.pug-o.jp/">AIぱぐお</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+<main id="main">
+<div class="wrap">
+  <div class="wb-return-bar"><button type="button" class="wb-return-btn" data-wb-return>← 単語帳に戻る</button><span>別タブで開いた場合は、このタブを閉じて学習中のカードに戻ります</span></div>
+  <nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/shikaku/">資格紹介一覧</a> ＞ <a href="/kihonjoho/">基本情報技術者</a> ＞ <span aria-current="page">基本情報技術者 科目Bトレース表の作り方と境界値の確認</span></nav>
+  <section class="hub-head">
+    <p class="hub-eyebrow">基本情報技術者｜科目B解説</p>
+    <h1>基本情報技術者 科目Bトレース表の作り方と境界値の確認</h1>
+    <p class="lead">科目Bは知識の暗記だけでは解けず、変数の変化を表で追う手順が要ります。代入のたびに値を書き換え、繰返しの終了条件と配列の添字範囲を先に確認します。</p>
+  </section>
+<aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは育成ゲーム「合格への道」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a> <a href="/kihonjoho/words/gijigengo.html" style="display:inline-block;background:#fff;color:#5b3a8e;border:2px solid #5b3a8e;border-radius:999px;padding:8px 20px;font-weight:700;text-decoration:none">基本情報技術者の単語カードで覚える</a></p></aside>
+  <section class="exp-points"><h2>要点</h2><ul><li>変数ごとに列を作り、代入のたびに新しい行へ値を書きます。</li><li>繰返しの終了条件と配列の添字範囲（0始まりか1始まりか）を最初に押さえます。</li><li>境界値（0・最大値・空・要素1個）を代入すると選択肢の差が見えます。</li></ul></section>
+  <h2>目次</h2>
+  <ol class="exp-toc"><li><a href="#sec-1">トレース表の手順</a></li><li><a href="#sec-2">境界値で確かめる</a></li><li><a href="#sec-3">セキュリティ事例の観点</a></li><li><a href="#faq">よくある質問</a></li></ol>
+<section class="cluster-term" id="sec-1"><h2>トレース表の手順</h2><ol><li>変数ごとに列を作る</li><li>代入のたびに新しい行へ値を書く（上書きしない）</li><li>繰返しは条件判定の回数と終了条件を確認する</li><li>配列は添字が0始まりか1始まりかを最初に押さえる</li></ol><p>行を分けることで「いつの値か」が混ざらなくなります。ループが長くなる場合は、変化する変数だけを書く形に絞ると時間を節約できます。</p></section><section class="cluster-term" id="sec-2"><h2>境界値で確かめる</h2><p>0、最大値、空の配列、要素が1個の場合を代入すると、選択肢の差が見えやすくなります。「以下」と「未満」の違いで繰返し回数が変わる点に注意します。選択肢が数値の並びで分かれる問題では、境界の1回分だけ手で追うと誤答肢を落とせます。</p></section><section class="cluster-term" id="sec-3"><h2>セキュリティ事例の観点</h2><p>科目Bのセキュリティ問題では、脅威の入口（認証・権限・ログ・バックアップ）を特定し、影響範囲を限定する対策を優先します。最小権限、多要素認証、ログの保全、復旧手順の確認が柱です。事例文の「いつ・何が起きたか」を時系列に並べると、対策の優先順位が見えます。</p></section>
+  <section class="exp-faq" id="faq"><h2>よくある質問</h2><h3>科目Bは単語カードだけで対策できますか？</h3><p>用語の理解には役立ちますが、プログラムを追う力はトレース表を使った演習で身につきます。カードと演習を組み合わせてください。</p><h3>トレースで最初に確認することは何ですか？</h3><p>繰返しの終了条件と、配列の添字の範囲です。ここを取り違えると最後までずれます。</p></section>
+  <section><h2>あわせて確認する</h2><ul><li><a href="/kihonjoho/">基本情報技術者の紹介と単語カード</a></li><li><a href="/kihonjoho/kamoku-b-trace.html">科目B トレース表付き演習</a></li><li><a href="/wordbook/">自作単語帳</a></li></ul></section>
+</div>
+</main>
+<aside class="source-note"><p>出典：<a href="https://www.ipa.go.jp/shiken/kubun/fe.html" target="_blank" rel="noopener">独立行政法人情報処理推進機構（IPA）基本情報技術者試験</a>｜最終更新：2026年12月26日</p></aside>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>／<a href="https://pug-o.jp/terms/">利用規約</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <nav class="footer-nav" aria-label="姉妹サイト">
+      姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://ai.pug-o.jp/">AIぱぐお</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>
+    ／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('[data-wb-return]').forEach(function(b){b.addEventListener('click',function(){
+  try{window.close();}catch(e){}
+  setTimeout(function(){location.href='/wordbook/';},350); });});
+</script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
