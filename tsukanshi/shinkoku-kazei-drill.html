@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#412a68">
+<title>通関士 申告書作成・課税価格計算ドリル20問｜関税定率法第4条・端数処理｜ぱぐおと資格</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "資格紹介一覧", "item": "https://tools.pug-o.jp/shikaku/"}, {"@type": "ListItem", "position": 3, "name": "通関士", "item": "https://tools.pug-o.jp/tsukanshi/"}, {"@type": "ListItem", "position": 4, "name": "申告書作成・課税価格計算ドリル", "item": "https://tools.pug-o.jp/tsukanshi/shinkoku-kazei-drill.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "課税価格とCIF価格は同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "近い考え方ですが同じではありません。課税価格は現実支払価格に加算要素を加えた取引価格であり、仲介料やロイヤルティなどCIF価格に含まれない費用も加算される場合があります。"}}, {"@type": "Question", "name": "端数処理で一番間違えやすい点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "消費税の課税標準に「切り捨て前の課税価格」を使う点です。関税の課税標準として切り捨てた額をそのまま使うと、消費税額がずれてしまいます。"}}, {"@type": "Question", "name": "このドリルの税率は実際の申告に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えません。税率は品目・原産地・協定の適用で変わり、為替換算には税関公示レートを使います。本ドリルは計算の型を身につけるための学習用です。"}}]}]}</script>
+<meta name="description" content="通関士試験の申告書作成・課税価格計算を鍛えるオリジナルドリル20問。関税定率法第4条の加算要素、課税価格・関税額・輸入消費税の端数処理、為替換算、従量税、修正申告まで条件と検算付きで練習できます。">
+<link rel="canonical" href="https://tools.pug-o.jp/tsukanshi/shinkoku-kazei-drill.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ぱぐおと資格">
+<meta property="og:title" content="通関士 申告書作成・課税価格計算ドリル20問｜関税定率法第4条・端数処理｜ぱぐおと資格">
+<meta property="og:description" content="通関士試験の申告書作成・課税価格計算を鍛えるオリジナルドリル20問。関税定率法第4条の加算要素、課税価格・関税額・輸入消費税の端数処理、為替換算、従量税、修正申告まで条件と検算付きで練習できます。">
+<meta property="og:url" content="https://tools.pug-o.jp/tsukanshi/shinkoku-kazei-drill.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css?v=20261220a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+
+<style>
+.mat-youten{background:#f3eefc;color:#26231f;border:1px solid #cdbce8;border-left:6px solid #5b3a8e;border-radius:10px;padding:12px 16px;margin:14px 0;line-height:1.7}
+.mat-youten a{color:#412a68;font-weight:900}
+.mat-cond{overflow-x:auto;margin:0 0 18px}
+.mat-cond table{border-collapse:collapse;min-width:520px;width:100%;font-size:.95rem}
+.mat-cond th,.mat-cond td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.mat-cond th{background:var(--bg-soft);color:var(--ink)}
+.mat-q{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 18px;background:var(--bg)}
+.mat-q h3{margin-top:0}
+.mat-tag{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:0 6px 8px 0;color:var(--muted)}
+.mat-opts{list-style:none;padding:0;margin:10px 0}
+.mat-opts li{margin:8px 0}
+.mat-opt{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;line-height:1.6;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg-soft);color:var(--ink)}
+.mat-opt:hover{border-color:#5b3a8e}
+.mat-opt.is-correct{background:#e6f4ea;color:#14532d;border-color:#2e7d32;font-weight:700}
+.mat-opt.is-wrong{background:#fdecea;color:#7f1d1d;border-color:#b3261e}
+.mat-expl{display:none;border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.mat-expl.open{display:block}
+.mat-score{position:sticky;bottom:12px;background:#412a68;color:#fff;border-radius:999px;padding:8px 18px;text-align:center;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);margin:18px 0}
+@media (prefers-color-scheme:dark){.mat-opt.is-correct{background:#173d24;color:#c8f0d4}.mat-opt.is-wrong{background:#4a1d1d;color:#ffd7d4}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--exam">
+<div class="hb-bar"><a class="hb-brand" href="/"><img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
+      <span class="brand-text">ぱぐおと資格<small>tools.pug-o.jp</small></span></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">自作単語帳</span><span class="hb-p-short">単語帳</span></a><a href="/shikaku/"><span class="hb-p-full">資格一覧・解説</span><span class="hb-p-short">資格一覧</span></a><a href="/study/"><span class="hb-p-full">一問一答・単語カード</span><span class="hb-p-short">一問一答</span></a><a href="/game/"><span class="hb-p-full">合格への道</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/search.html">🔍 サイト内検索</a><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/shikaku/">資格一覧・解説</a><a href="/study/">一問一答・単語カード</a><a href="/game/">合格への道</a><a href="/column/">コラム</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://ai.pug-o.jp/">AIぱぐお</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/shikaku/">資格紹介一覧</a> ＞ <a href="/tsukanshi/">通関士</a> ＞ <span aria-current="page">申告書作成・課税価格計算ドリル</span></nav>
+<section class="hub-head">
+  <p class="hub-eyebrow">通関士・別教材（計算ドリル）</p>
+  <h1>通関士 申告書作成・課税価格計算ドリル</h1>
+  <p class="lead">通関実務の計算は、課税価格の組み立て（何を足し、何を足さないか）と端数処理の順番で決まります。関税定率法第4条を土台に、オリジナル問題20問で申告書の数字を最後まで検算します。</p>
+  <div class="mat-youten"><p style="margin:0"><strong>要点</strong>　課税価格＝現実支払価格＋加算要素（輸入港までの運賃・保険料、仲介料、容器・包装費、無償提供材料、ロイヤルティ等）。端数は、課税標準は1,000円未満切り捨て、税額は100円未満切り捨て。消費税の課税標準には切り捨て前の課税価格を使うことが最大の注意点です。</p></div>
+</section>
+<section>
+  <h2>計算の型（解く前に確認）</h2>
+  <p>課税価格の原則は関税定率法第4条第1項です。輸入貨物の課税価格は、現実支払価格（買手が売手に支払う価格）に、含まれていない限度で加算要素（輸入港までの運賃・保険料、仲介料、容器・包装費、無償提供された材料等の費用、ロイヤルティ、売手に帰属する収益）を加えた取引価格とされます。買付代理人への手数料や、輸入港到着後の国内運賃は加算しません。</p>
+  <div class="mat-cond"><table>
+    <tr><th>段階</th><th>端数処理</th></tr>
+    <tr><td>関税の課税標準（課税価格）</td><td>1,000円未満切り捨て</td></tr>
+    <tr><td>関税額</td><td>100円未満切り捨て</td></tr>
+    <tr><td>消費税の課税標準（切り捨て前の課税価格＋関税額＋内国消費税額）</td><td>1,000円未満切り捨て</td></tr>
+    <tr><td>消費税額（税率7.8%）</td><td>100円未満切り捨て</td></tr>
+    <tr><td>地方消費税額（消費税額×22/78）</td><td>100円未満切り捨て</td></tr>
+  </table></div>
+  <p>消費税の課税標準には「切り捨て前の課税価格」を使う点が最重要の落とし穴です。本演習の税率は問題文で与えたものを使い、実際の申告では品目・原産地ごとの税率表と税関公示レートを確認してください。</p>
+</section>
+<section>
+  <h2>演習問題（全20問・オリジナル問題）</h2>
+  <p>選択肢をタップ（クリック）すると、その場で正誤と解説が表示されます。問題文はすべて当サイト作成のオリジナルで、過去問題の転載ではありません。</p>
+  <div class="mat-score" id="mat-score" aria-live="polite"></div>
+<section class="mat-q" id="q1"><span class="mat-tag">課税価格・基本</span><h3>問1　FOB価格1,000,000円の貨物について、輸入港までの運賃80,000円、保険料5,000円が現実支払価格に含まれていない。課税価格はいくらか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．1,000,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">イ．1,080,000円</button></li><li><button type="button" class="mat-opt" data-correct="1">ウ．1,085,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．920,000円</button></li></ul><div class="mat-expl"><p><strong>正解：ウ</strong></p><p>輸入港までの運賃・保険料は加算要素です。1,000,000＋80,000＋5,000＝1,085,000円。検算：1,085,000−85,000＝1,000,000。</p></div></section><section class="mat-q" id="q2"><span class="mat-tag">加算要素・手数料</span><h3>問2　現実支払価格500,000円の貨物で、買手が仲介料10,000円と容器費用5,000円を別途負担した。課税価格はいくらか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．510,000円</button></li><li><button type="button" class="mat-opt" data-correct="1">イ．515,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．485,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．500,000円</button></li></ul><div class="mat-expl"><p><strong>正解：イ</strong></p><p>仲介料と通常の容器の費用は加算要素です。500,000＋10,000＋5,000＝515,000円。</p></div></section><section class="mat-q" id="q3"><span class="mat-tag">加算要素・買付代理</span><h3>問3　現実支払価格500,000円の貨物で、買手が自己の買付代理人への手数料20,000円を支払った。課税価格の扱いとして正しいものはどれか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．480,000円になる</button></li><li><button type="button" class="mat-opt" data-correct="0">イ．手数料の半額だけ加算する</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．520,000円になる</button></li><li><button type="button" class="mat-opt" data-correct="1">エ．買付代理人への手数料は加算要素から除かれるため500,000円のまま</button></li></ul><div class="mat-expl"><p><strong>正解：エ</strong></p><p>関税定率法第4条第1項第2号は、買付けに関し買手を代理する者への手数料を加算要素から除いています。仲介料（売手側の代理等）と区別するのが要点です。</p></div></section><section class="mat-q" id="q4"><span class="mat-tag">加算要素・ロイヤルティ</span><h3>問4　現実支払価格2,000,000円の貨物で、輸入取引の条件として商標権使用料（ロイヤルティ）100,000円を買手が別途支払う。課税価格はいくらか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="1">ア．2,100,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">イ．1,900,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．2,050,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．2,000,000円</button></li></ul><div class="mat-expl"><p><strong>正解：ア</strong></p><p>輸入取引をするために支払うロイヤルティは加算要素です。2,000,000＋100,000＝2,100,000円。</p></div></section><section class="mat-q" id="q5"><span class="mat-tag">加算要素・アシスト</span><h3>問5　買手が無償で提供した材料（評価額300,000円）を組み込んで製造された貨物を、現実支払価格1,700,000円で輸入する。課税価格はいくらか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="1">ア．2,000,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">イ．1,850,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．1,700,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．1,400,000円</button></li></ul><div class="mat-expl"><p><strong>正解：ア</strong></p><p>無償提供された材料の費用（アシスト）は加算要素です。1,700,000＋300,000＝2,000,000円。</p></div></section><section class="mat-q" id="q6"><span class="mat-tag">加算しない費用</span><h3>問6　現実支払価格1,000,000円（輸入港までの運賃・保険料込み）の貨物で、輸入港から国内倉庫までの運賃30,000円を買手が負担した。課税価格はいくらか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="1">ア．1,000,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">イ．970,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．1,015,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．1,030,000円</button></li></ul><div class="mat-expl"><p><strong>正解：ア</strong></p><p>加算されるのは輸入港に到着するまでの運賃等です。到着後の国内運賃は加算しません。課税価格は1,000,000円のままです。</p></div></section><section class="mat-q" id="q7"><span class="mat-tag">端数処理・関税額</span><h3>問7　課税価格612,345円、関税率8%の貨物の関税額はいくらか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．48,960円</button></li><li><button type="button" class="mat-opt" data-correct="1">イ．48,900円</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．49,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．48,987円</button></li></ul><div class="mat-expl"><p><strong>正解：イ</strong></p><p>課税標準は1,000円未満切り捨てで612,000円。612,000×8%＝48,960円、税額は100円未満切り捨てで48,900円。検算：612,000×0.08＝48,960。</p></div></section><section class="mat-q" id="q8"><span class="mat-tag">端数処理・消費税</span><h3>問8　課税価格612,345円、関税額48,900円の貨物について、消費税の課税標準はいくらか（内国消費税はないものとする）。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．612,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">イ．660,900円</button></li><li><button type="button" class="mat-opt" data-correct="1">ウ．661,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．661,245円</button></li></ul><div class="mat-expl"><p><strong>正解：ウ</strong></p><p>消費税の課税標準は切り捨て前の課税価格＋関税額＝612,345＋48,900＝661,245円を1,000円未満切り捨てて661,000円。切り捨て後の612,000円を使わない点が要点です。</p></div></section><section class="mat-q" id="q9"><span class="mat-tag">端数処理・消費税額</span><h3>問9　消費税の課税標準661,000円、税率7.8%の場合の消費税額はいくらか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．47,500円</button></li><li><button type="button" class="mat-opt" data-correct="0">イ．51,558円</button></li><li><button type="button" class="mat-opt" data-correct="1">ウ．51,500円</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．52,000円</button></li></ul><div class="mat-expl"><p><strong>正解：ウ</strong></p><p>661,000×7.8%＝51,558円、100円未満切り捨てで51,500円。検算：661,000×0.078＝51,558。</p></div></section><section class="mat-q" id="q10"><span class="mat-tag">端数処理・地方消費税</span><h3>問10　消費税額51,500円の場合の地方消費税額（消費税額×22/78、100円未満切り捨て）はいくらか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．11,330円</button></li><li><button type="button" class="mat-opt" data-correct="0">イ．51,500円</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．14,525円</button></li><li><button type="button" class="mat-opt" data-correct="1">エ．14,500円</button></li></ul><div class="mat-expl"><p><strong>正解：エ</strong></p><p>51,500×22÷78＝14,525.6…円、100円未満切り捨てで14,500円。納付税額は関税48,900＋消費税51,500＋地方消費税14,500＝114,900円となります。</p></div></section><section class="mat-q" id="q11"><span class="mat-tag">為替換算</span><h3>問11　仕入書価格10,000米ドル、税関公示レート1ドル＝150.25円の場合、円換算額と関税の課税標準の組み合わせとして正しいものはどれか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．1,500,000円・1,500,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">イ．150,250円・150,000円</button></li><li><button type="button" class="mat-opt" data-correct="1">ウ．1,502,500円・1,502,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．1,502,500円・1,503,000円</button></li></ul><div class="mat-expl"><p><strong>正解：ウ</strong></p><p>10,000×150.25＝1,502,500円。課税標準は1,000円未満切り捨てで1,502,000円です。四捨五入ではない点に注意してください。</p></div></section><section class="mat-q" id="q12"><span class="mat-tag">従量税</span><h3>問12　従量税率120円/kgの貨物500kgを輸入する。関税額はいくらか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．120,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">イ．41,667円</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．6,000円</button></li><li><button type="button" class="mat-opt" data-correct="1">エ．60,000円</button></li></ul><div class="mat-expl"><p><strong>正解：エ</strong></p><p>従量税は数量×税率です。500×120＝60,000円。価格ではなく数量が課税標準になります。</p></div></section><section class="mat-q" id="q13"><span class="mat-tag">複合税率</span><h3>問13　税率が「従価10%と従量80,000円のいずれか高い方」と定められた貨物で、課税価格の課税標準が1,000,000円の場合の関税額はいくらか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．90,000円</button></li><li><button type="button" class="mat-opt" data-correct="1">イ．100,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．180,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．80,000円</button></li></ul><div class="mat-expl"><p><strong>正解：イ</strong></p><p>従価税額は1,000,000×10%＝100,000円で、従量税額80,000円より高いため100,000円が関税額です。両方を計算して比べます。</p></div></section><section class="mat-q" id="q14"><span class="mat-tag">運賃の按分</span><h3>問14　同一船積みで品目A（価格600,000円）と品目B（価格400,000円）を輸入し、輸入港までの運賃合計100,000円を価格比で按分する。品目Aの課税価格はいくらか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．600,000円</button></li><li><button type="button" class="mat-opt" data-correct="1">イ．660,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．650,000円</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．700,000円</button></li></ul><div class="mat-expl"><p><strong>正解：イ</strong></p><p>価格比はA:B＝6:4なので、運賃のうちA分は100,000×6/10＝60,000円。課税価格は600,000＋60,000＝660,000円。Bは440,000円で合計1,100,000円と検算できます。</p></div></section><section class="mat-q" id="q15"><span class="mat-tag">変質・損傷</span><h3>問15　輸入貨物が輸送中に損傷し、課税価格の決定に当たり損傷による価値の減少が認められた。この扱いの根拠として正しいものはどれか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．関税法第70条（証明又は確認）</button></li><li><button type="button" class="mat-opt" data-correct="1">イ．関税定率法第4条の5（変質又は損傷に係る輸入貨物の課税価格の決定）</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．関税法第7条（申告）</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．関税定率法第3条（課税標準及び税率）</button></li></ul><div class="mat-expl"><p><strong>正解：イ</strong></p><p>変質・損傷した輸入貨物の課税価格は、関税定率法第4条の5により、損傷の程度に応じて減額して決定できます。申告時に損傷の事実を示す資料が必要です。</p></div></section><section class="mat-q" id="q16"><span class="mat-tag">評価方法の順序</span><h3>問16　取引価格による課税価格の決定ができない場合に、次に用いる方法として正しいものはどれか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．税関長が任意に決める</button></li><li><button type="button" class="mat-opt" data-correct="0">イ．国内販売価格に基づく方法を直ちに使う</button></li><li><button type="button" class="mat-opt" data-correct="1">ウ．同種又は類似の貨物に係る取引価格による方法（第4条の2）</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．製造原価に基づく方法を直ちに使う</button></li></ul><div class="mat-expl"><p><strong>正解：ウ</strong></p><p>評価方法には順序があり、原則（第4条）が使えない場合は同種・類似貨物の取引価格（第4条の2）、次に国内販売価格・製造原価（第4条の3）へ進みます。</p></div></section><section class="mat-q" id="q17"><span class="mat-tag">国内販売価格法</span><h3>問17　国内販売価格に基づく課税価格の決定で、国内販売価格から控除する項目として正しいものはどれか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．輸入港までの運賃</button></li><li><button type="button" class="mat-opt" data-correct="1">イ．通常の利潤・一般経費、国内運賃、関税等の公課</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．現実支払価格</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．ロイヤルティ</button></li></ul><div class="mat-expl"><p><strong>正解：イ</strong></p><p>国内販売価格法（第4条の3第1項）では、国内販売価格から通常の利潤・一般経費、国内輸送費、関税その他の公課等を控除して課税価格を求めます。</p></div></section><section class="mat-q" id="q18"><span class="mat-tag">申告書・税率区分</span><h3>問18　輸入申告書の関税率区分欄に記載される記号の意味として正しいものはどれか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="1">ア．「協」は協定税率（EPA等の協定に基づく税率）を表す</button></li><li><button type="button" class="mat-opt" data-correct="0">イ．「基」は暫定税率を表す</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．「特」は基本税率を表す</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．「暫」は特恵税率を表す</button></li></ul><div class="mat-expl"><p><strong>正解：ア</strong></p><p>税率区分は、基＝基本税率、暫＝暫定税率、協＝協定税率、特＝特恵税率、簡＝簡易税率などです。協定税率の適用には原産地に関する証明等が必要になります。</p></div></section><section class="mat-q" id="q19"><span class="mat-tag">修正申告・更正の請求</span><h3>問19　輸入許可後に納付税額が不足していたことが分かった場合と、過大だった場合の手続の組み合わせとして正しいものはどれか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="0">ア．どちらも更正の請求</button></li><li><button type="button" class="mat-opt" data-correct="1">イ．不足は修正申告、過大は更正の請求</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．不足は更正の請求、過大は修正申告</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．どちらも修正申告</button></li></ul><div class="mat-expl"><p><strong>正解：イ</strong></p><p>税額が不足していれば修正申告、過大であれば更正の請求（原則として法定納期限から5年以内）を行います。方向を取り違えないことが要点です。</p></div></section><section class="mat-q" id="q20"><span class="mat-tag">輸入許可前引取り</span><h3>問20　輸入許可前に貨物を引き取る必要がある場合の制度として正しいものはどれか。</h3><ul class="mat-opts"><li><button type="button" class="mat-opt" data-correct="1">ア．輸入許可前貨物引取承認（BP承認）を受け、担保を提供する</button></li><li><button type="button" class="mat-opt" data-correct="0">イ．無条件で引き取れる</button></li><li><button type="button" class="mat-opt" data-correct="0">ウ．輸出申告に切り替える</button></li><li><button type="button" class="mat-opt" data-correct="0">エ．保税蔵置場に無期限に置ける</button></li></ul><div class="mat-expl"><p><strong>正解：ア</strong></p><p>輸入許可前引取りには税関長の承認（BP承認）が必要で、関税額等に相当する担保の提供が求められます。急ぎの貨物で使われる制度です。</p></div></section>
+</section>
+<section>
+  <h2>よくある質問</h2>
+  <dl class="faq-box"><dt>課税価格とCIF価格は同じですか？</dt><dd>近い考え方ですが同じではありません。課税価格は現実支払価格に加算要素を加えた取引価格であり、仲介料やロイヤルティなどCIF価格に含まれない費用も加算される場合があります。</dd><dt>端数処理で一番間違えやすい点は何ですか？</dt><dd>消費税の課税標準に「切り捨て前の課税価格」を使う点です。関税の課税標準として切り捨てた額をそのまま使うと、消費税額がずれてしまいます。</dd><dt>このドリルの税率は実際の申告に使えますか？</dt><dd>使えません。税率は品目・原産地・協定の適用で変わり、為替換算には税関公示レートを使います。本ドリルは計算の型を身につけるための学習用です。</dd></dl>
+</section>
+<section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list"><li><a href="/tsukanshi/">通関士の解説ページ</a></li><li><a href="/tsukanshi/words/kanzei-a.html">関税法 単語カード</a></li><li><a href="/tsukanshi/words/teiritsu-a.html">関税定率法 単語カード</a></li></ul>
+  <details class="more-list"><summary>もっと見る（残り4件）</summary><ul class="set-list"><li><a href="/tsukanshi/words/jitsumu-a.html">通関実務 単語カード</a></li><li><a href="/tsukanshi/words/bunrui.html">関税率表の分類 単語カード</a></li><li><a href="/tsukanshi/shiken-nittei/">通関士 試験日程</a></li><li><a href="/wordbook/">自作単語帳</a></li></ul></details>
+</section>
+<div class="ad-slot" aria-hidden="true"></div>
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<aside class="source-note"><p>出典：関税定率法第4条・第4条の2〜第4条の5（e-Gov法令検索）／財務省・税関「関税評価の初歩」「カスタムスアンサー1111」｜基準日：2026年12月26日｜最終更新：2026年12月26日</p></aside>
+
+<script>
+(function(){
+  var total=document.querySelectorAll('.mat-q').length, answered=0, correct=0;
+  var score=document.getElementById('mat-score');
+  function render(){ if(score){ score.textContent='回答 '+answered+' / '+total+'問　正解 '+correct+'問'; } }
+  document.querySelectorAll('.mat-q').forEach(function(q){
+    var done=false;
+    q.querySelectorAll('.mat-opt').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        if(done){ return; } done=true; answered++;
+        var ok=btn.getAttribute('data-correct')==='1';
+        if(ok){ correct++; btn.classList.add('is-correct'); }
+        else{
+          btn.classList.add('is-wrong');
+          q.querySelectorAll('.mat-opt').forEach(function(b){
+            if(b.getAttribute('data-correct')==='1'){ b.classList.add('is-correct'); }
+          });
+        }
+        var ex=q.querySelector('.mat-expl'); if(ex){ ex.classList.add('open'); }
+        render();
+      });
+    });
+  });
+  render();
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>／<a href="https://pug-o.jp/terms/">利用規約</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <nav class="footer-nav" aria-label="姉妹サイト">
+      姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://ai.pug-o.jp/">AIぱぐお</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>
+    ／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></p>
+  </div>
+</footer>
+</body>
+</html>
