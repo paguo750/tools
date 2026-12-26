@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#412a68">
+<title>電験三種 計算ドリル20問｜理論・電力・機械の数値替え演習｜ぱぐおと資格</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "資格紹介一覧", "item": "https://tools.pug-o.jp/shikaku/"}, {"@type": "ListItem", "position": 3, "name": "電気主任技術者", "item": "https://tools.pug-o.jp/denkishunin/"}, {"@type": "ListItem", "position": 4, "name": "電気主任技術者 三種 計算ドリル", "item": "https://tools.pug-o.jp/denkishunin/keisan-drill.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "このドリルは電験の何種を対象にしていますか？", "acceptedAnswer": {"@type": "Answer", "text": "第三種電気主任技術者試験（電験三種）を主対象としています。理論・電力・機械の計算の基礎を、数値を替えた問題で繰り返し確認するためのページです。"}}, {"@type": "Question", "name": "計算問題で間違えやすい点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "単位の換算と、公式の分母・分子の取り違えが多い点です。需要率と負荷率のように似た用語は、分母が何かまで含めて覚えると混同が減ります。"}}, {"@type": "Question", "name": "このページの問題は過去問ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。出題範囲に沿って数値を替えた自作問題です。公式の出題範囲や過去問題とあわせて使うことをおすすめします。"}}]}]}</script>
+<meta name="description" content="第三種電気主任技術者試験（電験三種）を主対象とした計算ドリル。理論（合成抵抗・交流・共振・三相電力）、電力（水力・送電損失・需要率・短絡電流・力率改善）、機械（変圧器・同期速度・滑り・トルク・照度）の自作問題20問に計算手順付き解説を付けました。">
+<link rel="canonical" href="https://tools.pug-o.jp/denkishunin/keisan-drill.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ぱぐおと資格">
+<meta property="og:title" content="電験三種 計算ドリル20問｜理論・電力・機械の数値替え演習｜ぱぐおと資格">
+<meta property="og:description" content="第三種電気主任技術者試験（電験三種）を主対象とした計算ドリル。理論（合成抵抗・交流・共振・三相電力）、電力（水力・送電損失・需要率・短絡電流・力率改善）、機械（変圧器・同期速度・滑り・トルク・照度）の自作問題20問に計算手順付き解説を付けました。">
+<meta property="og:url" content="https://tools.pug-o.jp/denkishunin/keisan-drill.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css?v=20261220a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<style>
+.mat-points{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0}
+.mat-points h2{margin:0 0 8px;font-size:1.05rem}
+.mat-points ul{margin:0;padding-left:1.2em}
+.mat-toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;list-style:none}
+.mat-toc a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--bg-soft)}
+.mat-score{position:sticky;top:0;z-index:5;background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:16px 0;font-weight:700}
+.mat-q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;background:var(--bg);color:var(--ink)}
+.mat-q h3{margin:0 0 10px;font-size:1.02rem}
+.mat-tag{display:inline-block;font-size:.75rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-left:8px;color:var(--ink);background:var(--bg-soft);vertical-align:middle}
+.mat-case{border-left:4px solid var(--line);background:var(--bg-soft);color:var(--ink);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0 6px}
+.mat-case h3{margin:0 0 6px}
+pre.mat-code{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.92rem;line-height:1.55}
+.mat-choices{display:grid;gap:8px;margin:12px 0}
+@media(min-width:728px){.mat-choices{grid-template-columns:1fr 1fr}}
+.mat-choice{text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:1rem;cursor:pointer;min-height:48px}
+.mat-choice:hover{border-color:var(--ink)}
+.mat-choice.mat-ok{background:#e2f2e4;color:#14532d;border-color:#2e7d32;font-weight:700}
+.mat-choice.mat-ng{background:#fbe4e4;color:#7f1d1d;border-color:#b91c1c}
+.mat-result{font-weight:700;min-height:1.4em;margin:6px 0}
+.mat-exp{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.mat-exp summary{cursor:pointer;font-weight:700;padding:8px 0}
+.mat-table-wrap{overflow-x:auto;margin:10px 0}
+table.mat-table{border-collapse:collapse;min-width:60%}
+table.mat-table th,table.mat-table td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+table.mat-table th{background:var(--bg-soft);color:var(--ink)}
+.mat-hidden{display:none}
+.mat-more{display:block;width:100%;padding:14px;margin:18px 0;border:1.5px solid var(--line);border-radius:12px;background:var(--bg-soft);color:var(--ink);font-size:1rem;font-weight:700;cursor:pointer;min-height:52px}
+.mat-note{font-size:.9rem}
+@media (prefers-color-scheme:dark){
+.mat-choice.mat-ok{background:#14351f;color:#b7e4c7;border-color:#40916c}
+.mat-choice.mat-ng{background:#3d1717;color:#f5c2c2;border-color:#c0392b}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--exam">
+<div class="hb-bar"><a class="hb-brand" href="/"><img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
+      <span class="brand-text">ぱぐおと資格<small>tools.pug-o.jp</small></span></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">自作単語帳</span><span class="hb-p-short">単語帳</span></a><a href="/shikaku/"><span class="hb-p-full">資格一覧・解説</span><span class="hb-p-short">資格一覧</span></a><a href="/study/"><span class="hb-p-full">一問一答・単語カード</span><span class="hb-p-short">一問一答</span></a><a href="/game/"><span class="hb-p-full">合格への道</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/search.html">🔍 サイト内検索</a><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/shikaku/">資格一覧・解説</a><a href="/study/">一問一答・単語カード</a><a href="/game/">合格への道</a><a href="/column/">コラム</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://ai.pug-o.jp/">AIぱぐお</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/shikaku/">資格紹介一覧</a> ＞ <a href="/denkishunin/">電気主任技術者</a> ＞ <span aria-current="page">電気主任技術者 三種 計算ドリル</span></nav>
+<section class="hub-head">
+<p class="hub-eyebrow">演習問題</p>
+<h1>電気主任技術者 三種 計算ドリル</h1>
+<p class="lead">第三種電気主任技術者試験（電験三種）を主対象に、理論・電力・機械の計算問題を数値替えで20問出題します。選択肢を押すと判定し、計算手順の表付きで解説します。</p>
+</section>
+<section class="mat-points"><h2>要点</h2><ul><li>電験三種を主対象とした計算ドリルです（理論・電力・機械）。</li><li>単位の換算（μF→F、kVAとkV、min⁻¹→rad/s）が計算ミスの分かれ目です。</li><li>答えの大きさが常識的か（並列抵抗は最小値より小さい、など）を最後に確認します。</li></ul></section>
+<ul class="mat-toc"><li><a href="#q1">進め方</a></li><li><a href="#q1">問題一覧</a></li><li><a href="#q20">よくある質問</a></li></ul>
+<section><h2>計算ドリルの進め方</h2><p>このページは第三種電気主任技術者試験（電験三種）を主対象とした計算ドリルです。理論・電力・機械の各分野から、数値を替えた自作問題を20問出題します。公式を思い出すだけでなく、単位（μFとF、min⁻¹とrad/sなど）をそろえてから計算する習慣を付けましょう。</p></section>
+<p class="mat-score" id="mat-score">回答済み 0問</p>
+<article class="mat-q" data-answer="1" id="q1"><h3>問1<span class="mat-tag">理論</span></h3><div class="mat-stem"><p>6Ωと3Ωの抵抗を並列に接続した合成抵抗はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　1Ω</button><button type="button" class="mat-choice" data-i="1">イ　2Ω</button><button type="button" class="mat-choice" data-i="2">ウ　4.5Ω</button><button type="button" class="mat-choice" data-i="3">エ　9Ω</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　2Ω</strong></p><p>並列では逆数の和を取ります。1/R＝1/6＋1/3＝1/2より、R＝2Ωです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>逆数の和</td><td>1/6＋1/3</td><td>1/2</td></tr><tr><td>合成抵抗</td><td>1÷(1/2)</td><td>2Ω</td></tr></tbody></table></div><p>並列の合成抵抗は、もとのどの抵抗よりも小さくなります（ここでは3Ωより小さい2Ω）。</p></details></article>
+<article class="mat-q" data-answer="2" id="q2"><h3>問2<span class="mat-tag">理論</span></h3><div class="mat-stem"><p>100Vの電源に10Ωと30Ωの抵抗を直列に接続した。30Ωの抵抗にかかる電圧はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　25V</button><button type="button" class="mat-choice" data-i="1">イ　50V</button><button type="button" class="mat-choice" data-i="2">ウ　75V</button><button type="button" class="mat-choice" data-i="3">エ　100V</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　75V</strong></p><p>電流は100÷(10＋30)＝2.5A。30Ωの電圧は2.5×30＝75Vです。分圧の式100×30/(10＋30)でも同じです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>電流</td><td>100÷40</td><td>2.5A</td></tr><tr><td>30Ωの電圧</td><td>2.5×30</td><td>75V</td></tr></tbody></table></div></details></article>
+<article class="mat-q" data-answer="0" id="q3"><h3>問3<span class="mat-tag">理論</span></h3><div class="mat-stem"><p>2μFと2μFのコンデンサを直列に接続した合成静電容量はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　1μF</button><button type="button" class="mat-choice" data-i="1">イ　2μF</button><button type="button" class="mat-choice" data-i="2">ウ　4μF</button><button type="button" class="mat-choice" data-i="3">エ　8μF</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ア　1μF</strong></p><p>コンデンサの直列は抵抗の並列と同じ形で、1/C＝1/2＋1/2＝1よりC＝1μFです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>接続</th><th>合成の求め方</th><th>結果</th></tr></thead><tbody><tr><td>直列</td><td>逆数の和の逆数</td><td>1μF</td></tr><tr><td>並列（参考）</td><td>そのまま和</td><td>4μF</td></tr></tbody></table></div><p>直列では合成容量はもとの容量より小さくなります。</p></details></article>
+<button type="button" class="mat-more" id="mat-more">もっと見る（残り17問）</button>
+<article class="mat-q mat-hidden" data-answer="2" id="q4"><h3>問4<span class="mat-tag">理論</span></h3><div class="mat-stem"><p>巻数200回、磁路長0.2mの環状鉄心に0.5Aの電流を流した。磁界の強さHはいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　50A/m</button><button type="button" class="mat-choice" data-i="1">イ　250A/m</button><button type="button" class="mat-choice" data-i="2">ウ　500A/m</button><button type="button" class="mat-choice" data-i="3">エ　1000A/m</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　500A/m</strong></p><p>H＝NI/l＝200×0.5÷0.2＝500A/mです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>起磁力NI</td><td>200×0.5</td><td>100A</td></tr><tr><td>H＝NI/l</td><td>100÷0.2</td><td>500A/m</td></tr></tbody></table></div></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q5"><h3>問5<span class="mat-tag">理論</span></h3><div class="mat-stem"><p>抵抗30Ωとリアクタンス40Ωが直列の回路のインピーダンスの大きさと力率の組み合わせとして正しいのはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　70Ω、力率0.43</button><button type="button" class="mat-choice" data-i="1">イ　50Ω、力率0.6</button><button type="button" class="mat-choice" data-i="2">ウ　50Ω、力率0.8</button><button type="button" class="mat-choice" data-i="3">エ　10Ω、力率0.6</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　50Ω、力率0.6</strong></p><p>|Z|＝√(30²＋40²)＝√2500＝50Ω。力率はR/|Z|＝30/50＝0.6です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>|Z|</td><td>√(30²＋40²)</td><td>50Ω</td></tr><tr><td>力率</td><td>30÷50</td><td>0.6</td></tr></tbody></table></div><p>抵抗とリアクタンスは単純には足せません（30＋40＝70Ωは誤り）。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q6"><h3>問6<span class="mat-tag">理論</span></h3><div class="mat-stem"><p>L＝0.1H、C＝10μFの直列回路の共振周波数に最も近いのはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　16Hz</button><button type="button" class="mat-choice" data-i="1">イ　50Hz</button><button type="button" class="mat-choice" data-i="2">ウ　159Hz</button><button type="button" class="mat-choice" data-i="3">エ　1592Hz</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　159Hz</strong></p><p>f＝1/(2π√(LC))＝1/(2π√(0.1×10×10⁻⁶))＝1/(2π×0.001)≒159Hzです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>√(LC)</td><td>√(0.1×10⁻⁵)</td><td>0.001</td></tr><tr><td>f</td><td>1/(2π×0.001)</td><td>約159Hz</td></tr></tbody></table></div><p>μFをFに直す（10μF＝10×10⁻⁶F）ところが間違えやすい点です。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q7"><h3>問7<span class="mat-tag">理論</span></h3><div class="mat-stem"><p>線間電圧200V、線電流10A、力率0.8の三相交流回路の有効電力に最も近いのはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　1600W</button><button type="button" class="mat-choice" data-i="1">イ　2000W</button><button type="button" class="mat-choice" data-i="2">ウ　2770W</button><button type="button" class="mat-choice" data-i="3">エ　3460W</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　2770W</strong></p><p>P＝√3×V×I×cosφ＝1.732×200×10×0.8≒2771Wです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>√3×V×I</td><td>1.732×200×10</td><td>3464VA</td></tr><tr><td>×力率0.8</td><td>3464×0.8</td><td>約2771W</td></tr></tbody></table></div></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q8"><h3>問8<span class="mat-tag">電力</span></h3><div class="mat-stem"><p>流量10m³/s、有効落差50m、総合効率80％の水力発電所の出力はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　1960kW</button><button type="button" class="mat-choice" data-i="1">イ　3920kW</button><button type="button" class="mat-choice" data-i="2">ウ　4900kW</button><button type="button" class="mat-choice" data-i="3">エ　9800kW</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　3920kW</strong></p><p>P＝9.8×Q×H×η＝9.8×10×50×0.8＝3920kWです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>9.8×Q×H</td><td>9.8×10×50</td><td>4900kW</td></tr><tr><td>×効率0.8</td><td>4900×0.8</td><td>3920kW</td></tr></tbody></table></div><p>流量が0なら出力も0になります。効率を掛け忘れると4900kWになってしまいます。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q9"><h3>問9<span class="mat-tag">電力</span></h3><div class="mat-stem"><p>三相3線式送電線で、1線あたりの抵抗が0.5Ω、線電流が10Aのとき、送電損失はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　50W</button><button type="button" class="mat-choice" data-i="1">イ　100W</button><button type="button" class="mat-choice" data-i="2">ウ　150W</button><button type="button" class="mat-choice" data-i="3">エ　300W</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　150W</strong></p><p>損失は3本の線それぞれでI²Rずつ生じます。3×10²×0.5＝150Wです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>1線の損失</td><td>10²×0.5</td><td>50W</td></tr><tr><td>3線分</td><td>50×3</td><td>150W</td></tr></tbody></table></div></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q10"><h3>問10<span class="mat-tag">電力</span></h3><div class="mat-stem"><p>設備容量1000kWの需要家で、最大需要電力が800kWであった。需要率はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　20％</button><button type="button" class="mat-choice" data-i="1">イ　80％</button><button type="button" class="mat-choice" data-i="2">ウ　100％</button><button type="button" class="mat-choice" data-i="3">エ　125％</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　80％</strong></p><p>需要率＝最大需要電力÷設備容量×100＝800÷1000×100＝80％です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>需要率</td><td>800÷1000×100</td><td>80％</td></tr></tbody></table></div><p>負荷率は平均需要電力÷最大需要電力で、分母が違う点に注意します。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q11"><h3>問11<span class="mat-tag">電力</span></h3><div class="mat-stem"><p>最大需要電力1000kW、平均需要電力600kWのとき、負荷率はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　40％</button><button type="button" class="mat-choice" data-i="1">イ　60％</button><button type="button" class="mat-choice" data-i="2">ウ　100％</button><button type="button" class="mat-choice" data-i="3">エ　167％</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　60％</strong></p><p>負荷率＝平均需要電力÷最大需要電力×100＝600÷1000×100＝60％です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>負荷率</td><td>600÷1000×100</td><td>60％</td></tr></tbody></table></div><p>負荷率が高いほど、設備を平らに使えていることを表します。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q12"><h3>問12<span class="mat-tag">電力</span></h3><div class="mat-stem"><p>燃料の発熱量として10000kJを供給し、3600kJの電力を得た火力発電所の熱効率はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　28％</button><button type="button" class="mat-choice" data-i="1">イ　36％</button><button type="button" class="mat-choice" data-i="2">ウ　64％</button><button type="button" class="mat-choice" data-i="3">エ　278％</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　36％</strong></p><p>熱効率＝得た電力÷供給した熱量×100＝3600÷10000×100＝36％です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>熱効率</td><td>3600÷10000×100</td><td>36％</td></tr></tbody></table></div></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q13"><h3>問13<span class="mat-tag">電力</span></h3><div class="mat-stem"><p>定格容量100kVA、定格電圧6.6kV、百分率インピーダンス5％の変圧器の二次側で三相短絡が起きたときの短絡電流に最も近いのはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　8.7A</button><button type="button" class="mat-choice" data-i="1">イ　87A</button><button type="button" class="mat-choice" data-i="2">ウ　175A</button><button type="button" class="mat-choice" data-i="3">エ　350A</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　175A</strong></p><p>定格電流は100÷(√3×6.6)≒8.75A。短絡電流は定格電流÷0.05≒175Aです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>定格電流</td><td>100÷(1.732×6.6)</td><td>約8.75A</td></tr><tr><td>短絡電流</td><td>8.75÷0.05</td><td>約175A</td></tr></tbody></table></div><p>百分率インピーダンスが小さいほど短絡電流は大きくなります。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q14"><h3>問14<span class="mat-tag">電力</span></h3><div class="mat-stem"><p>有効電力100kW、力率0.8（遅れ）の負荷の力率を1.0に改善するために必要なコンデンサ容量に最も近いのはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　20kvar</button><button type="button" class="mat-choice" data-i="1">イ　60kvar</button><button type="button" class="mat-choice" data-i="2">ウ　75kvar</button><button type="button" class="mat-choice" data-i="3">エ　125kvar</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　75kvar</strong></p><p>力率0.8のとき無効電力は100×tanφ（cosφ＝0.8よりtanφ＝0.75）＝75kvar。力率1.0では無効電力が0になるので、75kvar分をコンデンサで補います。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>tanφ</td><td>0.6÷0.8</td><td>0.75</td></tr><tr><td>無効電力</td><td>100×0.75</td><td>75kvar</td></tr></tbody></table></div></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q15"><h3>問15<span class="mat-tag">機械</span></h3><div class="mat-stem"><p>一次電圧1000V、巻数比（一次：二次）＝20：1の変圧器の二次電圧はいくらか（理想変圧器とする）。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　20V</button><button type="button" class="mat-choice" data-i="1">イ　50V</button><button type="button" class="mat-choice" data-i="2">ウ　200V</button><button type="button" class="mat-choice" data-i="3">エ　20000V</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　50V</strong></p><p>電圧は巻数に比例します。1000×(1/20)＝50Vです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>二次電圧</td><td>1000÷20</td><td>50V</td></tr></tbody></table></div><p>電流は逆に、巻数比の逆数倍になります。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="2" id="q16"><h3>問16<span class="mat-tag">機械</span></h3><div class="mat-stem"><p>周波数50Hz、4極の同期電動機の同期速度はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　750min⁻¹</button><button type="button" class="mat-choice" data-i="1">イ　1000min⁻¹</button><button type="button" class="mat-choice" data-i="2">ウ　1500min⁻¹</button><button type="button" class="mat-choice" data-i="3">エ　3000min⁻¹</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ウ　1500min⁻¹</strong></p><p>同期速度Ns＝120f/p＝120×50÷4＝1500min⁻¹です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>Ns</td><td>120×50÷4</td><td>1500min⁻¹</td></tr></tbody></table></div><p>極数が増えるほど同期速度は遅くなります。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q17"><h3>問17<span class="mat-tag">機械</span></h3><div class="mat-stem"><p>同期速度1500min⁻¹の誘導電動機が1440min⁻¹で回転している。滑りはいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　0.4％</button><button type="button" class="mat-choice" data-i="1">イ　4％</button><button type="button" class="mat-choice" data-i="2">ウ　6％</button><button type="button" class="mat-choice" data-i="3">エ　40％</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　4％</strong></p><p>滑りs＝(Ns－N)/Ns＝(1500－1440)÷1500＝0.04、すなわち4％です。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>速度差</td><td>1500－1440</td><td>60min⁻¹</td></tr><tr><td>滑り</td><td>60÷1500</td><td>0.04（4％）</td></tr></tbody></table></div><p>回転速度が同期速度と等しいと滑りは0になり、トルクは生じません。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q18"><h3>問18<span class="mat-tag">機械</span></h3><div class="mat-stem"><p>端子電圧220V、電機子電流20A、電機子抵抗0.5Ωの直流電動機の逆起電力はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　200V</button><button type="button" class="mat-choice" data-i="1">イ　210V</button><button type="button" class="mat-choice" data-i="2">ウ　220V</button><button type="button" class="mat-choice" data-i="3">エ　230V</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　210V</strong></p><p>E＝V－IaRa＝220－20×0.5＝210Vです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>抵抗降下</td><td>20×0.5</td><td>10V</td></tr><tr><td>逆起電力</td><td>220－10</td><td>210V</td></tr></tbody></table></div></details></article>
+<article class="mat-q mat-hidden" data-answer="1" id="q19"><h3>問19<span class="mat-tag">機械</span></h3><div class="mat-stem"><p>出力1kW、回転速度1500min⁻¹の電動機のトルクに最も近いのはどれか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　0.64N·m</button><button type="button" class="mat-choice" data-i="1">イ　6.4N·m</button><button type="button" class="mat-choice" data-i="2">ウ　64N·m</button><button type="button" class="mat-choice" data-i="3">エ　640N·m</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：イ　6.4N·m</strong></p><p>角速度ω＝2π×1500÷60≒157rad/s。トルクT＝P/ω＝1000÷157≒6.4N·mです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>手順</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>ω</td><td>2π×1500÷60</td><td>約157rad/s</td></tr><tr><td>T</td><td>1000÷157</td><td>約6.4N·m</td></tr></tbody></table></div><p>回転速度をmin⁻¹からrad/sへ直すところが要点です。</p></details></article>
+<article class="mat-q mat-hidden" data-answer="0" id="q20"><h3>問20<span class="mat-tag">機械</span></h3><div class="mat-stem"><p>光度100cdの点光源から2m離れた面（光に垂直）の照度はいくらか。</p></div><div class="mat-choices"><button type="button" class="mat-choice" data-i="0">ア　25lx</button><button type="button" class="mat-choice" data-i="1">イ　50lx</button><button type="button" class="mat-choice" data-i="2">ウ　100lx</button><button type="button" class="mat-choice" data-i="3">エ　200lx</button></div><p class="mat-result" aria-live="polite"></p><details class="mat-exp"><summary>答えと解説を見る</summary><p><strong>正解：ア　25lx</strong></p><p>照度E＝I/r²＝100÷2²＝25lxです。</p><div class="mat-table-wrap"><table class="mat-table"><thead><tr><th>量</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>照度</td><td>100÷4</td><td>25lx</td></tr></tbody></table></div><p>距離が2倍になると照度は4分の1になります。</p></details></article>
+<section class="faq-box"><h2>よくある質問</h2><dl><dt>このドリルは電験の何種を対象にしていますか？</dt><dd>第三種電気主任技術者試験（電験三種）を主対象としています。理論・電力・機械の計算の基礎を、数値を替えた問題で繰り返し確認するためのページです。</dd><dt>計算問題で間違えやすい点は何ですか？</dt><dd>単位の換算と、公式の分母・分子の取り違えが多い点です。需要率と負荷率のように似た用語は、分母が何かまで含めて覚えると混同が減ります。</dd><dt>このページの問題は過去問ですか？</dt><dd>いいえ。出題範囲に沿って数値を替えた自作問題です。公式の出題範囲や過去問題とあわせて使うことをおすすめします。</dd></dl></section>
+<section><h2>関連ページ</h2><ul><li><a href="/denkishunin/">電気主任技術者とは（試験制度・合格率）</a></li><li><a href="/denkishunin/words/riron-a.html">理論の単語カード</a></li><li><a href="/denkishunin/words/denryoku-a.html">電力の単語カード</a></li></ul><details class="more-list"><summary>もっと見る</summary><ul><li><a href="/denkishunin/words/kikai-a.html">機械の単語カード</a></li><li><a href="/denkishunin/shiken-nittei/">試験日程</a></li><li><a href="/wordbook/">自作単語帳</a></li><li><a href="/study/">一問一答・単語カード</a></li></ul></details></section>
+</div>
+</main>
+<aside class="source-note"><p>出典：出題範囲は<a href="https://www.shiken.or.jp/" target="_blank" rel="noopener">一般財団法人電気技術者試験センター</a>の公表する第三種電気主任技術者試験の範囲に沿っています。問題・解説は自作です。｜最終更新：2026年12月26日</p></aside>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>／<a href="https://pug-o.jp/terms/">利用規約</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <nav class="footer-nav" aria-label="姉妹サイト">
+      姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://ai.pug-o.jp/">AIぱぐお</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>
+    ／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+var qs=document.querySelectorAll('.mat-q');var done={},score=0;
+var scoreEl=document.getElementById('mat-score');
+function upd(){if(scoreEl){scoreEl.textContent='回答済み '+Object.keys(done).length+' / '+qs.length+'問　正解 '+score+'問';}}
+qs.forEach(function(q,qi){
+ var ans=parseInt(q.getAttribute('data-answer'),10);
+ var res=q.querySelector('.mat-result');
+ var exp=q.querySelector('.mat-exp');
+ q.querySelectorAll('.mat-choice').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   var i=parseInt(btn.getAttribute('data-i'),10);
+   q.querySelectorAll('.mat-choice').forEach(function(b){b.classList.remove('mat-ok','mat-ng');});
+   var correctBtn=q.querySelector('.mat-choice[data-i="'+ans+'"]');
+   if(correctBtn){correctBtn.classList.add('mat-ok');}
+   if(i===ans){res.textContent='正解です。解説で手順を確認しましょう。';}
+   else{btn.classList.add('mat-ng');res.textContent='不正解です。正解の選択肢と解説を確認しましょう。';}
+   if(!(qi in done)){done[qi]=(i===ans);if(i===ans){score++;}upd();}
+   if(exp){exp.open=true;}
+  });
+ });
+});
+var more=document.getElementById('mat-more');
+if(more){more.addEventListener('click',function(){
+ document.querySelectorAll('.mat-q.mat-hidden,.mat-case.mat-hidden').forEach(function(el){el.classList.remove('mat-hidden');});
+ more.remove();
+});}
+upd();
+})();
+</script>
+</body>
+</html>
