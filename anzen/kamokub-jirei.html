@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#412a68">
+<title>情報処理安全確保支援士 科目B事例演習20問｜記述答案の型と初動対応｜ぱぐおと資格</title>
+<meta name="description" content="情報処理安全確保支援士午後（科目B）の事例記述を20問で演習。ランサムウェア初動、脆弱性管理、ログ監視、委託先管理の答案骨子を解説します。">
+<link rel="canonical" href="https://tools.pug-o.jp/anzen/kamokub-jirei.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ぱぐおと資格">
+<meta property="og:title" content="情報処理安全確保支援士 科目B事例演習20問｜記述答案の型と初動対応｜ぱぐおと資格">
+<meta property="og:description" content="情報処理安全確保支援士午後（科目B）の事例記述を20問で演習。ランサムウェア初動、脆弱性管理、ログ監視、委託先管理の答案骨子を解説します。">
+<meta property="og:url" content="https://tools.pug-o.jp/anzen/kamokub-jirei.html">
+<meta property="og:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="ぱぐおと資格">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://tools.pug-o.jp/images/icon-1024.png">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://tools.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "情報処理安全確保支援士", "item": "https://tools.pug-o.jp/anzen/"}, {"@type": "ListItem", "position": 3, "name": "情報処理安全確保支援士 科目B事例演習20問｜記述答案の型と初動対応", "item": "https://tools.pug-o.jp/anzen/kamokub-jirei.html"}]}, {"@type": "Article", "headline": "情報処理安全確保支援士 科目B事例演習20問｜記述答案の型と初動対応", "description": "情報処理安全確保支援士午後（科目B）の事例記述を20問で演習。ランサムウェア初動、脆弱性管理、ログ監視、委託先管理の答案骨子を解説します。", "mainEntityOfPage": "https://tools.pug-o.jp/anzen/kamokub-jirei.html", "image": "https://tools.pug-o.jp/images/icon-1024.png", "author": {"@type": "Organization", "name": "ぱぐおと資格", "url": "https://tools.pug-o.jp/"}, "publisher": {"@type": "Organization", "name": "ぱぐおと資格", "url": "https://tools.pug-o.jp/"}, "dateModified": "2026-12-26"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "インシデント初動の順序は？", "acceptedAnswer": {"@type": "Answer", "text": "感染端末の隔離、証拠保全、関係者への報告の順です。"}}, {"@type": "Question", "name": "リスク評価の手順は？", "acceptedAnswer": {"@type": "Answer", "text": "資産・脅威・脆弱性の特定、リスク評価、対策の順です。"}}, {"@type": "Question", "name": "長文事例の読み方は？", "acceptedAnswer": {"@type": "Answer", "text": "設問を先に確認し、事例から根拠となる記述を探して答案を作ります。"}}]}]}</script>
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=20261220a">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.mat-box{background:#fdf6e3;color:#26231f;border:1px solid #e3cf9a;border-radius:12px;padding:14px 16px;margin:16px 0;line-height:1.8}
+.mat-box a{color:#5b3a8e}
+table.mat-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95rem}
+table.mat-table th,table.mat-table td{border:1px solid #d9dee4;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7;color:#26231f;background:#fff}
+table.mat-table th{background:#f4f6f8;color:#26231f}
+.qa-item{border:1px solid var(--line,#ddd);border-radius:12px;padding:14px 16px;margin:14px 0}
+.qa-item.mat-hidden{display:none}
+.mat-level{display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:700}
+.mat-input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #999;border-radius:8px;font-size:1rem;background:#fff;color:#26231f;margin:8px 0}
+textarea.mat-input{min-height:72px}
+.mat-btn{background:#5b3a8e;color:#fff;border:2px solid #5b3a8e;border-radius:999px;padding:9px 22px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
+.mat-btn:active{background:#3d2766}
+.mat-result{font-weight:700;margin:8px 0}
+.mat-more{display:block;margin:18px auto;background:#fff;color:#5b3a8e;border:2px solid #5b3a8e;border-radius:999px;padding:12px 34px;font-size:1rem;font-weight:700;cursor:pointer}
+.mat-opts{list-style:none;padding:0;margin:10px 0}.mat-opts li{margin:6px 0}
+.mat-opts label{display:block;border:1px solid #d9dee4;border-radius:10px;padding:9px 12px;background:#fff;color:#26231f;cursor:pointer;line-height:1.7}
+@media(max-width:640px){.qa-item{padding:12px}.mat-btn{width:100%;margin:6px 0}table.mat-table{font-size:.88rem}}
+@media (prefers-color-scheme:dark){.mat-box{background:#3a3220;color:#f5eedd;border-color:#8a6f35}.mat-box a{color:#d9c8ff}table.mat-table th,table.mat-table td{background:#26231f;color:#f0ebe2;border-color:#555}table.mat-table th{background:#33302a;color:#f5eedd}.mat-input{background:#26231f;color:#f5eedd;border-color:#888}.mat-more{background:#26231f;color:#d9c8ff;border-color:#8a6fc0}.mat-opts label{background:#26231f;color:#f0ebe2;border-color:#555}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--exam">
+<div class="hb-bar"><a class="hb-brand" href="/"><img class="brand-logo" src="/images/logo.webp" alt="メガネをかけたマスコット" width="110" height="53">
+      <span class="brand-text">ぱぐおと資格<small>tools.pug-o.jp</small></span></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">自作単語帳</span><span class="hb-p-short">単語帳</span></a><a href="/shikaku/"><span class="hb-p-full">資格一覧・解説</span><span class="hb-p-short">資格一覧</span></a><a href="/study/"><span class="hb-p-full">一問一答・単語カード</span><span class="hb-p-short">一問一答</span></a><a href="/game/"><span class="hb-p-full">合格への道</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/search.html">🔍 サイト内検索</a><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/shikaku/">資格一覧・解説</a><a href="/study/">一問一答・単語カード</a><a href="/game/">合格への道</a><a href="/column/">コラム</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://ai.pug-o.jp/">AIぱぐお</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a>／<a href="https://pug-o.jp/terms/">利用規約</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/anzen/">情報処理安全確保支援士</a> ＞ <span aria-current="page">情報処理安全確保支援士 科目B事例演習20問｜記述答案の型と初動対応</span></nav>
+<section class="hub-head">
+<p class="hub-eyebrow">情報処理安全確保支援士｜科目B事例演習（別教材）</p>
+<h1>情報処理安全確保支援士 科目B事例演習20問｜記述答案の型と初動対応</h1>
+<p class="lead">セキュリティ事例の記述答案の型を全20問で演習します。脅威と対策の対応、初動の順序が軸です。</p>
+</section>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+<h2>要点・結論</h2>
+<div class="mat-box"><ul><li>初動は隔離→証拠保全→報告の順</li><li>対策は人・技術・運用の三面で、事例の脅威に対応させる</li><li>最小権限・常時検証・復旧テストが設計の原則</li><li>設問を先に確認し、事例から根拠を探して書く</li></ul><p>まず自分で解いてから解説を開き、根拠・計算手順まで照合してください。</p></div>
+
+<h2>演習問題（全20問）</h2>
+<p>最初に3問を表示します。「もっと見る」で残りを開けます（全問このページ内にあります）。</p>
+<div id="mat-list">
+<div class="qa-item" id="q1" data-keywords="隔離|証拠保全|報告"><p class="qa-q"><span class="qa-num">Q1</span> <span class="mat-level">標準</span> 【事例】ランサムウェア感染が疑われる事例の初動対応を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>感染端末をネットワークから隔離し、証拠を保全したうえで関係者へ報告する。</p><p>隔離→証拠保全→報告の順。</p></div></details></div><div class="qa-item" id="q2" data-keywords="教育|技術対策|検知"><p class="qa-q"><span class="qa-num">Q2</span> <span class="mat-level">標準</span> 【事例】標的型攻撃メールの対策答案の骨子を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>従業員教育、メールフィルタ等の技術対策、不審メール報告と検知の仕組みを示す。</p><p>人・技術・運用の三面で書く。</p></div></details></div><div class="qa-item" id="q3" data-keywords="棚卸|評価|適用"><p class="qa-q"><span class="qa-num">Q3</span> <span class="mat-level">標準</span> 【事例】脆弱性管理の手順を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>資産を棚卸し、脆弱性を評価して優先度順に修正を適用する。</p><p>棚卸→評価→適用の順。</p></div></details></div><div class="qa-item mat-hidden" id="q4" data-keywords="最小権限|棚卸|削除"><p class="qa-q"><span class="qa-num">Q4</span> <span class="mat-level">標準</span> 【事例】アクセス権限の棚卸しと是正の答案骨子を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>最小権限の原則に基づき権限を棚卸しし、不要な権限を削除する。</p><p>最小権限が原則。</p></div></details></div><div class="qa-item mat-hidden" id="q5" data-keywords="収集|保管|アラート"><p class="qa-q"><span class="qa-num">Q5</span> <span class="mat-level">標準</span> 【事例】ログ管理と監視の設計を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>ログを収集・保管し、異常を検知してアラートする仕組みを示す。</p><p>収集・保管・検知が骨格。</p></div></details></div><div class="qa-item mat-hidden" id="q6" data-keywords="受付|調整|報告"><p class="qa-q"><span class="qa-num">Q6</span> <span class="mat-level">標準</span> 【事例】インシデント対応体制（CSIRT）の役割を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>インシデントの受付、対応の調整、経営層への報告を担う。</p><p>調整機能が中核。</p></div></details></div><div class="qa-item mat-hidden" id="q7" data-keywords="保存時|通信時|鍵管理"><p class="qa-q"><span class="qa-num">Q7</span> <span class="mat-level">標準</span> 【事例】暗号化による情報保護の答案骨子を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>保存時と通信時の暗号化、鍵管理の方法を示す。</p><p>適用場面と鍵管理を対で書く。</p></div></details></div><div class="qa-item mat-hidden" id="q8" data-keywords="認証|利便性|運用"><p class="qa-q"><span class="qa-num">Q8</span> <span class="mat-level">標準</span> 【事例】多要素認証導入の効果と注意点を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>なりすまし対策としての効果と、利便性・運用負荷への配慮を示す。</p><p>効果と注意点の両面を書く。</p></div></details></div><div class="qa-item mat-hidden" id="q9" data-answer="1"><p class="qa-q"><span class="qa-num">Q9</span> <span class="mat-level">標準</span> セキュリティ事例答案で最も重要なのはどれか。</p><ul class="mat-opts"><li><label><input type="radio" name="anzen-q9" value="0"> 製品名の列挙</label></li><li><label><input type="radio" name="anzen-q9" value="1"> 事例の脅威・脆弱性に即した対策の記述</label></li><li><label><input type="radio" name="anzen-q9" value="2"> 一般論</label></li><li><label><input type="radio" name="anzen-q9" value="3"> 長文</label></li></ul><button type="button" class="mat-btn" data-choicecheck>判定する</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>答え：事例の脅威・脆弱性に即した対策の記述</strong></p><p>脅威と対策の対応が評価される。</p></div></details></div><div class="qa-item mat-hidden" id="q10" data-answer="1"><p class="qa-q"><span class="qa-num">Q10</span> <span class="mat-level">標準</span> リスク評価の手順として適切なのはどれか。</p><ul class="mat-opts"><li><label><input type="radio" name="anzen-q10" value="0"> 対策→評価→特定</label></li><li><label><input type="radio" name="anzen-q10" value="1"> 資産・脅威・脆弱性の特定→リスク評価→対策</label></li><li><label><input type="radio" name="anzen-q10" value="2"> 評価なしに対策</label></li><li><label><input type="radio" name="anzen-q10" value="3"> 報告のみ</label></li></ul><button type="button" class="mat-btn" data-choicecheck>判定する</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>答え：資産・脅威・脆弱性の特定→リスク評価→対策</strong></p><p>特定→評価→対策の順。</p></div></details></div><div class="qa-item mat-hidden" id="q11" data-keywords="契約|監査|報告"><p class="qa-q"><span class="qa-num">Q11</span> <span class="mat-level">標準</span> 【事例】委託先管理の答案骨子を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>契約でセキュリティ要件を定め、監査と報告で履行を確認する。</p><p>契約・確認・報告が骨格。</p></div></details></div><div class="qa-item mat-hidden" id="q12" data-keywords="復旧|優先順位|訓練"><p class="qa-q"><span class="qa-num">Q12</span> <span class="mat-level">標準</span> 【事例】事業継続（BCP）と情報セキュリティの関係を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>重要業務の復旧優先順位を定め、訓練で実効性を確認する。</p><p>優先順位と訓練が要点。</p></div></details></div><div class="qa-item mat-hidden" id="q13" data-keywords="影響範囲|公表|再発防止"><p class="qa-q"><span class="qa-num">Q13</span> <span class="mat-level">標準</span> 【事例】個人情報漏えい時の対応を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>影響範囲を特定し、関係機関への報告・公表と再発防止を行う。</p><p>特定→報告→再発防止。</p></div></details></div><div class="qa-item mat-hidden" id="q14" data-keywords="要件|テスト|脆弱性"><p class="qa-q"><span class="qa-num">Q14</span> <span class="mat-level">標準</span> 【事例】セキュア開発の手順を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>セキュリティ要件を定義し、脆弱性テストを含めて開発する。</p><p>開発工程への組み込みが要点。</p></div></details></div><div class="qa-item mat-hidden" id="q15" data-keywords="設問|事例|根拠"><p class="qa-q"><span class="qa-num">Q15</span> <span class="mat-level">標準</span> 【時間配分】長文事例問題の読み方と時間配分を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>設問を先に確認し、事例から根拠となる記述を探して答案を作る。</p><p>設問先行で読む。</p></div></details></div><div class="qa-item mat-hidden" id="q16" data-keywords="信頼しない|検証|最小権限"><p class="qa-q"><span class="qa-num">Q16</span> <span class="mat-level">標準</span> 【事例】ゼロトラストの考え方を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>境界の内側も信頼せず、常に検証し最小権限でアクセスさせる考え方である。</p><p>常時検証が核。</p></div></details></div><div class="qa-item mat-hidden" id="q17" data-keywords="世代|隔離|復旧テスト"><p class="qa-q"><span class="qa-num">Q17</span> <span class="mat-level">標準</span> 【事例】バックアップと復旧の設計を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>複数世代のバックアップを隔離保管し、復旧テストを行う。</p><p>復旧できて初めて意味がある。</p></div></details></div><div class="qa-item mat-hidden" id="q18" data-keywords="結論|根拠|事例"><p class="qa-q"><span class="qa-num">Q18</span> <span class="mat-level">標準</span> 【答案作成】記述答案の構成の型を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>結論→事例の根拠→対策の順に書く。</p><p>結論先行が基本。</p></div></details></div><div class="qa-item mat-hidden" id="q19" data-answer="1"><p class="qa-q"><span class="qa-num">Q19</span> <span class="mat-level">標準</span> 対策の優先順位付けで考慮すべきものとして適切なのはどれか。</p><ul class="mat-opts"><li><label><input type="radio" name="anzen-q19" value="0"> 費用だけ</label></li><li><label><input type="radio" name="anzen-q19" value="1"> リスクの大きさと対策効果・費用</label></li><li><label><input type="radio" name="anzen-q19" value="2"> 流行</label></li><li><label><input type="radio" name="anzen-q19" value="3"> 製品の知名度</label></li></ul><button type="button" class="mat-btn" data-choicecheck>判定する</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>答え：リスクの大きさと対策効果・費用</strong></p><p>リスクと効果・費用で優先順位を付ける。</p></div></details></div><div class="qa-item mat-hidden" id="q20" data-keywords="設問|脅威|対策"><p class="qa-q"><span class="qa-num">Q20</span> <span class="mat-level">標準</span> 【見直し】答案の見直し観点を書け。</p><label>自分の答案・骨子を書く<textarea class="mat-input" placeholder="結論→根拠→当てはめの順で書いてみましょう"></textarea></label><button type="button" class="mat-btn" data-keycheck>キーワード確認</button><p class="mat-result" aria-live="polite"></p><details class="qa-a"><summary>答えと解説を見る</summary><div class="qa-ans"><p><strong>模範の骨子・答案例：</strong>設問への対応、脅威と対策の対応、字数を見直す。</p><p>観点を固定して見直す。</p></div></details></div>
+</div>
+<button type="button" class="mat-more" data-target="mat-list">もっと見る（残りの問題を開く）</button>
+<h2>よくある質問</h2>
+<h3>インシデント初動の順序は？</h3><p>感染端末の隔離、証拠保全、関係者への報告の順です。</p><h3>リスク評価の手順は？</h3><p>資産・脅威・脆弱性の特定、リスク評価、対策の順です。</p><h3>長文事例の読み方は？</h3><p>設問を先に確認し、事例から根拠となる記述を探して答案を作ります。</p>
+<h2>関連ページ</h2>
+<ul><li><a href="/anzen/">情報処理安全確保支援士トップ</a></li><li><a href="/anzen/words/gogo-jirei.html">午後事例カード</a></li><li><a href="/anzen/words/incident.html">インシデントカード</a></li><li><a href="/wordbook/">自作単語帳</a></li></ul>
+<p>出典・確認先：独立行政法人情報処理推進機構 情報処理安全確保支援士試験で照合（2026年12月26日確認）。問題はすべて編集部が作成したオリジナルで、過去問の問題文・選択肢の転載はありません。制度・数値は受験年度の公式情報でもご確認ください。</p>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750" data-ad-format="autorelaxed"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="フッターメニュー">
+      <a href="/">トップ</a>
+      <a href="/anzen/">情報処理安全確保支援士</a>
+      <a href="/study/">一問一答・単語カード</a>
+      <a href="/about/">このサイトについて</a>
+    </nav>
+  </div>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://ai.pug-o.jp/">AIぱぐお</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav></footer>
+
+<script>
+(function(){
+  document.querySelectorAll('.mat-more').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var list=document.getElementById(btn.getAttribute('data-target'));
+      if(list){list.querySelectorAll('.mat-hidden').forEach(function(el){el.classList.remove('mat-hidden');});}
+      btn.remove();
+    });
+  });
+  document.querySelectorAll('[data-check]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.closest('.qa-item');var input=item.querySelector('.mat-input');var out=item.querySelector('.mat-result');
+      var ans=parseFloat(item.getAttribute('data-answer'));var tol=parseFloat(item.getAttribute('data-tol')||'0.5');
+      var raw=(input.value||'').replace(/[,，円％%万円㎡か月分倍点人日時間分秒\s]/g,'');var val=parseFloat(raw);
+      if(isNaN(val)){out.textContent='数字を入力してから判定してください。';return;}
+      out.textContent=(Math.abs(val-ans)<=tol)?'正解です。解説で計算の型を確認しましょう。':'まだ違います。単位と丸めの指示を見直して、もう一度計算してみましょう。';
+    });
+  });
+  document.querySelectorAll('[data-choicecheck]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.closest('.qa-item');var out=item.querySelector('.mat-result');
+      var sel=item.querySelector('input[type=radio]:checked');
+      if(!sel){out.textContent='選択肢を選んでから判定してください。';return;}
+      out.textContent=(sel.value===item.getAttribute('data-answer'))?'正解です。解説で根拠を確認しましょう。':'まだ違います。解説を開く前に、根拠となる条件をもう一度確認しましょう。';
+    });
+  });
+  document.querySelectorAll('[data-keycheck]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.closest('.qa-item');var input=item.querySelector('.mat-input');var out=item.querySelector('.mat-result');
+      var keys=(item.getAttribute('data-keywords')||'').split('|').filter(Boolean);var text=input.value||'';
+      var hit=keys.filter(function(k){return text.indexOf(k)>=0;}).length;
+      out.textContent=keys.length?('キーワード '+hit+' / '+keys.length+' 個を含んでいます。答えを開いて、構成と根拠まで照合してください。'):'答えを開いて照合してください。';
+    });
+  });
+})();
+</script>
+
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
